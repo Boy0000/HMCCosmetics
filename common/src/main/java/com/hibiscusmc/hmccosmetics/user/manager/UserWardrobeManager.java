@@ -14,6 +14,8 @@ import com.hibiscusmc.hmccosmetics.util.HMCCInventoryUtils;
 import com.hibiscusmc.hmccosmetics.util.HMCCServerUtils;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import com.hibiscusmc.hmccosmetics.util.packets.HMCCPacketManager;
+import com.hibiscusmc.hmccosmetics.util.scheduler.Cancellable;
+import com.hibiscusmc.hmccosmetics.util.scheduler.HMCCScheduler;
 import me.lojosho.hibiscuscommons.nms.NMSHandlers;
 import me.lojosho.hibiscuscommons.nms.NMSPacketBuilder;
 import me.lojosho.hibiscuscommons.nms.NMSPacketSender;
@@ -31,7 +33,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -207,7 +208,7 @@ public class UserWardrobeManager {
                     WardrobeSettings.getTransitionStay(),
                     WardrobeSettings.getTransitionFadeOut()
             );
-            Bukkit.getScheduler().runTaskLater(HMCCosmeticsPlugin.getInstance(), run, WardrobeSettings.getTransitionDelay());
+            HMCCScheduler.runEntityLater(player, run, WardrobeSettings.getTransitionDelay());
         } else {
             run.run();
         }
@@ -298,16 +299,15 @@ public class UserWardrobeManager {
 
     private void update() {
         final AtomicInteger data = new AtomicInteger();
+        final Cancellable[] holder = new Cancellable[1];
 
-        BukkitRunnable runnable = new BukkitRunnable() {
-            @Override
-            public void run() {
-                Player player = user.getPlayer();
-                if (!active || player == null) {
-                    MessagesUtil.sendDebugMessages("WardrobeEnd[user=" + user.getUniqueId() + ",reason=Active is false]");
-                    this.cancel();
-                    return;
-                }
+        Runnable runnable = () -> {
+            Player player = user.getPlayer();
+            if (!active || player == null) {
+                MessagesUtil.sendDebugMessages("WardrobeEnd[user=" + user.getUniqueId() + ",reason=Active is false]");
+                if (holder[0] != null) holder[0].cancel();
+                return;
+            }
                 MessagesUtil.sendDebugMessages("WardrobeUpdate[user=" + user.getUniqueId() + ",status=" + getWardrobeStatus() + "]");
                 List<Player> viewer = Collections.singletonList(player);
                 List<Player> outsideViewers = HMCCPacketManager.getViewers(viewingLocation);
@@ -353,10 +353,9 @@ public class UserWardrobeManager {
                 } else {
                     HMCCPacketManager.equipmentSlotUpdate(user.getPlayer(), true, viewer); // Optifine dumbassery
                 }
-            }
         };
 
-        runnable.runTaskTimer(HMCCosmeticsPlugin.getInstance(), 0, 2);
+        holder[0] = HMCCScheduler.runEntityTimer(user.getPlayer(), runnable, 1, 2);
     }
 
     public int getNPC_ID() {
