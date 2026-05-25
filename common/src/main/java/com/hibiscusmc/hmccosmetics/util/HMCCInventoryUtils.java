@@ -65,51 +65,27 @@ public class HMCCInventoryUtils {
     @Contract(pure = true)
     @Nullable
     public static CosmeticSlot BukkitCosmeticSlot(int slot) {
-        switch (slot) {
-            case 36 -> {
-                return CosmeticSlot.HELMET;
-            }
-            case 37 -> {
-                return CosmeticSlot.CHESTPLATE;
-            }
-            case 38 -> {
-                return CosmeticSlot.LEGGINGS;
-            }
-            case 39 -> {
-                return CosmeticSlot.BOOTS;
-            }
-            case 40 -> {
-                return CosmeticSlot.OFFHAND;
-            }
-            default -> {
-                return null;
-            }
-        }
+        return switch (slot) {
+            case 36 -> CosmeticSlot.HELMET;
+            case 37 -> CosmeticSlot.CHESTPLATE;
+            case 38 -> CosmeticSlot.LEGGINGS;
+            case 39 -> CosmeticSlot.BOOTS;
+            case 40 -> CosmeticSlot.OFFHAND;
+            default -> null;
+        };
     }
 
     @Contract(pure = true)
     @Nullable
     public static CosmeticSlot NMSCosmeticSlot(int slot) {
-        switch (slot) {
-            case 5 -> {
-                return CosmeticSlot.HELMET;
-            }
-            case 6 -> {
-                return CosmeticSlot.CHESTPLATE;
-            }
-            case 7 -> {
-                return CosmeticSlot.LEGGINGS;
-            }
-            case 8 -> {
-                return CosmeticSlot.BOOTS;
-            }
-            case 45 -> {
-                return CosmeticSlot.OFFHAND;
-            }
-            default -> {
-                return null;
-            }
-        }
+        return switch (slot) {
+            case 5 -> CosmeticSlot.HELMET;
+            case 6 -> CosmeticSlot.CHESTPLATE;
+            case 7 -> CosmeticSlot.LEGGINGS;
+            case 8 -> CosmeticSlot.BOOTS;
+            case 45 -> CosmeticSlot.OFFHAND;
+            default -> null;
+        };
     }
 
     @Contract(pure = true)
@@ -120,7 +96,6 @@ public class HMCCInventoryUtils {
 
     public static boolean isCosmeticItem(ItemStack itemStack) {
         if (itemStack == null) return false;
-        itemStack = itemStack.clone();
         if (!itemStack.hasItemMeta()) return false;
         return itemStack.getItemMeta().getPersistentDataContainer().has(getCosmeticKey(), PersistentDataType.STRING);
     }

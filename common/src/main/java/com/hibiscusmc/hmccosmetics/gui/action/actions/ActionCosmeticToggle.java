@@ -18,10 +18,7 @@ public class ActionCosmeticToggle extends Action {
         if (user.isHidden()) {
             if (!user.isHidden(CosmeticUser.HiddenReason.ACTION) && !user.isHidden(CosmeticUser.HiddenReason.COMMAND)) return;
             user.showCosmetics(CosmeticUser.HiddenReason.ACTION);
-            return;
-        }
-
-        user.hideCosmetics(CosmeticUser.HiddenReason.ACTION);
+        } else user.hideCosmetics(CosmeticUser.HiddenReason.ACTION);
     }
 
     @Override

@@ -16,7 +16,6 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -96,7 +95,7 @@ public class UserBackpackManager {
 
         passengerIDs[passengerIDs.length - 1] = this.getFirstArmorStandId();
 
-        if (cosmeticBackpackType.isFirstPersonCompadible()) {
+        if (cosmeticBackpackType.isFirstPersonCompatible()) {
             for (int i = particleCloud.size(); i < cosmeticBackpackType.getHeight(); i++) {
                 int entityId = ServerUtils.getNextEntityId();
                 ownerBundle.addAll(HMCCPacketManager.getCloudHandleEffect(entityId, user.getEntity().getLocation(), UUID.randomUUID()));

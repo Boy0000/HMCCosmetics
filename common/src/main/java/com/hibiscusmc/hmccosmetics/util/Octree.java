@@ -2,12 +2,13 @@ package com.hibiscusmc.hmccosmetics.util;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
 
 public class Octree<T> {
 
     private static final int MAX_CAPACITY = 8;
-    private BoundingBox boundary;
-    private List<Entry> points;
+    private final BoundingBox boundary;
+    private final List<Entry> points;
     private Octree<T>[] children;
     private boolean isDivided;
 
@@ -50,9 +51,7 @@ public class Octree<T> {
             return true;
         }
 
-        if (!isDivided) {
-            return false;
-        }
+        if (!isDivided) return false;
 
         for (Octree<T> child : children) {
             if (child.remove(point, player)) {
@@ -64,6 +63,10 @@ public class Octree<T> {
     }
 
     public List<T> queryRange(BoundingBox range) {
+        return queryRange(range, (t) -> true);
+    }
+
+    public List<T> queryRange(BoundingBox range, Function<T, Boolean> filter) {
         List<T> found = new ArrayList<>();
 
         if (!boundary.intersects(range)) {
@@ -71,15 +74,13 @@ public class Octree<T> {
         }
 
         for (Entry entry : points) {
-            if (range.contains(entry.position)) {
+            if (range.contains(entry.position) && filter.apply(entry.data)) {
                 found.add(entry.data);
             }
         }
 
-        if (isDivided) {
-            for (Octree<T> child : children) {
-                found.addAll(child.queryRange(range));
-            }
+        if (isDivided) for (Octree<T> child : children) {
+            found.addAll(child.queryRange(range, filter));
         }
 
         return found;

@@ -12,6 +12,7 @@ import com.hibiscusmc.hmccosmetics.cosmetic.Cosmetics;
 import com.hibiscusmc.hmccosmetics.database.Database;
 import com.hibiscusmc.hmccosmetics.gui.Menu;
 import com.hibiscusmc.hmccosmetics.gui.Menus;
+import com.hibiscusmc.hmccosmetics.gui.special.DyeMenu;
 import com.hibiscusmc.hmccosmetics.gui.special.DyeMenuProvider;
 import com.hibiscusmc.hmccosmetics.gui.special.impl.HMCColorDyeMenu;
 import com.hibiscusmc.hmccosmetics.gui.special.impl.InternalDyeMenu;
@@ -134,11 +135,8 @@ public final class HMCCosmeticsPlugin extends HibiscusPlugin {
 
         // HMCColor
         try {
-            if (Settings.isPreferHMCColorDyeMenu() && Hooks.isActiveHook("HMCColor")) {
-                DyeMenuProvider.setDyeMenuProvider(new HMCColorDyeMenu());
-            } else {
-                DyeMenuProvider.setDyeMenuProvider(new InternalDyeMenu());
-            }
+            DyeMenu dyeMenu = Settings.isPreferHMCColorDyeMenu() && Hooks.isActiveHook("HMCColor") ? new HMCColorDyeMenu() : new InternalDyeMenu();
+            DyeMenuProvider.setDyeMenuProvider(dyeMenu);
             // Reload method called in setup, do not need to call it here as all we do is set the provider.
         } catch (IllegalStateException e) {
             getLogger().warning("Unable to set a dye menu. There is likely another plugin registering another dye menu.");

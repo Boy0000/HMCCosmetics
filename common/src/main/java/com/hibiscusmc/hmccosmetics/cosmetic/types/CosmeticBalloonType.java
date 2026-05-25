@@ -80,9 +80,7 @@ public class CosmeticBalloonType extends Cosmetic implements CosmeticUpdateBehav
         if (entity == null || userBalloonManager == null) return;
         if (user.isInWardrobe()) return;
 
-        if (!userBalloonManager.getModelEntity().isValid()) {
-            return;
-        }
+        if (!userBalloonManager.getModelEntity().isValid()) return;
 
         Location newLocation = entity.getLocation();
         Location currentLocation = user.getBalloonManager().getLocation();

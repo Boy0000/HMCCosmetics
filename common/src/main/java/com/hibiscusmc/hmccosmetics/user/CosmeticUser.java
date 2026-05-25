@@ -234,9 +234,7 @@ public class CosmeticUser implements CosmeticHolder {
         // API
         PlayerCosmeticEquipEvent event = new PlayerCosmeticEquipEvent(this, cosmetic);
         Bukkit.getPluginManager().callEvent(event);
-        if (event.isCancelled()) {
-            return;
-        }
+        if (event.isCancelled()) return;
         cosmetic = event.getCosmetic();
         // Internal
         if (playerCosmetics.containsKey(cosmetic.getSlot())) {
@@ -283,9 +281,7 @@ public class CosmeticUser implements CosmeticHolder {
         // API
         PlayerCosmeticRemoveEvent event = new PlayerCosmeticRemoveEvent(this, getCosmetic(slot));
         Bukkit.getPluginManager().callEvent(event);
-        if (event.isCancelled()) {
-            return;
-        }
+        if (event.isCancelled()) return;
         // Internal
         if (slot == CosmeticSlot.BACKPACK) {
             despawnBackpack();
@@ -357,7 +353,7 @@ public class CosmeticUser implements CosmeticHolder {
                 if (isInWardrobe()) return;
                 if (!(getEntity() instanceof HumanEntity humanEntity)) return;
 
-                boolean requireEmpty = Settings.getSlotOption(armorType.getEquipSlot()).isRequireEmpty();
+                boolean requireEmpty = Settings.getSlotOption(armorType.getEquipSlot()).requireEmpty();
                 boolean isAir = humanEntity.getInventory().getItem(armorType.getEquipSlot()).getType().isAir();
                 MessagesUtil.sendDebugMessages("updateCosmetic (All) - " + armorType.getId() + " - " + requireEmpty + " - " + isAir);
                 if (requireEmpty && !isAir) continue;
@@ -503,9 +499,7 @@ public class CosmeticUser implements CosmeticHolder {
         }
         PlayerWardrobeEnterEvent event = new PlayerWardrobeEnterEvent(this, wardrobe);
         Bukkit.getPluginManager().callEvent(event);
-        if (event.isCancelled()) {
-            return;
-        }
+        if (event.isCancelled()) return;
         wardrobe = event.getWardrobe();
 
         if (userWardrobeManager == null) {
@@ -703,9 +697,7 @@ public class CosmeticUser implements CosmeticHolder {
 
         PlayerCosmeticHideEvent event = new PlayerCosmeticHideEvent(this, reason);
         Bukkit.getPluginManager().callEvent(event);
-        if (event.isCancelled()) {
-            return;
-        }
+        if (event.isCancelled()) return;
         hiddenReason.add(reason);
         if (hasCosmeticInSlot(CosmeticSlot.BALLOON)) {
             despawnBalloon();
@@ -733,9 +725,7 @@ public class CosmeticUser implements CosmeticHolder {
 
         PlayerCosmeticShowEvent event = new PlayerCosmeticShowEvent(this, reason);
         Bukkit.getPluginManager().callEvent(event);
-        if (event.isCancelled()) {
-            return;
-        }
+        if (event.isCancelled()) return;
 
         hiddenReason.remove(reason);
         if (isHidden()) return;

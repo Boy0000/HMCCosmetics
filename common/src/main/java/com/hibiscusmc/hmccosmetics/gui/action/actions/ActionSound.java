@@ -21,13 +21,8 @@ public class ActionSound extends Action {
         String[] processedString = raw.split(" ");
 
         String soundName = processedString[0];
-        float volume = 1;
-        float pitch = 1;
-
-        if (processedString.length > 2) {
-            volume = Float.parseFloat(processedString[1]);
-            pitch = Float.parseFloat(processedString[2]);
-        }
+        float volume = processedString.length > 2 ? Float.parseFloat(processedString[1]) : 1;
+        float pitch = processedString.length > 2 ? Float.parseFloat(processedString[2]) : 1;
 
         MessagesUtil.sendDebugMessages("Attempting to play " + soundName, Level.INFO);
 

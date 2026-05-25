@@ -2,6 +2,7 @@ package com.hibiscusmc.hmccosmetics.util.search;
 
 import com.hibiscusmc.hmccosmetics.HMCCosmeticsPlugin;
 import com.hibiscusmc.hmccosmetics.util.Octree;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
@@ -20,18 +21,15 @@ public class OctreePlayerSearchEngine extends PlayerSearchEngine {
     private final Map<UUID, Octree<Player>> worldOctrees = new HashMap<>();
     private final Map<UUID, Octree.Point3D> playerPositions = new HashMap<>();
 
-    private final int WORLD_HALF_SIZE;
+    private final int WORLD_HALF_SIZE = Bukkit.getMaxWorldSize();
 
-    public OctreePlayerSearchEngine(@NotNull HMCCosmeticsPlugin instance) {
-        super(instance);
-        WORLD_HALF_SIZE = instance.getServer().getMaxWorldSize();
+    public OctreePlayerSearchEngine(@NotNull HMCCosmeticsPlugin plugin) {
+        super(plugin);
     }
 
     private Octree<Player> getOrCreateOctree(World world) {
         return worldOctrees.computeIfAbsent(world.getUID(), $ -> {
-            Octree.BoundingBox worldBoundary = new Octree.BoundingBox(
-                    new Octree.Point3D(0, 160, 0), WORLD_HALF_SIZE
-            );
+            Octree.BoundingBox worldBoundary = new Octree.BoundingBox(new Octree.Point3D(0, 160, 0), WORLD_HALF_SIZE);
             return new Octree<>(worldBoundary);
         });
     }
@@ -56,9 +54,7 @@ public class OctreePlayerSearchEngine extends PlayerSearchEngine {
         if (octree == null) return false;
 
         Octree.Point3D point = playerPositions.remove(player.getUniqueId());
-        if (point != null) return octree.remove(point, player);
-
-        return false;
+        return point != null && octree.remove(point, player);
     }
 
     public void updatePlayerPosition(Player player) {
@@ -74,10 +70,7 @@ public class OctreePlayerSearchEngine extends PlayerSearchEngine {
         Octree.Point3D point = toPoint3D(location);
         Octree.BoundingBox searchArea = new Octree.BoundingBox(point, range);
 
-        return octree.queryRange(searchArea)
-                .stream()
-                .filter(Objects::nonNull)
-                .toList();
+        return octree.queryRange(searchArea, Objects::nonNull);
     }
 
 

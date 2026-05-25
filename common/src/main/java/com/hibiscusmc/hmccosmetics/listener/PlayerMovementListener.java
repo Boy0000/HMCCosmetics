@@ -31,13 +31,9 @@ public class PlayerMovementListener implements Listener {
         final Player player = ev.getPlayer();
 
         final CosmeticUser user = CosmeticUsers.getUser(player);
-        if(user == null) {
-            return;
-        }
+        if (user == null) return;
 
-        if(!updateDirtyLocation(ev.getPlayer(), ev.getTo())) {
-            return;
-        }
+        if (!updateDirtyLocation(ev.getPlayer(), ev.getTo())) return;
 
         for(final CosmeticSlot slot : MOVEMENT_COSMETICS) {
             user.updateMovementCosmetic(slot, ev.getFrom(), ev.getTo());

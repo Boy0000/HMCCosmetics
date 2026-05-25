@@ -12,14 +12,11 @@ public class PlayerSearchManager {
     private final HMCCosmeticsPlugin plugin;
     private final PlayerSearchEngine engine;
 
-    public PlayerSearchManager(@NotNull SearchEngine engine, @NotNull HMCCosmeticsPlugin plugin) {
+    public PlayerSearchManager(@NotNull SearchEngine engineType, @NotNull HMCCosmeticsPlugin plugin) {
         this.plugin = plugin;
 
         // Choose Octree if set, otherwise just default to Bukkit
-        switch (engine) {
-            case OCTREE -> this.engine = new OctreePlayerSearchEngine(plugin);
-            default -> this.engine = new BukkitPlayerSearchEngine(plugin);
-        }
+        this.engine = engineType == SearchEngine.OCTREE ? new OctreePlayerSearchEngine(plugin) : new BukkitPlayerSearchEngine(plugin);
     }
 
     public @NotNull List<Player> getPlayersInRange(@NotNull Location location, double range) {

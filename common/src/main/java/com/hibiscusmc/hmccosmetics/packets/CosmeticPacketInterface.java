@@ -41,7 +41,7 @@ public class CosmeticPacketInterface implements PacketInterface {
 
         if (!user.isInWardrobe()) for (Cosmetic cosmetic : user.getCosmetics()) {
             if (cosmetic instanceof CosmeticArmorType armorType) {
-                boolean requireEmpty = Settings.getSlotOption(armorType.getEquipSlot()).isRequireEmpty();
+                boolean requireEmpty = Settings.getSlotOption(armorType.getEquipSlot()).requireEmpty();
                 boolean isAir = user.getPlayer().getInventory().getItem(armorType.getEquipSlot()).getType().isAir();
                 MessagesUtil.sendDebugMessages("Menu Fired (Checks) - " + armorType.getId() + " - " + requireEmpty + " - " + isAir);
                 if (requireEmpty && !isAir) continue;
@@ -79,7 +79,7 @@ public class CosmeticPacketInterface implements PacketInterface {
         EquipmentSlot equipmentSlot = HMCCInventoryUtils.getPacketArmorSlot(slot);
         if (cosmeticSlot == null || equipmentSlot == null) return PacketAction.NOTHING;
         if (!user.hasCosmeticInSlot(cosmeticSlot)) return PacketAction.NOTHING;
-        if (Settings.getSlotOption(equipmentSlot).isRequireEmpty()) {
+        if (Settings.getSlotOption(equipmentSlot).requireEmpty()) {
             if (!player.getInventory().getItem(equipmentSlot).getType().isAir()) return PacketAction.NOTHING;
         }
         wrapper.setItemStack(user.getUserCosmeticItem(cosmeticSlot));
@@ -105,7 +105,7 @@ public class CosmeticPacketInterface implements PacketInterface {
             } else {
                 CosmeticSlot cosmeticSlot = HMCCInventoryUtils.BukkitCosmeticSlot(slot);
                 if (cosmeticSlot == null) continue;
-                if (Settings.getSlotOption(slot).isRequireEmpty() && player.getInventory().getItem(slot).getType().isAir())
+                if (Settings.getSlotOption(slot).requireEmpty() && player.getInventory().getItem(slot).getType().isAir())
                     continue;
 
                 CosmeticArmorType cosmeticArmor = (CosmeticArmorType) user.getCosmetic(cosmeticSlot);
@@ -139,7 +139,7 @@ public class CosmeticPacketInterface implements PacketInterface {
         if (!(backpackCosmetic instanceof CosmeticBackpackType cosmeticBackpackType)) return PacketAction.NOTHING;
         // If a player is viewing their own backpack, don't do anything
         if (user.getUniqueId().equals(viewerUser.getUniqueId())) {
-            if (cosmeticBackpackType.isFirstPersonCompadible()) return PacketAction.NOTHING;
+            if (cosmeticBackpackType.isFirstPersonCompatible()) return PacketAction.NOTHING;
         }
 
         if (user.getUserBackpackManager() == null) return PacketAction.NOTHING;

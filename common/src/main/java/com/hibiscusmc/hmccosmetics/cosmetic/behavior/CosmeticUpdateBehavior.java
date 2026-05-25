@@ -7,7 +7,5 @@ import org.jetbrains.annotations.NotNull;
  * Generic updates that happen every tick or when manually requested to be dispatched.
  */
 public interface CosmeticUpdateBehavior {
-    void dispatchUpdate(
-            @NotNull final CosmeticUser user
-    );
+    void dispatchUpdate(@NotNull final CosmeticUser user);
 }

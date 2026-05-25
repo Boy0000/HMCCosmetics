@@ -20,10 +20,10 @@ public class ActionMenu extends Action {
     public void run(Player viewer, CosmeticHolder cosmeticHolder, String raw) {
         boolean ignorePermission = false;
 
-        raw = raw.replaceAll(" ", ""); // Removes all spaces
+        raw = raw.replace(" ", ""); // Removes all spaces
 
         if (raw.contains("-o")) {
-            raw = raw.replaceAll("-o", "");
+            raw = raw.replace("-o", "");
             ignorePermission = true;
         }
 

@@ -4,9 +4,8 @@ import com.hibiscusmc.hmccosmetics.HMCCosmeticsPlugin;
 import me.lojosho.hibiscuscommons.nms.NMSHandlers;
 import org.bukkit.Color;
 import org.bukkit.GameMode;
-import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
-import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.entity.Entity;
 import org.jetbrains.annotations.Nullable;
 
 import java.math.BigInteger;
@@ -30,7 +29,7 @@ public class HMCCServerUtils {
         };
     }
 
-    public static org.bukkit.entity.Entity getEntity(int entityId) {
+    public static Entity getEntity(int entityId) {
         return NMSHandlers.getHandler().getUtilHandler().getEntity(entityId);
     }
 
@@ -83,11 +82,9 @@ public class HMCCServerUtils {
      * @return The color, if the string can't be parsed, null is returned
      */
     public static Color colorFromString(@Nullable String color) {
-        if (color == null) {
-            return null;
-        }
+        if (color == null) return null;
         try {
-            var decodedColor = java.awt.Color.decode(color.startsWith("#") ? color : "#" + color);
+            java.awt.Color decodedColor = java.awt.Color.decode(color.startsWith("#") ? color : "#" + color);
             return Color.fromRGB(decodedColor.getRed(), decodedColor.getGreen(), decodedColor.getBlue());
         } catch (NumberFormatException invalidHex) {
             try {

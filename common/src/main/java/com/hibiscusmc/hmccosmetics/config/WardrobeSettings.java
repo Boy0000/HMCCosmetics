@@ -221,9 +221,7 @@ public class WardrobeSettings {
         wardrobe.getLocation().setNpcLocation(newLocation);
 
         File wardrobeFile = wardrobe.getWardrobeFile();
-        if (wardrobeFile == null) {
-            return;
-        }
+        if (wardrobeFile == null) return;
         YamlConfiguration config = YamlConfiguration.loadConfiguration(wardrobeFile);
 
         config.set(wardrobe.getId() + ".npc-location." + "world", newLocation.getWorld().getName());
@@ -238,15 +236,12 @@ public class WardrobeSettings {
 
     /**
      * Sets where the player will view the wardrobe
-     * @param newLocation
      */
     public static void setViewerLocation(Wardrobe wardrobe, Location newLocation) {
         wardrobe.getLocation().setViewerLocation(newLocation);
 
         File wardrobeFile = wardrobe.getWardrobeFile();
-        if (wardrobeFile == null) {
-            return;
-        }
+        if (wardrobeFile == null) return;
         YamlConfiguration config = YamlConfiguration.loadConfiguration(wardrobeFile);
 
         config.set(wardrobe.getId() + ".viewer-location.world", newLocation.getWorld().getName());
@@ -261,15 +256,12 @@ public class WardrobeSettings {
 
     /**
      * Sets where a player will leave the wardrobe from
-     * @param newLocation
      */
     public static void setLeaveLocation(Wardrobe wardrobe, Location newLocation) {
         wardrobe.getLocation().setLeaveLocation(newLocation);
 
         File wardrobeFile = wardrobe.getWardrobeFile();
-        if (wardrobeFile == null) {
-            return;
-        }
+        if (wardrobeFile == null) return;
         YamlConfiguration config = YamlConfiguration.loadConfiguration(wardrobeFile);
 
         config.set(wardrobe.getId() + ".leave-location.world", newLocation.getWorld().getName());
@@ -286,9 +278,7 @@ public class WardrobeSettings {
         wardrobe.setPermission(permission);
 
         File wardrobeFile = wardrobe.getWardrobeFile();
-        if (wardrobeFile == null) {
-            return;
-        }
+        if (wardrobeFile == null) return;
         YamlConfiguration config = YamlConfiguration.loadConfiguration(wardrobeFile);
 
         config.set(wardrobe.getId() + ".permission", permission);
@@ -300,9 +290,7 @@ public class WardrobeSettings {
         wardrobe.setDistance(distance);
 
         File wardrobeFile = wardrobe.getWardrobeFile();
-        if (wardrobeFile == null) {
-            return;
-        }
+        if (wardrobeFile == null) return;
         YamlConfiguration config = YamlConfiguration.loadConfiguration(wardrobeFile);
 
         config.set(wardrobe.getId() + ".distance", distance);
@@ -314,9 +302,7 @@ public class WardrobeSettings {
         wardrobe.setDefaultMenu(defaultMenu);
 
         File wardrobeFile = wardrobe.getWardrobeFile();
-        if (wardrobeFile == null) {
-            return;
-        }
+        if (wardrobeFile == null) return;
         YamlConfiguration config = YamlConfiguration.loadConfiguration(wardrobeFile);
 
         config.set(wardrobe.getId() + ".default-menu", defaultMenu);

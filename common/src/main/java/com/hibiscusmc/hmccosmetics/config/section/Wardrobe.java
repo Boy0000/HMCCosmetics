@@ -11,13 +11,10 @@ public class Wardrobe {
 
     private final String id;
     private int distance;
-    @Nullable
-    private String permission;
+    @Nullable private String permission;
     private WardrobeLocation location;
-    @Nullable
-    private String defaultMenu;
-    @Nullable
-    private final File wardrobeFile;
+    @Nullable private String defaultMenu;
+    @Nullable private final File wardrobeFile;
 
     /**
      * This creates a Wardrobe object with all the information that a user will need when entering.

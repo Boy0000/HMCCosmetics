@@ -52,9 +52,7 @@ public class CosmeticBackpackType extends Cosmetic implements CosmeticUpdateBeha
         if (user.isInWardrobe()) return;
 
         Entity entity = user.getEntity();
-        if(entity == null) {
-            return;
-        }
+        if (entity == null) return;
 
         Location entityLocation = entity.getLocation();
         Location loc = entityLocation.clone().add(0, 2, 0);
@@ -66,7 +64,7 @@ public class CosmeticBackpackType extends Cosmetic implements CosmeticUpdateBeha
         if(entityManager == null) return;
 
         entityManager.teleport(loc);
-        entityManager.setRotation((int) loc.getYaw(), isFirstPersonCompadible());
+        entityManager.setRotation((int) loc.getYaw(), isFirstPersonCompatible());
 
         int firstArmorStandId = backpackManager.getFirstArmorStandId();
 
@@ -107,16 +105,12 @@ public class CosmeticBackpackType extends Cosmetic implements CosmeticUpdateBeha
             if (hasExistingPassengers) newViewerBundle.add(packetBuilder.buildEntityMountPacket(firstArmorStandId, existingPassengers));
         }
 
-        if (isFirstPersonCompadible() && !user.isInWardrobe() && user.getPlayer() != null) {
+        if (isFirstPersonCompatible() && !user.isInWardrobe() && user.getPlayer() != null) {
             final ArrayList<PacketWrapper> ownerBundle = new ArrayList<>();
 
             ArrayList<Integer> particleCloud = backpackManager.getAreaEffectEntityId();
             for (int i = 0; i < particleCloud.size(); i++) {
-                if (i == 0) {
-                    ownerBundle.add(packetBuilder.buildEntityMountPacket(entity.getEntityId(), new int[]{particleCloud.get(i)}));
-                } else {
-                    ownerBundle.add(packetBuilder.buildEntityMountPacket(particleCloud.get(i - 1), new int[]{particleCloud.get(i)}));
-                }
+                ownerBundle.add(packetBuilder.buildEntityMountPacket(i == 0 ? entity.getEntityId() : particleCloud.get(i - 1), new int[]{particleCloud.get(i)}));
             }
             ownerBundle.add(packetBuilder.buildEntityMountPacket(particleCloud.getLast(), new int[]{firstArmorStandId}));
             if (hasExistingPassengers) ownerBundle.add(packetBuilder.buildEntityMountPacket(firstArmorStandId, existingPassengers));
@@ -131,13 +125,10 @@ public class CosmeticBackpackType extends Cosmetic implements CosmeticUpdateBeha
         backpackManager.showBackpack();
     }
 
-    @Override
+    @Override @SuppressWarnings("DuplicatedCode")
     public void dispatchMove(@NotNull CosmeticUser user, @NotNull Location from, @NotNull Location to) {
-        @SuppressWarnings("DuplicatedCode") // thanks.
         Entity entity = user.getEntity();
-        if(entity == null) {
-            return;
-        }
+        if (entity == null) return;
 
         Location entityLocation = entity.getLocation();
         Location loc = entityLocation.clone().add(0, 2, 0);
@@ -149,10 +140,10 @@ public class CosmeticBackpackType extends Cosmetic implements CosmeticUpdateBeha
         if(entityManager == null) return;
 
         entityManager.teleport(loc);
-        entityManager.setRotation((int) loc.getYaw(), isFirstPersonCompadible());
+        entityManager.setRotation((int) loc.getYaw(), isFirstPersonCompatible());
     }
 
-    public boolean isFirstPersonCompadible() {
+    public boolean isFirstPersonCompatible() {
         return firstPersonBackpack != null;
     }
 

@@ -38,7 +38,7 @@ public class CosmeticArmorType extends Cosmetic implements CosmeticUpdateBehavio
         if (user.isInWardrobe()) return;
         Entity entity = Bukkit.getEntity(user.getUniqueId());
         if (entity == null) return;
-        if (Settings.getSlotOption(equipSlot).isRequireEmpty() && entity instanceof HumanEntity humanEntity) {
+        if (Settings.getSlotOption(equipSlot).requireEmpty() && entity instanceof HumanEntity humanEntity) {
             if (!humanEntity.getInventory().getItem(equipSlot).getType().isAir()) return;
         }
         ItemStack item = getItem(user);
@@ -55,18 +55,18 @@ public class CosmeticArmorType extends Cosmetic implements CosmeticUpdateBehavio
         if (player == null) return null;
 
         ItemStack physicalEquippedItem = player.getInventory().getItem(equipSlot);
-        if (Settings.getSlotOption(equipSlot).isAddEnchantments()) {
+        if (Settings.getSlotOption(equipSlot).addEnchantments()) {
             cosmeticItem.addUnsafeEnchantments(physicalEquippedItem.getEnchantments());
         }
 
         if (NMSHandlers.getVersion().isLower(MinecraftVersion.v1_21_4)) return cosmeticItem;
         // Past this point, we know the server is over 1.21.4
-        if (Settings.getSlotOption(equipSlot).isAddElytraComponent()
+        if (Settings.getSlotOption(equipSlot).addElytraComponent()
                 && HibiscusCommonsPlugin.isOnPaper()
                 && physicalEquippedItem.hasData(DataComponentTypes.GLIDER)) {
             cosmeticItem.setData(DataComponentTypes.GLIDER);
         }
-        if (Settings.getSlotOption(equipSlot).isItemDamagePassThrough()
+        if (Settings.getSlotOption(equipSlot).itemDamagePassThrough()
                 && HibiscusCommonsPlugin.isOnPaper()) {
             if (physicalEquippedItem.hasData(DataComponentTypes.MAX_DAMAGE))
                 cosmeticItem.setData(DataComponentTypes.MAX_DAMAGE, physicalEquippedItem.getData(DataComponentTypes.MAX_DAMAGE));

@@ -14,7 +14,7 @@ public class Types {
     private static final TypeEmpty TYPE_EMPTY = new TypeEmpty();
 
     /**
-     * Get's a Menu Item type. Add custom menu item types with {@link #addType(Type)}
+     * Gets a Menu Item type. Add custom menu item types with {@link #addType(Type)}
      * @param id A non-case sensitive ID
      * @return The type of Menu Item
      */
