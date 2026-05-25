@@ -4,8 +4,6 @@ import com.hibiscusmc.hmccosmetics.HMCCosmeticsPlugin;
 import com.hibiscusmc.hmccosmetics.config.section.SlotOptionConfig;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import com.hibiscusmc.hmccosmetics.util.search.PlayerSearchManager;
-import lombok.Getter;
-import lombok.Setter;
 import me.lojosho.shaded.configurate.ConfigurationNode;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.util.Vector;
@@ -78,100 +76,53 @@ public class Settings {
     private static final String VULCAN_HOOK_PATH = "vulcan";
     private static final String VULCAN_IGNORE_CHECKS_IN_WARDROBE_PATH = "exempt-checks-in-wardrobe";
 
-    @Getter
     private static String defaultMenu;
-    @Getter
     private static String dyeMenuName;
-    @Getter
     private static int dyeMenuInputSlot;
-    @Getter
     private static int dyeMenuOutputSlot;
-    @Getter
     private static int configVersion;
-    @Getter
     private static boolean debugMode;
-    @Getter
     private static boolean unapplyOnDeath;
-    @Getter
     private static boolean forcePermissionJoin;
-    @Getter
     private static boolean forceShowOnJoin;
-    @Getter
     private static boolean itemProcessingDisplayName;
-    @Getter
     private static boolean itemProcessingLore;
-    @Getter
     private static boolean itemsAdderChangeReload;
-    @Getter
     private static boolean nexoChangeReload;
-    @Getter
     private static boolean worldGuardMoveCheck;
     private static final HashMap<EquipmentSlot, SlotOptionConfig> slotOptions = new HashMap<>();
-    @Getter
     private static boolean destroyLooseCosmetics;
-    @Getter
     private static boolean preventOffhandSwapping;
-    @Getter
     private static boolean backpackForceRidingEnabled;
-    @Getter
     private static boolean backpackInterceptPassengerPacket;
-    @Getter
     private static boolean disabledGamemodesEnabled;
-    @Getter
     private static boolean balloonHeadForward;
-    @Getter
     private static boolean balloonDefaultShowLead;
-    @Getter
     private static boolean backpackPreventDarkness;
-    @Getter
     private static boolean preferHMCColorDyeMenu;
-    @Getter
     private static List<String> disabledGamemodes;
-    @Getter
     private static List<String> disabledWorlds;
-    @Getter
     private static int viewDistance;
-    @Getter
     private static int tickPeriod;
-    @Getter
     private static Long defaultMenuCooldown;
-    @Getter
     private static boolean menuClickCooldown;
-    @Getter
     private static Vector balloonOffset;
-    @Getter
     private static String cosmeticEquipClickType;
-    @Getter
     private static String cosmeticUnEquipClickType;
-    @Getter
     private static String cosmeticDyeClickType;
-    @Getter
     private static boolean defaultShading;
-    @Getter
     private static String firstRowShift;
-    @Getter
     private static String sequentRowShift;
-    @Getter
     private static String individualColumnShift;
-    @Getter
     private static String background;
-    @Getter
     private static String clearBackground;
-    @Getter
     private static String equippedCosmeticColor;
-    @Getter
     private static String equipableCosmeticColor;
-    @Getter
     private static String lockedCosmeticColor;
-    @Getter @Setter
     private static boolean allPlayersHidden;
-    @Getter
     private static boolean wardrobeHideHud;
-    @Getter
     private static boolean vulcanIgnoreViolationInWardrobe;
-    @Getter
     private static boolean dyeMenuEnabled;
-    @Getter
     private static PlayerSearchManager.SearchEngine engine;
 
     public static void load(ConfigurationNode source) {
@@ -303,6 +254,198 @@ public class Settings {
         plugin.getConfig().set("debug-mode", newSetting);
 
         plugin.saveConfig();
+    }
+
+    public static String getDefaultMenu() {
+        return defaultMenu;
+    }
+
+    public static String getDyeMenuName() {
+        return dyeMenuName;
+    }
+
+    public static int getDyeMenuInputSlot() {
+        return dyeMenuInputSlot;
+    }
+
+    public static int getDyeMenuOutputSlot() {
+        return dyeMenuOutputSlot;
+    }
+
+    public static int getConfigVersion() {
+        return configVersion;
+    }
+
+    public static boolean isDebugMode() {
+        return debugMode;
+    }
+
+    public static boolean isUnapplyOnDeath() {
+        return unapplyOnDeath;
+    }
+
+    public static boolean isForcePermissionJoin() {
+        return forcePermissionJoin;
+    }
+
+    public static boolean isForceShowOnJoin() {
+        return forceShowOnJoin;
+    }
+
+    public static boolean isItemProcessingDisplayName() {
+        return itemProcessingDisplayName;
+    }
+
+    public static boolean isItemProcessingLore() {
+        return itemProcessingLore;
+    }
+
+    public static boolean isItemsAdderChangeReload() {
+        return itemsAdderChangeReload;
+    }
+
+    public static boolean isNexoChangeReload() {
+        return nexoChangeReload;
+    }
+
+    public static boolean isWorldGuardMoveCheck() {
+        return worldGuardMoveCheck;
+    }
+
+    public static boolean isDestroyLooseCosmetics() {
+        return destroyLooseCosmetics;
+    }
+
+    public static boolean isPreventOffhandSwapping() {
+        return preventOffhandSwapping;
+    }
+
+    public static boolean isBackpackForceRidingEnabled() {
+        return backpackForceRidingEnabled;
+    }
+
+    public static boolean isBackpackInterceptPassengerPacket() {
+        return backpackInterceptPassengerPacket;
+    }
+
+    public static boolean isDisabledGamemodesEnabled() {
+        return disabledGamemodesEnabled;
+    }
+
+    public static boolean isBalloonHeadForward() {
+        return balloonHeadForward;
+    }
+
+    public static boolean isBalloonDefaultShowLead() {
+        return balloonDefaultShowLead;
+    }
+
+    public static boolean isBackpackPreventDarkness() {
+        return backpackPreventDarkness;
+    }
+
+    public static boolean isPreferHMCColorDyeMenu() {
+        return preferHMCColorDyeMenu;
+    }
+
+    public static List<String> getDisabledGamemodes() {
+        return disabledGamemodes;
+    }
+
+    public static List<String> getDisabledWorlds() {
+        return disabledWorlds;
+    }
+
+    public static int getViewDistance() {
+        return viewDistance;
+    }
+
+    public static int getTickPeriod() {
+        return tickPeriod;
+    }
+
+    public static Long getDefaultMenuCooldown() {
+        return defaultMenuCooldown;
+    }
+
+    public static boolean isMenuClickCooldown() {
+        return menuClickCooldown;
+    }
+
+    public static Vector getBalloonOffset() {
+        return balloonOffset;
+    }
+
+    public static String getCosmeticEquipClickType() {
+        return cosmeticEquipClickType;
+    }
+
+    public static String getCosmeticUnEquipClickType() {
+        return cosmeticUnEquipClickType;
+    }
+
+    public static String getCosmeticDyeClickType() {
+        return cosmeticDyeClickType;
+    }
+
+    public static boolean isDefaultShading() {
+        return defaultShading;
+    }
+
+    public static String getFirstRowShift() {
+        return firstRowShift;
+    }
+
+    public static String getSequentRowShift() {
+        return sequentRowShift;
+    }
+
+    public static String getIndividualColumnShift() {
+        return individualColumnShift;
+    }
+
+    public static String getBackground() {
+        return background;
+    }
+
+    public static String getClearBackground() {
+        return clearBackground;
+    }
+
+    public static String getEquippedCosmeticColor() {
+        return equippedCosmeticColor;
+    }
+
+    public static String getEquipableCosmeticColor() {
+        return equipableCosmeticColor;
+    }
+
+    public static String getLockedCosmeticColor() {
+        return lockedCosmeticColor;
+    }
+
+    public static boolean isAllPlayersHidden() {
+        return allPlayersHidden;
+    }
+
+    public static void setAllPlayersHidden(boolean allPlayersHidden) {
+        Settings.allPlayersHidden = allPlayersHidden;
+    }
+
+    public static boolean isWardrobeHideHud() {
+        return wardrobeHideHud;
+    }
+
+    public static boolean isVulcanIgnoreViolationInWardrobe() {
+        return vulcanIgnoreViolationInWardrobe;
+    }
+
+    public static boolean isDyeMenuEnabled() {
+        return dyeMenuEnabled;
+    }
+
+    public static PlayerSearchManager.SearchEngine getEngine() {
+        return engine;
     }
 
     private static EquipmentSlot convertConfigToEquipment(String slot) {

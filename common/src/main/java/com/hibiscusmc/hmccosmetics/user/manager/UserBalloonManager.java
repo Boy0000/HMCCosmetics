@@ -12,7 +12,6 @@ import com.ticxo.modelengine.api.ModelEngineAPI;
 import com.ticxo.modelengine.api.entity.data.BukkitEntityData;
 import com.ticxo.modelengine.api.model.ActiveModel;
 import com.ticxo.modelengine.api.model.ModeledEntity;
-import lombok.Getter;
 import me.lojosho.hibiscuscommons.hooks.Hooks;
 import me.lojosho.hibiscuscommons.nms.NMSHandlers;
 import org.bukkit.Color;
@@ -32,12 +31,18 @@ import java.util.logging.Level;
 public class UserBalloonManager {
 
     private final CosmeticUser user;
-    @Getter
     private BalloonType balloonType;
     private CosmeticBalloonType cosmeticBalloonType;
-    @Getter
     private UserBalloonPufferfish pufferfish;
     private final ArmorStand modelEntity;
+
+    public BalloonType getBalloonType() {
+        return balloonType;
+    }
+
+    public UserBalloonPufferfish getPufferfish() {
+        return pufferfish;
+    }
 
     public UserBalloonManager(CosmeticUser user, @NotNull Location location) {
         this.user = user;

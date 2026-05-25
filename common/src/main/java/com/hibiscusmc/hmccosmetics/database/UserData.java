@@ -3,8 +3,6 @@ package com.hibiscusmc.hmccosmetics.database;
 import com.hibiscusmc.hmccosmetics.cosmetic.Cosmetic;
 import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticSlot;
 import com.hibiscusmc.hmccosmetics.user.CosmeticUser;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -13,12 +11,8 @@ import java.util.UUID;
 
 public class UserData {
 
-    @Getter
     private UUID owner;
-    @Setter
-    @Getter
     private HashMap<CosmeticSlot, Map.Entry<Cosmetic, Integer>> cosmetics;
-    @Getter
     private ArrayList<CosmeticUser.HiddenReason> hiddenReasons;
 
     public UserData(UUID owner) {
@@ -33,5 +27,21 @@ public class UserData {
 
     public void addHiddenReason(CosmeticUser.HiddenReason reason) {
         hiddenReasons.add(reason);
+    }
+
+    public UUID getOwner() {
+        return owner;
+    }
+
+    public HashMap<CosmeticSlot, Map.Entry<Cosmetic, Integer>> getCosmetics() {
+        return cosmetics;
+    }
+
+    public void setCosmetics(HashMap<CosmeticSlot, Map.Entry<Cosmetic, Integer>> cosmetics) {
+        this.cosmetics = cosmetics;
+    }
+
+    public ArrayList<CosmeticUser.HiddenReason> getHiddenReasons() {
+        return hiddenReasons;
     }
 }

@@ -1,7 +1,6 @@
 package com.hibiscusmc.hmccosmetics.user.manager;
 
 import com.hibiscusmc.hmccosmetics.util.packets.HMCCPacketManager;
-import lombok.Getter;
 import org.bukkit.Location;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
@@ -11,9 +10,7 @@ import java.util.UUID;
 
 public class UserBalloonPufferfish extends UserEntity {
 
-    @Getter
     private final int pufferFishEntityId;
-    @Getter
     private final UUID uuid;
     private boolean destroyed = false;
 
@@ -22,6 +19,14 @@ public class UserBalloonPufferfish extends UserEntity {
         this.pufferFishEntityId = pufferFishEntityId;
         setIds(List.of(pufferFishEntityId));
         this.uuid = uuid;
+    }
+
+    public int getPufferFishEntityId() {
+        return pufferFishEntityId;
+    }
+
+    public UUID getUuid() {
+        return uuid;
     }
 
     public void hidePufferfish() {

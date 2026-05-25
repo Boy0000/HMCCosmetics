@@ -28,7 +28,6 @@ import com.hibiscusmc.hmccosmetics.user.CosmeticUsers;
 import com.hibiscusmc.hmccosmetics.util.search.PlayerSearchManager;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import com.hibiscusmc.hmccosmetics.util.TranslationUtil;
-import lombok.Getter;
 import me.lojosho.hibiscuscommons.HibiscusCommonsPlugin;
 import me.lojosho.hibiscuscommons.HibiscusPlugin;
 import me.lojosho.hibiscuscommons.config.serializer.ItemSerializer;
@@ -55,7 +54,6 @@ public final class HMCCosmeticsPlugin extends HibiscusPlugin {
     private static HMCCosmeticsPlugin instance;
     private static YamlConfigurationLoader configLoader;
 
-    @Getter
     private PlayerSearchManager playerSearchManager;
 
     public HMCCosmeticsPlugin() {
@@ -175,6 +173,10 @@ public final class HMCCosmeticsPlugin extends HibiscusPlugin {
 
     public static HMCCosmeticsPlugin getInstance() {
         return instance;
+    }
+
+    public PlayerSearchManager getPlayerSearchManager() {
+        return playerSearchManager;
     }
 
     public static void setup() {

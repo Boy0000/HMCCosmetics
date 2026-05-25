@@ -3,7 +3,6 @@ package com.hibiscusmc.hmccosmetics.cosmetic;
 import com.google.common.collect.HashBiMap;
 import com.hibiscusmc.hmccosmetics.HMCCosmeticsPlugin;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
-import lombok.extern.slf4j.Slf4j;
 import me.lojosho.shaded.configurate.CommentedConfigurationNode;
 import me.lojosho.shaded.configurate.ConfigurateException;
 import me.lojosho.shaded.configurate.ConfigurationNode;
@@ -20,7 +19,6 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.stream.Stream;
 
-@Slf4j
 public class Cosmetics {
     private static final HashBiMap<String, Cosmetic> COSMETICS = HashBiMap.create();
 
@@ -138,7 +136,7 @@ public class Cosmetics {
             try {
                 addCosmetic(PROVIDER.createCosmetic(id, cosmeticConfig, cosmeticSlot));
             } catch(Exception ex) {
-                log.error("Unable to construct cosmetic for {}, skipping processing it.", id, ex);
+                HMCCosmeticsPlugin.getInstance().getLogger().log(Level.SEVERE, "Unable to construct cosmetic for " + id + ", skipping processing it.", ex);
             }
         }
     }

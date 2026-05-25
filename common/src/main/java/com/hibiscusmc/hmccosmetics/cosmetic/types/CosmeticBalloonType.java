@@ -8,7 +8,6 @@ import com.hibiscusmc.hmccosmetics.user.CosmeticUser;
 import com.hibiscusmc.hmccosmetics.user.manager.UserBalloonManager;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import com.hibiscusmc.hmccosmetics.util.packets.HMCCPacketManager;
-import lombok.Getter;
 import me.lojosho.shaded.configurate.ConfigurationNode;
 import me.lojosho.shaded.configurate.serialize.SerializationException;
 import org.bukkit.Bukkit;
@@ -22,14 +21,10 @@ import java.util.List;
 
 public class CosmeticBalloonType extends Cosmetic implements CosmeticUpdateBehavior, CosmeticMovementBehavior {
 
-    @Getter
     private final String modelName;
-    @Getter
     private List<String> dyeableParts;
-    @Getter
     private final boolean showLead;
-    @Getter
-    private Vector balloonOffset;
+    private final Vector balloonOffset;
 
     public CosmeticBalloonType(String id, ConfigurationNode config) {
         super(id, config);
@@ -38,10 +33,7 @@ public class CosmeticBalloonType extends Cosmetic implements CosmeticUpdateBehav
         showLead = config.node("show-lead").getBoolean(Settings.isBalloonDefaultShowLead());
 
         ConfigurationNode balloonOffsetNode = config.node("balloon-offset");
-        if (balloonOffsetNode.virtual())
-            balloonOffset = Settings.getBalloonOffset();
-        else
-            balloonOffset = Settings.loadVector(balloonOffsetNode);
+        balloonOffset = balloonOffsetNode.virtual() ? Settings.getBalloonOffset() : Settings.loadVector(balloonOffsetNode);
 
         try {
             if (!config.node("dyeable-parts").virtual()) {
@@ -121,5 +113,21 @@ public class CosmeticBalloonType extends Cosmetic implements CosmeticUpdateBehav
         if (dyeableParts == null) return true;
         if (dyeableParts.isEmpty()) return true;
         return dyeableParts.contains(name);
+    }
+
+    public String getModelName() {
+        return modelName;
+    }
+
+    public List<String> getDyeableParts() {
+        return dyeableParts;
+    }
+
+    public boolean isShowLead() {
+        return showLead;
+    }
+
+    public Vector getBalloonOffset() {
+        return balloonOffset;
     }
 }

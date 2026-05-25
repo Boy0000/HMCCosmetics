@@ -1,17 +1,12 @@
 package com.hibiscusmc.hmccosmetics.config.section;
 
-import lombok.Getter;
-import lombok.Setter;
 import org.bukkit.Location;
 import org.jetbrains.annotations.Nullable;
 
 public class WardrobeLocation {
 
-    @Getter @Setter
     private Location npcLocation;
-    @Getter @Setter
     private Location viewerLocation;
-    @Getter @Setter
     private Location leaveLocation;
 
     /**
@@ -32,5 +27,29 @@ public class WardrobeLocation {
      */
     public boolean hasAllLocations() {
         return npcLocation != null && viewerLocation != null && leaveLocation != null;
+    }
+
+    public Location getNpcLocation() {
+        return npcLocation;
+    }
+
+    public void setNpcLocation(Location npcLocation) {
+        this.npcLocation = npcLocation;
+    }
+
+    public Location getViewerLocation() {
+        return viewerLocation;
+    }
+
+    public void setViewerLocation(Location viewerLocation) {
+        this.viewerLocation = viewerLocation;
+    }
+
+    public Location getLeaveLocation() {
+        return leaveLocation;
+    }
+
+    public void setLeaveLocation(Location leaveLocation) {
+        this.leaveLocation = leaveLocation;
     }
 }

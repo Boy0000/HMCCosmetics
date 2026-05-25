@@ -39,15 +39,13 @@ public class CosmeticPacketInterface implements PacketInterface {
 
         HashMap<Integer, ItemStack> cosmeticItems = new HashMap<>();
 
-        if (!user.isInWardrobe()) {
-            for (Cosmetic cosmetic : user.getCosmetics()) {
-                if (cosmetic instanceof CosmeticArmorType armorType) {
-                    boolean requireEmpty = Settings.getSlotOption(armorType.getEquipSlot()).isRequireEmpty();
-                    boolean isAir = user.getPlayer().getInventory().getItem(armorType.getEquipSlot()).getType().isAir();
-                    MessagesUtil.sendDebugMessages("Menu Fired (Checks) - " + armorType.getId() + " - " + requireEmpty + " - " + isAir);
-                    if (requireEmpty && !isAir) continue;
-                    cosmeticItems.put(HMCCInventoryUtils.getPacketArmorSlot(armorType.getEquipSlot()), user.getUserCosmeticItem(armorType));
-                }
+        if (!user.isInWardrobe()) for (Cosmetic cosmetic : user.getCosmetics()) {
+            if (cosmetic instanceof CosmeticArmorType armorType) {
+                boolean requireEmpty = Settings.getSlotOption(armorType.getEquipSlot()).isRequireEmpty();
+                boolean isAir = user.getPlayer().getInventory().getItem(armorType.getEquipSlot()).getType().isAir();
+                MessagesUtil.sendDebugMessages("Menu Fired (Checks) - " + armorType.getId() + " - " + requireEmpty + " - " + isAir);
+                if (requireEmpty && !isAir) continue;
+                cosmeticItems.put(HMCCInventoryUtils.getPacketArmorSlot(armorType.getEquipSlot()), user.getUserCosmeticItem(armorType));
             }
         }
 

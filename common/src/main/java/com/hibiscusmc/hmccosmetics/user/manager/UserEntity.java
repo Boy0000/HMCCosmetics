@@ -6,8 +6,6 @@ import com.hibiscusmc.hmccosmetics.user.CosmeticUser;
 import com.hibiscusmc.hmccosmetics.user.CosmeticUsers;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import com.hibiscusmc.hmccosmetics.util.packets.HMCCPacketManager;
-import lombok.Getter;
-import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
@@ -17,17 +15,11 @@ import java.util.*;
 
 public class UserEntity {
 
-    @Getter
     private UUID owner;
-    @Getter
     private List<Player> viewers = new ArrayList<>();
-    @Getter @Setter
     private Long viewerLastUpdate = 0L;
-    @Getter @Setter
     private Long lastPositionUpdate = 0L;
-    @Getter @Setter
     private List<Integer> ids = new ArrayList<>();
-    @Getter
     private Location location;
 
     public UserEntity(UUID owner) {
@@ -126,5 +118,41 @@ public class UserEntity {
             if (additonalPacket) HMCCPacketManager.sendRotationPacket(entity, yaw, false, getViewers());
             HMCCPacketManager.sendRotateHeadPacket(entity, location, getViewers());
         }
+    }
+
+    public UUID getOwner() {
+        return owner;
+    }
+
+    public List<Player> getViewers() {
+        return viewers;
+    }
+
+    public Long getViewerLastUpdate() {
+        return viewerLastUpdate;
+    }
+
+    public void setViewerLastUpdate(Long viewerLastUpdate) {
+        this.viewerLastUpdate = viewerLastUpdate;
+    }
+
+    public Long getLastPositionUpdate() {
+        return lastPositionUpdate;
+    }
+
+    public void setLastPositionUpdate(Long lastPositionUpdate) {
+        this.lastPositionUpdate = lastPositionUpdate;
+    }
+
+    public List<Integer> getIds() {
+        return ids;
+    }
+
+    public void setIds(List<Integer> ids) {
+        this.ids = ids;
+    }
+
+    public Location getLocation() {
+        return location;
     }
 }

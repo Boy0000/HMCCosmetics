@@ -16,7 +16,6 @@ import dev.triumphteam.gui.builder.item.ItemBuilder;
 import dev.triumphteam.gui.components.GuiType;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
-import lombok.Getter;
 import me.lojosho.hibiscuscommons.config.serializer.ItemSerializer;
 import me.lojosho.hibiscuscommons.hooks.Hooks;
 import me.lojosho.hibiscuscommons.util.AdventureUtils;
@@ -35,22 +34,14 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 public class Menu {
 
-    @Getter
     private final String id;
-    @Getter
     private final String title;
-    @Getter
     private final int rows;
-    @Getter
     private final Long cooldown;
-    @Getter
     private final ConfigurationNode config;
-    @Getter
     private final String permissionNode;
     private final HashMap<Integer, List<MenuItem>> items;
-    @Getter
     private final int refreshRate;
-    @Getter
     private final boolean shading;
 
     public Menu(String id, @NotNull ConfigurationNode config) {
@@ -68,6 +59,38 @@ public class Menu {
         setupItems();
 
         Menus.addMenu(this);
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public int getRows() {
+        return rows;
+    }
+
+    public Long getCooldown() {
+        return cooldown;
+    }
+
+    public ConfigurationNode getConfig() {
+        return config;
+    }
+
+    public String getPermissionNode() {
+        return permissionNode;
+    }
+
+    public int getRefreshRate() {
+        return refreshRate;
+    }
+
+    public boolean isShading() {
+        return shading;
     }
 
     private void setupItems() {

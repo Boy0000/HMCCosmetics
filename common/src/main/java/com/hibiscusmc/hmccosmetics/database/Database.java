@@ -8,7 +8,6 @@ import com.hibiscusmc.hmccosmetics.database.types.SQLiteData;
 import com.hibiscusmc.hmccosmetics.user.CosmeticUser;
 import com.hibiscusmc.hmccosmetics.user.CosmeticUsers;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
-import lombok.Getter;
 import org.bukkit.entity.Player;
 
 import java.util.UUID;
@@ -17,7 +16,6 @@ import java.util.logging.Level;
 
 public class Database {
 
-    @Getter
     private static Data data;
     private static final MySQLData MYSQL_DATA = new MySQLData();
     private static final SQLiteData SQLITE_DATA = new SQLiteData();
@@ -63,5 +61,9 @@ public class Database {
 
     public static void clearData(UUID uniqueId) {
         data.clear(uniqueId);
+    }
+
+    public static Data getData() {
+        return data;
     }
 }

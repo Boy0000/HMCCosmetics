@@ -5,7 +5,6 @@ import com.hibiscusmc.hmccosmetics.cosmetic.types.CosmeticBackpackType;
 import com.hibiscusmc.hmccosmetics.user.CosmeticUser;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import com.hibiscusmc.hmccosmetics.util.packets.HMCCPacketManager;
-import lombok.Getter;
 import me.lojosho.hibiscuscommons.nms.NMSHandlers;
 import me.lojosho.hibiscuscommons.nms.NMSPacketBuilder;
 import me.lojosho.hibiscuscommons.packets.wrapper.PacketWrapper;
@@ -26,14 +25,10 @@ import java.util.UUID;
 
 public class UserBackpackManager {
 
-    @Getter
     private boolean backpackHidden;
-    @Getter
     private final int invisibleArmorStand;
     private ArrayList<Integer> particleCloud = new ArrayList<>();
-    @Getter
     private final CosmeticUser user;
-    @Getter
     private final UserEntity entityManager;
 
     public UserBackpackManager(CosmeticUser user) {
@@ -46,6 +41,22 @@ public class UserBackpackManager {
 
     public int getFirstArmorStandId() {
         return invisibleArmorStand;
+    }
+
+    public boolean isBackpackHidden() {
+        return backpackHidden;
+    }
+
+    public int getInvisibleArmorStand() {
+        return invisibleArmorStand;
+    }
+
+    public CosmeticUser getUser() {
+        return user;
+    }
+
+    public UserEntity getEntityManager() {
+        return entityManager;
     }
 
     public void spawnBackpack(CosmeticBackpackType cosmeticBackpackType) {

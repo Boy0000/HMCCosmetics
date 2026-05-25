@@ -4,7 +4,6 @@ import com.hibiscusmc.hmccosmetics.HMCCosmeticsPlugin;
 import com.hibiscusmc.hmccosmetics.config.section.Wardrobe;
 import com.hibiscusmc.hmccosmetics.config.section.WardrobeLocation;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
-import lombok.Getter;
 import me.lojosho.hibiscuscommons.config.serializer.LocationSerializer;
 import me.lojosho.shaded.configurate.CommentedConfigurationNode;
 import me.lojosho.shaded.configurate.ConfigurateException;
@@ -72,58 +71,32 @@ public class WardrobeSettings {
     private static final String TRANSITION_FADE_OUT_PATH = "title-fade-out";
 
     private static ConfigurationNode configRoot;
-    @Getter
     private static boolean disableOnDamage;
-    @Getter
     private static boolean portable;
-    @Getter
     private static boolean alwaysDisplay;
-    @Getter
     private static int rotationSpeed;
-    @Getter
     private static int spawnDelay;
-    @Getter
     private static int despawnDelay;
-    @Getter
     private static float bossbarProgress;
-    @Getter
     private static boolean applyCosmeticsOnClose;
-    @Getter
     private static boolean tryCosmeticsInWardrobe;
-    @Getter
     private static boolean equipPumpkin;
-    @Getter
     private static boolean returnLastLocation;
-    @Getter
     private static boolean enabledBossbar;
-    @Getter
     private static boolean enterOpenMenu;
-    @Getter
     private static boolean forceExitGamemode;
-    @Getter
     private static boolean damagedKicked;
-    @Getter
     private static boolean preventDamage;
-    @Getter
     private static GameMode exitGamemode;
     private static final HashMap<String, Wardrobe> wardrobes = new HashMap<>();
-    @Getter
     private static String bossbarMessage;
-    @Getter
     private static BossBar.Overlay bossbarOverlay;
-    @Getter
     private static BossBar.Color bossbarColor;
-    @Getter
     private static boolean enabledTransition;
-    @Getter
     private static String transitionText;
-    @Getter
     private static int transitionDelay;
-    @Getter
     private static int transitionFadeIn;
-    @Getter
     private static int transitionStay;
-    @Getter
     private static int transitionFadeOut;
 
     public static void load(ConfigurationNode source) {
@@ -361,5 +334,109 @@ public class WardrobeSettings {
 
     public static @NotNull File getWardrobeDefaultFile() {
         return new File(HMCCosmeticsPlugin.getInstance().getDataFolder() + "/wardrobes/defaultwardrobe.yml");
+    }
+
+    public static boolean isDisableOnDamage() {
+        return disableOnDamage;
+    }
+
+    public static boolean isPortable() {
+        return portable;
+    }
+
+    public static boolean isAlwaysDisplay() {
+        return alwaysDisplay;
+    }
+
+    public static int getRotationSpeed() {
+        return rotationSpeed;
+    }
+
+    public static int getSpawnDelay() {
+        return spawnDelay;
+    }
+
+    public static int getDespawnDelay() {
+        return despawnDelay;
+    }
+
+    public static float getBossbarProgress() {
+        return bossbarProgress;
+    }
+
+    public static boolean isApplyCosmeticsOnClose() {
+        return applyCosmeticsOnClose;
+    }
+
+    public static boolean isTryCosmeticsInWardrobe() {
+        return tryCosmeticsInWardrobe;
+    }
+
+    public static boolean isEquipPumpkin() {
+        return equipPumpkin;
+    }
+
+    public static boolean isReturnLastLocation() {
+        return returnLastLocation;
+    }
+
+    public static boolean isEnabledBossbar() {
+        return enabledBossbar;
+    }
+
+    public static boolean isEnterOpenMenu() {
+        return enterOpenMenu;
+    }
+
+    public static boolean isForceExitGamemode() {
+        return forceExitGamemode;
+    }
+
+    public static boolean isDamagedKicked() {
+        return damagedKicked;
+    }
+
+    public static boolean isPreventDamage() {
+        return preventDamage;
+    }
+
+    public static GameMode getExitGamemode() {
+        return exitGamemode;
+    }
+
+    public static String getBossbarMessage() {
+        return bossbarMessage;
+    }
+
+    public static BossBar.Overlay getBossbarOverlay() {
+        return bossbarOverlay;
+    }
+
+    public static BossBar.Color getBossbarColor() {
+        return bossbarColor;
+    }
+
+    public static boolean isEnabledTransition() {
+        return enabledTransition;
+    }
+
+    public static String getTransitionText() {
+        return transitionText;
+    }
+
+    public static int getTransitionDelay() {
+        return transitionDelay;
+    }
+
+    public static int getTransitionFadeIn() {
+        return transitionFadeIn;
+    }
+
+    public static int getTransitionStay() {
+        return transitionStay;
+    }
+
+    public static int getTransitionFadeOut() {
+        return transitionFadeOut;
     }
 }

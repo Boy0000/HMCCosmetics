@@ -1,8 +1,6 @@
 package com.hibiscusmc.hmccosmetics.config.section;
 
 import com.hibiscusmc.hmccosmetics.user.CosmeticUser;
-import lombok.Getter;
-import lombok.Setter;
 import org.bukkit.Location;
 import org.jetbrains.annotations.NotNull;
 
@@ -11,18 +9,15 @@ import java.io.File;
 
 public class Wardrobe {
 
-    @Getter
     private final String id;
-    @Getter @Setter
     private int distance;
-    @Getter @Setter @Nullable
+    @Nullable
     private String permission;
-    @Getter @Setter
     private WardrobeLocation location;
-    @Getter @Setter @Nullable
+    @Nullable
     private String defaultMenu;
-    @Getter @Nullable
-    private File wardrobeFile;
+    @Nullable
+    private final File wardrobeFile;
 
     /**
      * This creates a Wardrobe object with all the information that a user will need when entering.
@@ -61,5 +56,48 @@ public class Wardrobe {
         if (distance <= 0) return true;
         if (!wardrobeLocation.getWorld().equals(location.getWorld())) return false;
         return wardrobeLocation.distanceSquared(location) <= distance * distance;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public int getDistance() {
+        return distance;
+    }
+
+    public void setDistance(int distance) {
+        this.distance = distance;
+    }
+
+    @Nullable
+    public String getPermission() {
+        return permission;
+    }
+
+    public void setPermission(@Nullable String permission) {
+        this.permission = permission;
+    }
+
+    public WardrobeLocation getLocation() {
+        return location;
+    }
+
+    public void setLocation(WardrobeLocation location) {
+        this.location = location;
+    }
+
+    @Nullable
+    public String getDefaultMenu() {
+        return defaultMenu;
+    }
+
+    public void setDefaultMenu(@Nullable String defaultMenu) {
+        this.defaultMenu = defaultMenu;
+    }
+
+    @Nullable
+    public File getWardrobeFile() {
+        return wardrobeFile;
     }
 }

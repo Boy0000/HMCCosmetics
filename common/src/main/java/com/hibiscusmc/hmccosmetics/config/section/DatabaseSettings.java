@@ -1,6 +1,5 @@
 package com.hibiscusmc.hmccosmetics.config.section;
 
-import lombok.Getter;
 import me.lojosho.shaded.configurate.ConfigurationNode;
 
 public class DatabaseSettings {
@@ -17,21 +16,13 @@ public class DatabaseSettings {
     private static final String ENABLE_DELAY = "enabled";
     private static final String DELAY_LENGTH = "delay";
 
-    @Getter
     private static String databaseType;
-    @Getter
     private static String database;
-    @Getter
     private static String password;
-    @Getter
     private static String host;
-    @Getter
     private static String username;
-    @Getter
     private static int port;
-    @Getter
     private static boolean enabledDelay;
-    @Getter
     private static int delayLength;
 
     public static void load(ConfigurationNode source) {
@@ -49,5 +40,37 @@ public class DatabaseSettings {
 
         enabledDelay = delay.node(ENABLE_DELAY).getBoolean(false);
         delayLength = delay.node(DELAY_LENGTH).getInt(2);
+    }
+
+    public static String getDatabaseType() {
+        return databaseType;
+    }
+
+    public static String getDatabase() {
+        return database;
+    }
+
+    public static String getPassword() {
+        return password;
+    }
+
+    public static String getHost() {
+        return host;
+    }
+
+    public static String getUsername() {
+        return username;
+    }
+
+    public static int getPort() {
+        return port;
+    }
+
+    public static boolean isEnabledDelay() {
+        return enabledDelay;
+    }
+
+    public static int getDelayLength() {
+        return delayLength;
     }
 }

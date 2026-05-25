@@ -1,7 +1,6 @@
 package com.hibiscusmc.hmccosmetics.util.search;
 
 import com.hibiscusmc.hmccosmetics.HMCCosmeticsPlugin;
-import lombok.Getter;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
@@ -10,9 +9,7 @@ import java.util.*;
 
 public class PlayerSearchManager {
 
-    @Getter
     private final HMCCosmeticsPlugin plugin;
-    @Getter
     private final PlayerSearchEngine engine;
 
     public PlayerSearchManager(@NotNull SearchEngine engine, @NotNull HMCCosmeticsPlugin plugin) {
@@ -27,6 +24,14 @@ public class PlayerSearchManager {
 
     public @NotNull List<Player> getPlayersInRange(@NotNull Location location, double range) {
         return engine.getPlayersInRange(location, range);
+    }
+
+    public HMCCosmeticsPlugin getPlugin() {
+        return plugin;
+    }
+
+    public PlayerSearchEngine getEngine() {
+        return engine;
     }
 
     public enum SearchEngine {

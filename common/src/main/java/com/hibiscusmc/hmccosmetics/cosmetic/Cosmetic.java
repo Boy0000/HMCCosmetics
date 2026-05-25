@@ -3,9 +3,6 @@ package com.hibiscusmc.hmccosmetics.cosmetic;
 import com.hibiscusmc.hmccosmetics.cosmetic.behavior.CosmeticUpdateBehavior;
 import com.hibiscusmc.hmccosmetics.user.CosmeticUser;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.Setter;
 import me.lojosho.hibiscuscommons.config.serializer.ItemSerializer;
 import me.lojosho.shaded.configurate.ConfigurationNode;
 import me.lojosho.shaded.configurate.serialize.SerializationException;
@@ -20,8 +17,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.logging.Level;
 
-@Getter
-@Setter
 public abstract class Cosmetic {
     protected static ItemStack UNDEFINED_DISPLAY_ITEM_STACK;
 
@@ -46,7 +41,6 @@ public abstract class Cosmetic {
     private String permission;
 
     /** The display {@link ItemStack} of the cosmetic. */
-    @Getter(AccessLevel.NONE) @Setter(AccessLevel.NONE)
     private ItemStack item;
 
     /** The material string of the cosmetic. */
@@ -101,25 +95,52 @@ public abstract class Cosmetic {
         return permission != null;
     }
 
-    /**
-     * Dispatched when an update is requested upon the cosmetic. Instead, you should use {@link CosmeticUser#updateCosmetic(CosmeticSlot)})}
-     * @param user the user to preform the update against
-     */
-    @Deprecated(since = "2.8.2")
-    public void update(CosmeticUser user) {
-        if(this instanceof CosmeticUpdateBehavior behavior) {
-            behavior.dispatchUpdate(user);
-        }
+    public String getId() {
+        return id;
     }
 
-    /**
-     * Action preformed on the update. Instead, you should use {@link CosmeticUser#updateCosmetic(CosmeticSlot)})}
-     * @param user the user to preform the update against
-     */
-    @Deprecated(since = "2.8.2")
-    protected void doUpdate(final CosmeticUser user) {
-        // #update should be the preferred way of interacting with this api now.
-        this.update(user);
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getPermission() {
+        return permission;
+    }
+
+    public void setPermission(String permission) {
+        this.permission = permission;
+    }
+
+    public void setItem(ItemStack item) {
+        this.item = item;
+    }
+
+    public String getMaterial() {
+        return material;
+    }
+
+    public void setMaterial(String material) {
+        this.material = material;
+    }
+
+    public CosmeticSlot getSlot() {
+        return slot;
+    }
+
+    public void setSlot(CosmeticSlot slot) {
+        this.slot = slot;
+    }
+
+    public boolean isDyeable() {
+        return dyeable;
+    }
+
+    public void setDyeable(boolean dyeable) {
+        this.dyeable = dyeable;
+    }
+
+    public void setConfig(ConfigurationNode config) {
+        this.config = config;
     }
 
     @Nullable

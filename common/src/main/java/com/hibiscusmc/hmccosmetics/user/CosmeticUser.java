@@ -23,8 +23,6 @@ import com.hibiscusmc.hmccosmetics.user.manager.UserWardrobeManager;
 import com.hibiscusmc.hmccosmetics.util.HMCCInventoryUtils;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import com.hibiscusmc.hmccosmetics.util.packets.HMCCPacketManager;
-import lombok.Getter;
-import lombok.Setter;
 import me.lojosho.hibiscuscommons.hooks.Hooks;
 import me.lojosho.hibiscuscommons.nms.NMSHandlers;
 import me.lojosho.hibiscuscommons.util.InventoryUtils;
@@ -50,36 +48,39 @@ import java.util.*;
 import java.util.logging.Level;
 
 public class CosmeticUser implements CosmeticHolder {
-    @Getter
     private final UUID uniqueId;
     private int taskId = -1;
     private final HashMap<CosmeticSlot, Cosmetic> playerCosmetics = new HashMap<>();
     private UserWardrobeManager userWardrobeManager;
     private UserBalloonManager userBalloonManager;
-    @Getter @Nullable
-    private UserBackpackManager userBackpackManager;
+    @Nullable private UserBackpackManager userBackpackManager;
 
     // Cosmetic Settings/Toggles
     private final ArrayList<HiddenReason> hiddenReason = new ArrayList<>();
     private final HashMap<CosmeticSlot, Color> colors = new HashMap<>();
 
-    @Getter @Setter
     @ApiStatus.Internal
     private boolean hidingBackpackPose = false; // This is so dumb, but I need to know if a user has their backpack hidden because of their pose. See #214. Probably move over to a better system in the future.
 
-    /**
-     * Use {@link #CosmeticUser(UUID)} instead and use {@link #initialize(UserData)} to populate the user with data.
-     * @param uuid
-     * @param data
-     */
-    @Deprecated(forRemoval = true, since = "2.7.5")
-    public CosmeticUser(UUID uuid, UserData data) {
-        this(uuid);
-        initialize(data);
-    }
-
     public CosmeticUser(@NotNull UUID uuid) {
         this.uniqueId = uuid;
+    }
+
+    public UUID getUniqueId() {
+        return uniqueId;
+    }
+
+    @Nullable
+    public UserBackpackManager getUserBackpackManager() {
+        return userBackpackManager;
+    }
+
+    public boolean isHidingBackpackPose() {
+        return hidingBackpackPose;
+    }
+
+    public void setHidingBackpackPose(boolean hidingBackpackPose) {
+        this.hidingBackpackPose = hidingBackpackPose;
     }
 
     /**

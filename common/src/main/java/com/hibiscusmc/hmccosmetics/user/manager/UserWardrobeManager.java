@@ -14,8 +14,6 @@ import com.hibiscusmc.hmccosmetics.util.HMCCInventoryUtils;
 import com.hibiscusmc.hmccosmetics.util.HMCCServerUtils;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import com.hibiscusmc.hmccosmetics.util.packets.HMCCPacketManager;
-import lombok.Getter;
-import lombok.Setter;
 import me.lojosho.hibiscuscommons.nms.NMSHandlers;
 import me.lojosho.hibiscuscommons.nms.NMSPacketBuilder;
 import me.lojosho.hibiscuscommons.nms.NMSPacketSender;
@@ -41,37 +39,20 @@ import java.util.logging.Level;
 
 public class UserWardrobeManager {
 
-    @Getter
     private final int NPC_ID;
-    @Getter
     private final int ARMORSTAND_ID;
-    @Getter
     private final UUID WARDROBE_UUID;
-    @Getter
     private String npcName;
-    @Getter
     private GameMode originalGamemode;
-    @Getter
     private final CosmeticUser user;
-    @Getter
     private final Wardrobe wardrobe;
-    @Getter
     private final WardrobeLocation wardrobeLocation;
-    @Getter
     private final Location viewingLocation;
-    @Getter
     private final Location npcLocation;
-    @Getter
     private Location exitLocation;
-    @Getter
     private BossBar bossBar;
-    @Getter
     private boolean active;
-    @Setter
-    @Getter
     private WardrobeStatus wardrobeStatus;
-    @Getter
-    @Setter
     private Menu lastOpenMenu;
 
     private NMSPacketBuilder packetBuilder = NMSHandlers.getHandler().getPacketBuilder();
@@ -376,6 +357,74 @@ public class UserWardrobeManager {
         };
 
         runnable.runTaskTimer(HMCCosmeticsPlugin.getInstance(), 0, 2);
+    }
+
+    public int getNPC_ID() {
+        return NPC_ID;
+    }
+
+    public int getARMORSTAND_ID() {
+        return ARMORSTAND_ID;
+    }
+
+    public UUID getWARDROBE_UUID() {
+        return WARDROBE_UUID;
+    }
+
+    public String getNpcName() {
+        return npcName;
+    }
+
+    public GameMode getOriginalGamemode() {
+        return originalGamemode;
+    }
+
+    public CosmeticUser getUser() {
+        return user;
+    }
+
+    public Wardrobe getWardrobe() {
+        return wardrobe;
+    }
+
+    public WardrobeLocation getWardrobeLocation() {
+        return wardrobeLocation;
+    }
+
+    public Location getViewingLocation() {
+        return viewingLocation;
+    }
+
+    public Location getNpcLocation() {
+        return npcLocation;
+    }
+
+    public Location getExitLocation() {
+        return exitLocation;
+    }
+
+    public BossBar getBossBar() {
+        return bossBar;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public WardrobeStatus getWardrobeStatus() {
+        return wardrobeStatus;
+    }
+
+    public void setWardrobeStatus(WardrobeStatus wardrobeStatus) {
+        this.wardrobeStatus = wardrobeStatus;
+    }
+
+    public Menu getLastOpenMenu() {
+        return lastOpenMenu;
+    }
+
+    public void setLastOpenMenu(Menu lastOpenMenu) {
+        this.lastOpenMenu = lastOpenMenu;
     }
 
     public enum WardrobeStatus {

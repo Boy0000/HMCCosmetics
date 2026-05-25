@@ -1,7 +1,6 @@
 package com.hibiscusmc.hmccosmetics.util.search;
 
 import com.hibiscusmc.hmccosmetics.HMCCosmeticsPlugin;
-import lombok.Getter;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
@@ -11,7 +10,6 @@ import java.util.List;
 
 public abstract class PlayerSearchEngine implements Listener {
 
-    @Getter
     private final HMCCosmeticsPlugin instance;
 
     public PlayerSearchEngine(@NotNull HMCCosmeticsPlugin plugin) {
@@ -20,5 +18,9 @@ public abstract class PlayerSearchEngine implements Listener {
 
     public List<Player> getPlayersInRange(Location location, double range) {
         return List.of();
+    }
+
+    public HMCCosmeticsPlugin getInstance() {
+        return instance;
     }
 }

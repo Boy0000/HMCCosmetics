@@ -1,6 +1,5 @@
 package com.hibiscusmc.hmccosmetics.cosmetic;
 
-import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -8,7 +7,6 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-@Getter
 public class CosmeticSlot {
     private static final ConcurrentHashMap<String, CosmeticSlot> REGISTRY = new ConcurrentHashMap<>();
 
@@ -25,6 +23,11 @@ public class CosmeticSlot {
 
     private CosmeticSlot(@NotNull String name) {
         this.name = name;
+    }
+
+    @NotNull
+    public String getName() {
+        return name;
     }
 
     /**
