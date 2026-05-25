@@ -50,7 +50,7 @@ items:
       - 0
     item:
       material: PAPER
-      model-data: 18
+      customModelData: 18
       name: "<blue>Backpack Cosmetics"
       amount: 1
     type: empty
@@ -63,7 +63,7 @@ items:
       - 18
     item:
       material: PAPER
-      model-data: 19
+      customModelData: 19
       name: "<blue>Hand Cosmetics"
       amount: 1
     type: empty
@@ -76,7 +76,7 @@ items:
       - 27
     item:
       material: PAPER
-      model-data: 20
+      customModelData: 20
       name: "<blue>Balloon Cosmetics"
       amount: 1
     type: empty
@@ -89,7 +89,7 @@ items:
       - 36
     item:
       material: PAPER
-      model-data: 17
+      customModelData: 17
       name: "<blue>Hat Cosmetics"
       amount: 1
     type: empty

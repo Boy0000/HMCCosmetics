@@ -3,22 +3,22 @@ default:
   distance: -1
   # Permission required to use the wardrobe.
   permission: "hmccosmetics.wardrobe.default"
-  default-menu: defaultmenu
-  npc-location:
+  defaultMenu: defaultmenu
+  npcLocation:
     world: "world"
     x: 0
     y: 0
     z: 0
     yaw: 0
     pitch: 0
-  viewer-location:
+  viewerLocation:
     world: "world"
     x: 5
     y: 0
     z: 5
     yaw: 0
     pitch: 0
-  leave-location:
+  leaveLocation:
     world: "world"
     x: 5
     y: 5

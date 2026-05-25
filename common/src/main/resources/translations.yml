@@ -1,24 +1,24 @@
-user-cosmetic:
+userCosmetic:
   offline: "Offline"
-  invalid-user: "Invalid User"
-unlocked-cosmetic:
+  invalidUser: "Invalid User"
+unlockedCosmetic:
   true: "true"
   false: "false"
-equipped-cosmetic:
+equippedCosmetic:
   true: "true"
   false: "false"
-in-wardrobe:
+inWardrobe:
   true: "true"
   false: "false"
-using-cosmetic:
+usingCosmetic:
   true: "true"
   false: "false"
 hidden:
   true: "true"
   false: "false"
-current-cosmetic:
-  no-cosmetic: "No Cosmetic"
+currentCosmetic:
+  noCosmetic: "No Cosmetic"
   none: "none"
-amount-cosmetic:
+amountCosmetic:
   1: "1"
   10: "10"

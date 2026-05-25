@@ -93,9 +93,9 @@ public class InternalDyeMenu implements DyeMenu {
             }
         }
 
-        if (!config.node("primary-color-item").virtual()) {
+        if (!config.node("primaryColorItem").virtual()) {
             try {
-                PRIMARY_COLOR_ITEM = ItemSerializer.INSTANCE.deserialize(ItemStack.class, config.node("primary-color-item"));
+                PRIMARY_COLOR_ITEM = ItemSerializer.INSTANCE.deserialize(ItemStack.class, config.node("primaryColorItem"));
                 if (PRIMARY_COLOR_ITEM.getType() == Material.AIR) {
                     MessagesUtil.sendDebugMessages("Internal Dye Menu Primary Color Item has returned AIR, defaulting to use the cosmetic item itself", Level.WARNING);
                     PRIMARY_COLOR_ITEM = null;
@@ -104,9 +104,9 @@ public class InternalDyeMenu implements DyeMenu {
                 e.printStackTrace();
             }
         }
-        if (!config.node("secondary-color-item").virtual()) {
+        if (!config.node("secondaryColorItem").virtual()) {
             try {
-                SECONDARY_COLOR_ITEM = ItemSerializer.INSTANCE.deserialize(ItemStack.class, config.node("secondary-color-item"));
+                SECONDARY_COLOR_ITEM = ItemSerializer.INSTANCE.deserialize(ItemStack.class, config.node("secondaryColorItem"));
                 if (SECONDARY_COLOR_ITEM.getType() == Material.AIR) {
                     MessagesUtil.sendDebugMessages("Internal Dye Menu Secondary Color Item has returned AIR, defaulting to use the cosmetic item itself", Level.WARNING);
                     SECONDARY_COLOR_ITEM = null;

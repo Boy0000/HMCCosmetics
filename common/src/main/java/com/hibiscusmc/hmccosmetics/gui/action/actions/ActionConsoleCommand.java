@@ -10,7 +10,7 @@ import org.bukkit.entity.Player;
 public class ActionConsoleCommand extends Action {
 
     public ActionConsoleCommand() {
-        super("console-command");
+        super("consoleCommand");
     }
 
     @Override

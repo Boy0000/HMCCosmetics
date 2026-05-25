@@ -94,7 +94,7 @@ public final class HMCCosmeticsPlugin extends HibiscusPlugin {
         final File translationFile = Path.of(getInstance().getDataFolder().getPath(), "translations.yml").toFile();
         try {
             CommentedConfiguration.loadConfiguration(configFile).syncWithConfig(configFile, getInstance().getResource("config.yml"),
-                    "database-settings", "wardrobe.wardrobes", "debug-mode", "wardrobe.viewer-location", "wardrobe.npc-location", "wardrobe.wardrobe-location", "wardrobe.leave-location");
+                    "databaseSettings", "wardrobe.wardrobes", "debugMode", "wardrobe.viewerLocation", "wardrobe.npcLocation", "wardrobe.wardrobeLocation", "wardrobe.leaveLocation");
             CommentedConfiguration.loadConfiguration(messageFile).syncWithConfig(messageFile, getInstance().getResource("messages.yml"));
             CommentedConfiguration.loadConfiguration(translationFile).syncWithConfig(translationFile, getInstance().getResource("translations.yml"));
         } catch (Exception e) {
@@ -195,7 +195,7 @@ public final class HMCCosmeticsPlugin extends HibiscusPlugin {
         try {
             Settings.load(loader.load(ConfigurationOptions.defaults()));
             WardrobeSettings.load(loader.load().node("wardrobe"));
-            DatabaseSettings.load(loader.load().node("database-settings"));
+            DatabaseSettings.load(loader.load().node("databaseSettings"));
             configLoader = loader;
         } catch (Exception e) {
             throw new RuntimeException(e);

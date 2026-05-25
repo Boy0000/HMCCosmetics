@@ -30,14 +30,14 @@ public class CosmeticBalloonType extends Cosmetic implements CosmeticUpdateBehav
         super(id, config);
 
         String modelId = config.node("model").getString();
-        showLead = config.node("show-lead").getBoolean(Settings.isBalloonDefaultShowLead());
+        showLead = config.node("showLead").getBoolean(Settings.isBalloonDefaultShowLead());
 
-        ConfigurationNode balloonOffsetNode = config.node("balloon-offset");
+        ConfigurationNode balloonOffsetNode = config.node("balloonOffset");
         balloonOffset = balloonOffsetNode.virtual() ? Settings.getBalloonOffset() : Settings.loadVector(balloonOffsetNode);
 
         try {
-            if (!config.node("dyeable-parts").virtual()) {
-                dyeableParts = config.node("dyeable-parts").getList(String.class);
+            if (!config.node("dyeableParts").virtual()) {
+                dyeableParts = config.node("dyeableParts").getList(String.class);
             }
         } catch (SerializationException e) {
             // Seriously?

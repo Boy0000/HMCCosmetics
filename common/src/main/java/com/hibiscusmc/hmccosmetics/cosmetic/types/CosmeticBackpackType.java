@@ -33,8 +33,8 @@ public class CosmeticBackpackType extends Cosmetic implements CosmeticUpdateBeha
     public CosmeticBackpackType(String id, ConfigurationNode config) {
         super(id, config);
 
-        if (!config.node("firstperson-item").virtual()) {
-            this.firstPersonBackpack = generateItemStack(config.node("firstperson-item"));
+        if (!config.node("firstPersonItem").virtual()) {
+            this.firstPersonBackpack = generateItemStack(config.node("firstPersonItem"));
             this.height = config.node("height").getInt(5);
         }
     }

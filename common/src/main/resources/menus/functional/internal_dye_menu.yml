@@ -5,9 +5,9 @@
 # Default configs:
 # Nexo: "material: nexo:paintbrush"
 # ItemsAdder: "material: itemsadder:hmccosmetics:paintbrush"
-primary-color-item:
+primaryColorItem:
   material: LEATHER_HORSE_ARMOR
-secondary-color-item:
+secondaryColorItem:
   material: LEATHER_HORSE_ARMOR
 
 # $ = Primary Colors

@@ -50,9 +50,9 @@ public class Menu {
 
         title = config.node("title").getString("chest");
         rows = config.node("rows").getInt(1);
-        cooldown = config.node("click-cooldown").getLong(Settings.getDefaultMenuCooldown());
+        cooldown = config.node("clickCooldown").getLong(Settings.getDefaultMenuCooldown());
         permissionNode = config.node("permission").getString("");
-        refreshRate = config.node("refresh-rate").getInt(-1);
+        refreshRate = config.node("refreshRate").getInt(-1);
         shading = config.node("shading").getBoolean(Settings.isDefaultShading());
 
         items = new HashMap<>();
@@ -166,7 +166,7 @@ public class Menu {
     public void openMenu(@NotNull Player viewer, @NotNull CosmeticHolder cosmeticHolder, boolean ignorePermission) {
         if (!ignorePermission && !permissionNode.isEmpty()) {
             if (!viewer.hasPermission(permissionNode) && !viewer.isOp()) {
-                MessagesUtil.sendMessage(viewer, "no-permission");
+                MessagesUtil.sendMessage(viewer, "noPermission");
                 return;
             }
         }
@@ -300,7 +300,7 @@ public class Menu {
                     Long userCooldown = Menus.getCooldown(uuid);
                     if (userCooldown != 0 && (System.currentTimeMillis() - Menus.getCooldown(uuid) <= getCooldown())) {
                         MessagesUtil.sendDebugMessages("Cooldown for " + viewer.getUniqueId() + " System time: " + System.currentTimeMillis() + " Cooldown: " + Menus.getCooldown(viewer.getUniqueId()) + " Difference: " + (System.currentTimeMillis() - Menus.getCooldown(viewer.getUniqueId())));
-                        MessagesUtil.sendMessage(viewer, "on-click-cooldown");
+                        MessagesUtil.sendMessage(viewer, "onClickCooldown");
                         return;
                     } else {
                         Menus.addCooldown(uuid, System.currentTimeMillis());

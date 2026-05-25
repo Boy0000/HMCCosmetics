@@ -28,34 +28,34 @@ import java.util.stream.Stream;
 
 public class WardrobeSettings {
 
-    private static final String DISABLE_ON_DAMAGE_PATH = "disable-on-damage";
+    private static final String DISABLE_ON_DAMAGE_PATH = "disableOnDamage";
     private static final String PORTABLE_PATH = "portable";
-    private static final String ALWAYS_DISPLAY_PATH = "always-display";
-    private static final String ROTATION_SPEED_PATH = "rotation-speed";
-    private static final String SPAWN_DELAY_PATH = "spawn-delay";
-    private static final String DESPAWN_DELAY_PATH = "despawn-delay";
-    private static final String APPLY_COSMETICS_ON_CLOSE = "apply-cosmetics-on-close";
-    private static final String OPEN_SOUND = "open-sound";
-    private static final String CLOSE_SOUND = "close-sound";
-    private static final String NPC_LOCATION_PATH = "npc-location";
-    private static final String VIEWER_LOCATION_PATH = "viewer-location";
-    private static final String LEAVE_LOCATION_PATH = "leave-location";
-    private static final String EQUIP_PUMPKIN_WARDROBE = "equip-pumpkin";
-    private static final String TRY_COSMETICS_WARDROBE = "unchecked-wardrobe-cosmetics";
-    private static final String RETURN_LAST_LOCATION = "return-last-location";
-    private static final String DAMAGE_KICK_PATH = "damage-kicked";
-    private static final String PREVENT_DAMAGE_PATH = "prevent-damage";
+    private static final String ALWAYS_DISPLAY_PATH = "alwaysDisplay";
+    private static final String ROTATION_SPEED_PATH = "rotationSpeed";
+    private static final String SPAWN_DELAY_PATH = "spawnDelay";
+    private static final String DESPAWN_DELAY_PATH = "despawnDelay";
+    private static final String APPLY_COSMETICS_ON_CLOSE = "applyCosmeticsOnClose";
+    private static final String OPEN_SOUND = "openSound";
+    private static final String CLOSE_SOUND = "closeSound";
+    private static final String NPC_LOCATION_PATH = "npcLocation";
+    private static final String VIEWER_LOCATION_PATH = "viewerLocation";
+    private static final String LEAVE_LOCATION_PATH = "leaveLocation";
+    private static final String EQUIP_PUMPKIN_WARDROBE = "equipPumpkin";
+    private static final String TRY_COSMETICS_WARDROBE = "uncheckedWardrobeCosmetics";
+    private static final String RETURN_LAST_LOCATION = "returnLastLocation";
+    private static final String DAMAGE_KICK_PATH = "damageKicked";
+    private static final String PREVENT_DAMAGE_PATH = "preventDamage";
 
-    private static final String WARDROBE_MENU_OPTIONS = "menu-options";
-    private static final String WARDROBE_ENTER_OPEN_MENU_PATH = "enter-open-menu";
+    private static final String WARDROBE_MENU_OPTIONS = "menuOptions";
+    private static final String WARDROBE_ENTER_OPEN_MENU_PATH = "enterOpenMenu";
 
-    private static final String GAMEMODE_OPTIONS_PATH = "gamemode-options";
-    private static final String FORCE_EXIT_GAMEMODE_PATH = "exit-gamemode-enabled";
-    private static final String EXIT_GAMEMODE_PATH = "exit-gamemode";
+    private static final String GAMEMODE_OPTIONS_PATH = "gamemodeOptions";
+    private static final String FORCE_EXIT_GAMEMODE_PATH = "exitGamemodeEnabled";
+    private static final String EXIT_GAMEMODE_PATH = "exitGamemode";
     private static final String WARDROBES_PATH = "wardrobes";
     private static final String PERMISSION_PATH = "permission";
     private static final String DISTANCE_PATH = "distance";
-    private static final String WARDROBE_DEFAULT_MENU = "default-menu";
+    private static final String WARDROBE_DEFAULT_MENU = "defaultMenu";
     private static final String BOSSBAR_PATH = "bossbar";
     private static final String BOSSBAR_ENABLE_PATH = "enabled";
     private static final String BOSSBAR_TEXT_PATH = "text";
@@ -66,9 +66,9 @@ public class WardrobeSettings {
     private static final String TRANSITION_ENABLE_PATH = "enabled";
     private static final String TRANSITION_DELAY_PATH = "delay";
     private static final String TRANSITION_TEXT_PATH = "text";
-    private static final String TRANSITION_FADE_IN_PATH = "title-fade-in";
-    private static final String TRANSITION_STAY_PATH = "title-stay";
-    private static final String TRANSITION_FADE_OUT_PATH = "title-fade-out";
+    private static final String TRANSITION_FADE_IN_PATH = "titleFadeIn";
+    private static final String TRANSITION_STAY_PATH = "titleStay";
+    private static final String TRANSITION_FADE_OUT_PATH = "titleFadeOut";
 
     private static ConfigurationNode configRoot;
     private static boolean disableOnDamage;
@@ -215,7 +215,6 @@ public class WardrobeSettings {
 
     /**
      * Sets where the NPC/Mannequin will spawn in the wardrobe
-     * @param newLocation
      */
     public static void setNPCLocation(Wardrobe wardrobe, Location newLocation) {
         wardrobe.getLocation().setNpcLocation(newLocation);
@@ -224,12 +223,12 @@ public class WardrobeSettings {
         if (wardrobeFile == null) return;
         YamlConfiguration config = YamlConfiguration.loadConfiguration(wardrobeFile);
 
-        config.set(wardrobe.getId() + ".npc-location." + "world", newLocation.getWorld().getName());
-        config.set(wardrobe.getId() + ".npc-location." + "x", newLocation.getX());
-        config.set(wardrobe.getId() + ".npc-location." + "y", newLocation.getY());
-        config.set(wardrobe.getId() + ".npc-location." + "z", newLocation.getZ());
-        config.set(wardrobe.getId() + ".npc-location." + "yaw", newLocation.getYaw());
-        config.set(wardrobe.getId() + ".npc-location." + "pitch", newLocation.getPitch());
+        config.set(wardrobe.getId() + ".npcLocation.world", newLocation.getWorld().getName());
+        config.set(wardrobe.getId() + ".npcLocation.x", newLocation.getX());
+        config.set(wardrobe.getId() + ".npcLocation.y", newLocation.getY());
+        config.set(wardrobe.getId() + ".npcLocation.z", newLocation.getZ());
+        config.set(wardrobe.getId() + ".npcLocation.yaw", newLocation.getYaw());
+        config.set(wardrobe.getId() + ".npcLocation.pitch", newLocation.getPitch());
 
         saveConfig(config, wardrobeFile);
     }
@@ -244,12 +243,12 @@ public class WardrobeSettings {
         if (wardrobeFile == null) return;
         YamlConfiguration config = YamlConfiguration.loadConfiguration(wardrobeFile);
 
-        config.set(wardrobe.getId() + ".viewer-location.world", newLocation.getWorld().getName());
-        config.set(wardrobe.getId() + ".viewer-location.x", newLocation.getX());
-        config.set(wardrobe.getId() + ".viewer-location.y", newLocation.getY());
-        config.set(wardrobe.getId() + ".viewer-location.z", newLocation.getZ());
-        config.set(wardrobe.getId() + ".viewer-location.yaw", newLocation.getYaw());
-        config.set(wardrobe.getId() + ".viewer-location.pitch", newLocation.getPitch());
+        config.set(wardrobe.getId() + ".viewerLocation.world", newLocation.getWorld().getName());
+        config.set(wardrobe.getId() + ".viewerLocation.x", newLocation.getX());
+        config.set(wardrobe.getId() + ".viewerLocation.y", newLocation.getY());
+        config.set(wardrobe.getId() + ".viewerLocation.z", newLocation.getZ());
+        config.set(wardrobe.getId() + ".viewerLocation.yaw", newLocation.getYaw());
+        config.set(wardrobe.getId() + ".viewerLocation.pitch", newLocation.getPitch());
 
         saveConfig(config, wardrobeFile);
     }
@@ -264,12 +263,12 @@ public class WardrobeSettings {
         if (wardrobeFile == null) return;
         YamlConfiguration config = YamlConfiguration.loadConfiguration(wardrobeFile);
 
-        config.set(wardrobe.getId() + ".leave-location.world", newLocation.getWorld().getName());
-        config.set(wardrobe.getId() + ".leave-location.x", newLocation.getX());
-        config.set(wardrobe.getId() + ".leave-location.y", newLocation.getY());
-        config.set(wardrobe.getId() + ".leave-location.z", newLocation.getZ());
-        config.set(wardrobe.getId() + ".leave-location.yaw", newLocation.getYaw());
-        config.set(wardrobe.getId() + ".leave-location.pitch", newLocation.getPitch());
+        config.set(wardrobe.getId() + ".leaveLocation.world", newLocation.getWorld().getName());
+        config.set(wardrobe.getId() + ".leaveLocation.x", newLocation.getX());
+        config.set(wardrobe.getId() + ".leaveLocation.y", newLocation.getY());
+        config.set(wardrobe.getId() + ".leaveLocation.z", newLocation.getZ());
+        config.set(wardrobe.getId() + ".leaveLocation.yaw", newLocation.getYaw());
+        config.set(wardrobe.getId() + ".leaveLocation.pitch", newLocation.getPitch());
 
         saveConfig(config, wardrobeFile);
     }
@@ -305,7 +304,7 @@ public class WardrobeSettings {
         if (wardrobeFile == null) return;
         YamlConfiguration config = YamlConfiguration.loadConfiguration(wardrobeFile);
 
-        config.set(wardrobe.getId() + ".default-menu", defaultMenu);
+        config.set(wardrobe.getId() + ".defaultMenu", defaultMenu);
 
         saveConfig(config, wardrobeFile);
     }

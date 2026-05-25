@@ -46,7 +46,7 @@ public class TypeCosmetic extends Type {
         final Cosmetic cosmetic = Cosmetics.getCosmetic(cosmeticName);
         if (cosmetic == null) {
             MessagesUtil.sendDebugMessages("No Cosmetic Found");
-            MessagesUtil.sendMessage(viewer, "invalid-cosmetic");
+            MessagesUtil.sendMessage(viewer, "invalidCosmetic");
             return;
         }
 
@@ -55,9 +55,9 @@ public class TypeCosmetic extends Type {
 
         if (!cosmeticHolder.canEquipCosmetic(cosmetic)) {
             MessagesUtil.sendDebugMessages("No Cosmetic Permission");
-            MessagesUtil.sendMessage(viewer, "no-cosmetic-permission");
+            MessagesUtil.sendMessage(viewer, "noCosmeticPermission");
             try {
-                if (!actionConfig.node("no-permission").virtual()) actionStrings.addAll(actionConfig.node("no-permission").getList(String.class));
+                if (!actionConfig.node("noPermission").virtual()) actionStrings.addAll(actionConfig.node("noPermission").getList(String.class));
                 Actions.runActions(viewer, cosmeticHolder, actionStrings);
             } catch (SerializationException e) {
                 e.printStackTrace();
@@ -87,27 +87,27 @@ public class TypeCosmetic extends Type {
 
             if (clickType != null) {
                 if (clickType.isLeftClick()) {
-                    if (!actionConfig.node("left-click").virtual()) actionStrings.addAll(actionConfig.node("left-click").getList(String.class));
+                    if (!actionConfig.node("leftClick").virtual()) actionStrings.addAll(actionConfig.node("leftClick").getList(String.class));
                 }
                 if (clickType.isRightClick()) {
-                    if (!actionConfig.node("right-click").virtual()) actionStrings.addAll(actionConfig.node("right-click").getList(String.class));
+                    if (!actionConfig.node("rightClick").virtual()) actionStrings.addAll(actionConfig.node("rightClick").getList(String.class));
                 }
                 if (clickType.equals(ClickType.SHIFT_LEFT)) {
-                    if (!actionConfig.node("shift-left-click").virtual()) actionStrings.addAll(actionConfig.node("shift-left-click").getList(String.class));
+                    if (!actionConfig.node("shiftLeftClick").virtual()) actionStrings.addAll(actionConfig.node("shiftLeftClick").getList(String.class));
                 }
                 if (clickType.equals(ClickType.SHIFT_RIGHT)) {
-                    if (!actionConfig.node("shift-right-click").virtual()) actionStrings.addAll(actionConfig.node("shift-right-click").getList(String.class));
+                    if (!actionConfig.node("shiftRightClick").virtual()) actionStrings.addAll(actionConfig.node("shiftRightClick").getList(String.class));
                 }
             }
 
             if (isUnEquippingCosmetic) {
-                if (!actionConfig.node("on-unequip").virtual()) actionStrings.addAll(actionConfig.node("on-unequip").getList(String.class));
-                MessagesUtil.sendDebugMessages("on-unequip");
+                if (!actionConfig.node("onUnequip").virtual()) actionStrings.addAll(actionConfig.node("onUnequip").getList(String.class));
+                MessagesUtil.sendDebugMessages("onUnequip");
                 cosmeticHolder.removeCosmeticSlot(cosmetic);
             } else {
-                if (!actionConfig.node("on-equip").virtual()) actionStrings.addAll(actionConfig.node("on-equip").getList(String.class));
-                MessagesUtil.sendDebugMessages("on-equip");
-                MessagesUtil.sendDebugMessages("Preparing for on-equip with the following checks:");
+                if (!actionConfig.node("onEquip").virtual()) actionStrings.addAll(actionConfig.node("onEquip").getList(String.class));
+                MessagesUtil.sendDebugMessages("onEquip");
+                MessagesUtil.sendDebugMessages("Preparing for onEquip with the following checks:");
                 MessagesUtil.sendDebugMessages("CosmeticDyeable? " + cosmetic.isDyeable() + " / isDyeClick? " + isDyeClick + " / isHMCColorActive? " + Hooks.isActiveHook("HMCColor"));
                 // TODO: Redo this
                 if (cosmetic.isDyeable() && isDyeClick && DyeMenuProvider.canOpenDyeMenu()) {
@@ -147,9 +147,9 @@ public class TypeCosmetic extends Type {
             return itemStack;
         }
 
-        if (cosmeticHolder.hasCosmeticInSlot(cosmetic) && !config.node("equipped-item").virtual()) {
+        if (cosmeticHolder.hasCosmeticInSlot(cosmetic) && !config.node("equippedItem").virtual()) {
             MessagesUtil.sendDebugMessages("GUI Equipped Item");
-            ConfigurationNode equippedItem = config.node("equipped-item");
+            ConfigurationNode equippedItem = config.node("equippedItem");
 
             // If not defined, use the item defined in the regular item
             try {
@@ -169,9 +169,9 @@ public class TypeCosmetic extends Type {
             return itemStack;
         }
 
-        if (!cosmeticHolder.canEquipCosmetic(cosmetic, true) && !config.node("locked-item").virtual()) {
+        if (!cosmeticHolder.canEquipCosmetic(cosmetic, true) && !config.node("lockedItem").virtual()) {
             MessagesUtil.sendDebugMessages("GUI Locked Item");
-            ConfigurationNode lockedItem = config.node("locked-item");
+            ConfigurationNode lockedItem = config.node("lockedItem");
 
             // If not defined, use the item defined in the regular item
             try {

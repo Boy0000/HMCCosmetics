@@ -14,7 +14,7 @@ import java.util.concurrent.ThreadLocalRandom;
 public class ActionEquipRandom extends Action {
 
     public ActionEquipRandom() {
-        super("equip-random");
+        super("equipRandom");
     }
 
     @Override

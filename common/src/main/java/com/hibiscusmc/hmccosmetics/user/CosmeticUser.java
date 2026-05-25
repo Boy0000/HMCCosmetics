@@ -206,7 +206,7 @@ public class CosmeticUser implements CosmeticHolder {
         this.updateCosmetic();
 
         if(isHidden() && !playerCosmetics.isEmpty()) {
-            MessagesUtil.sendActionBar(getPlayer(), "hidden-cosmetics");
+            MessagesUtil.sendActionBar(getPlayer(), "hiddenCosmetics");
         }
     }
 
@@ -460,15 +460,15 @@ public class CosmeticUser implements CosmeticHolder {
      */
     public void enterWardrobe(@NotNull Wardrobe wardrobe, boolean ignoreDistance) {
         if (wardrobe.hasPermission() && !getPlayer().hasPermission(wardrobe.getPermission())) {
-            MessagesUtil.sendMessage(getPlayer(), "no-permission");
+            MessagesUtil.sendMessage(getPlayer(), "noPermission");
             return;
         }
         if (!wardrobe.canEnter(this) && !ignoreDistance) {
-            MessagesUtil.sendMessage(getPlayer(), "not-near-wardrobe");
+            MessagesUtil.sendMessage(getPlayer(), "notNearWardrobe");
             return;
         }
         if (!wardrobe.getLocation().hasAllLocations()) {
-            MessagesUtil.sendMessage(getPlayer(), "wardrobe-not-setup");
+            MessagesUtil.sendMessage(getPlayer(), "wardrobeNotSetup");
             return;
         }
         PlayerWardrobeEnterEvent event = new PlayerWardrobeEnterEvent(this, wardrobe);

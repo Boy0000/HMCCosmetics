@@ -107,7 +107,7 @@ public class UserWardrobeManager {
         List<Player> outsideViewers = HMCCPacketManager.getViewers(viewingLocation);
         outsideViewers.remove(player);
 
-        MessagesUtil.sendMessage(player, "opened-wardrobe");
+        MessagesUtil.sendMessage(player, "openedWardrobe");
 
         Runnable run = () -> {
             if (!player.isOnline()) {
@@ -224,7 +224,7 @@ public class UserWardrobeManager {
 
         if (player == null) return;
         if (!Bukkit.getServer().getAllowFlight()) player.setAllowFlight(false);
-        MessagesUtil.sendMessage(player, "closed-wardrobe");
+        MessagesUtil.sendMessage(player, "closedWardrobe");
 
         Runnable run = () -> {
             this.active = false;

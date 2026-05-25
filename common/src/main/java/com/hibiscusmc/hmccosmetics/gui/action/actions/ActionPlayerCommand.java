@@ -9,7 +9,7 @@ import org.bukkit.entity.Player;
 public class ActionPlayerCommand extends Action {
 
     public ActionPlayerCommand() {
-        super("player-command");
+        super("playerCommand");
     }
 
     @Override

@@ -54,7 +54,7 @@ public class CosmeticCommand implements CommandExecutor {
                 return true;
             }
             if (!sender.hasPermission("hmccosmetics.cmd.default")) {
-                MessagesUtil.sendMessage(sender, "no-permission");
+                MessagesUtil.sendMessage(sender, "noPermission");
                 return true;
             }
 
@@ -62,12 +62,12 @@ public class CosmeticCommand implements CommandExecutor {
             Menu menu = Menus.getDefaultMenu();
 
             if (user == null) {
-                MessagesUtil.sendMessage(sender, "invalid-player");
+                MessagesUtil.sendMessage(sender, "invalidPlayer");
                 return true;
             }
 
             if (menu == null) {
-                MessagesUtil.sendMessage(sender, "invalid-menu");
+                MessagesUtil.sendMessage(sender, "invalidMenu");
                 return true;
             }
 
@@ -90,7 +90,7 @@ public class CosmeticCommand implements CommandExecutor {
         switch (firstArgs) {
             case ("reload") -> {
                 if (!sender.hasPermission("HMCCosmetics.cmd.reload") && !sender.isOp()) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "no-permission");
+                    if (!silent) MessagesUtil.sendMessage(sender, "noPermission");
                     return true;
                 }
                 HMCCosmeticsPlugin.setup();
@@ -99,7 +99,7 @@ public class CosmeticCommand implements CommandExecutor {
             }
             case ("apply") -> {
                 if (!sender.hasPermission("hmccosmetics.cmd.apply")) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "no-permission");
+                    if (!silent) MessagesUtil.sendMessage(sender, "noPermission");
                     return true;
                 }
                 Cosmetic cosmetic;
@@ -126,31 +126,31 @@ public class CosmeticCommand implements CommandExecutor {
                 }
 
                 if (args.length == 1) {
-                    if (!silent) MessagesUtil.sendMessage(player, "not-enough-args");
+                    if (!silent) MessagesUtil.sendMessage(player, "notEnoughArgs");
                     return true;
                 }
 
                 cosmetic = Cosmetics.getCosmetic(args[1]);
 
                 if (cosmetic == null) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "invalid-cosmetic");
+                    if (!silent) MessagesUtil.sendMessage(sender, "invalidCosmetic");
                     return true;
                 }
 
                 if (player == null) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "invalid-player");
+                    if (!silent) MessagesUtil.sendMessage(sender, "invalidPlayer");
                     return true;
                 }
 
                 CosmeticUser user = CosmeticUsers.getUser(player);
 
                 if (user == null) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "invalid-player");
+                    if (!silent) MessagesUtil.sendMessage(sender, "invalidPlayer");
                     return true;
                 }
 
                 if (!user.canEquipCosmetic(cosmetic) && !console) {
-                    if (!silent) MessagesUtil.sendMessage(player, "no-cosmetic-permission");
+                    if (!silent) MessagesUtil.sendMessage(player, "noCosmeticPermission");
                     return true;
                 }
 
@@ -167,7 +167,7 @@ public class CosmeticCommand implements CommandExecutor {
                                 TagResolver.resolver(Placeholder.component("cosmetic_item_name", itemName))
                         );
 
-                if (!silent) MessagesUtil.sendMessage(player, "equip-cosmetic", placeholders);
+                if (!silent) MessagesUtil.sendMessage(player, "equipCosmetic", placeholders);
 
                 user.addCosmetic(cosmetic, color);
                 user.updateCosmetic(cosmetic.getSlot());
@@ -175,11 +175,11 @@ public class CosmeticCommand implements CommandExecutor {
             }
             case ("unapply") -> {
                 if (!sender.hasPermission("hmccosmetics.cmd.unapply")) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "no-permission");
+                    if (!silent) MessagesUtil.sendMessage(sender, "noPermission");
                     return true;
                 }
                 if (args.length == 1) {
-                    if (!silent) MessagesUtil.sendMessage(player, "not-enough-args");
+                    if (!silent) MessagesUtil.sendMessage(player, "notEnoughArgs");
                     return true;
                 }
 
@@ -189,7 +189,7 @@ public class CosmeticCommand implements CommandExecutor {
                 }
 
                 if (player == null) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "invalid-player");
+                    if (!silent) MessagesUtil.sendMessage(sender, "invalidPlayer");
                     return true;
                 }
 
@@ -202,7 +202,7 @@ public class CosmeticCommand implements CommandExecutor {
                 } else {
                     String rawSlot = args[1].toUpperCase();
                     if (!CosmeticSlot.contains(rawSlot)) {
-                        if (!silent) MessagesUtil.sendMessage(sender, "invalid-slot");
+                        if (!silent) MessagesUtil.sendMessage(sender, "invalidSlot");
                         return true;
                     }
                     cosmeticSlots = Set.of(CosmeticSlot.valueOf(rawSlot));
@@ -211,7 +211,7 @@ public class CosmeticCommand implements CommandExecutor {
                 for (CosmeticSlot cosmeticSlot : cosmeticSlots) {
                     final Cosmetic cosmetic = user.getCosmetic(cosmeticSlot);
                     if (cosmetic == null) {
-                        if (!silent) MessagesUtil.sendMessage(sender, "no-cosmetic-slot");
+                        if (!silent) MessagesUtil.sendMessage(sender, "noCosmeticSlot");
                         continue;
                     }
 
@@ -227,7 +227,7 @@ public class CosmeticCommand implements CommandExecutor {
                                     TagResolver.resolver(Placeholder.parsed("cosmeticslot", cosmeticSlot.toString())),
                                     TagResolver.resolver(Placeholder.component("cosmetic_item_name", itemName)));
 
-                    if (!silent) MessagesUtil.sendMessage(player, "unequip-cosmetic", placeholders);
+                    if (!silent) MessagesUtil.sendMessage(player, "unequipCosmetic", placeholders);
 
                     user.removeCosmeticSlot(cosmeticSlot);
                     user.updateCosmetic(cosmeticSlot);
@@ -238,7 +238,7 @@ public class CosmeticCommand implements CommandExecutor {
                 if (sender instanceof Player) player = ((Player) sender).getPlayer();
 
                 if (args.length == 1) {
-                    if (!silent) MessagesUtil.sendMessage(player, "not-enough-args");
+                    if (!silent) MessagesUtil.sendMessage(player, "notEnoughArgs");
                     return true;
                 }
 
@@ -247,17 +247,17 @@ public class CosmeticCommand implements CommandExecutor {
                 }
 
                 if (!sender.hasPermission("hmccosmetics.cmd.wardrobe")) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "no-permission");
+                    if (!silent) MessagesUtil.sendMessage(sender, "noPermission");
                     return true;
                 }
 
                 if (player == null) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "invalid-player");
+                    if (!silent) MessagesUtil.sendMessage(sender, "invalidPlayer");
                     return true;
                 }
 
                 if (!WardrobeSettings.getWardrobeNames().contains(args[1])) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "no-wardrobes");
+                    if (!silent) MessagesUtil.sendMessage(sender, "noWardrobes");
                     return true;
                 }
                 Wardrobe wardrobe = WardrobeSettings.getWardrobe(args[1]);
@@ -274,7 +274,7 @@ public class CosmeticCommand implements CommandExecutor {
             // cosmetic menu exampleMenu playerName
             case ("menu") -> {
                 if (!sender.hasPermission("hmccosmetics.cmd.menu")) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "no-permission");
+                    if (!silent) MessagesUtil.sendMessage(sender, "noPermission");
                     return true;
                 }
                 Menu menu;
@@ -291,12 +291,12 @@ public class CosmeticCommand implements CommandExecutor {
                 CosmeticUser user = CosmeticUsers.getUser(player);
 
                 if (user == null) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "invalid-player");
+                    if (!silent) MessagesUtil.sendMessage(sender, "invalidPlayer");
                     return true;
                 }
 
                 if (menu == null) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "invalid-menu");
+                    if (!silent) MessagesUtil.sendMessage(sender, "invalidMenu");
                     return true;
                 }
 
@@ -307,7 +307,7 @@ public class CosmeticCommand implements CommandExecutor {
                 if (args.length == 1) return true;
                 OfflinePlayer selectedPlayer = Bukkit.getOfflinePlayer(args[1]);
                 if (!sender.hasPermission("hmccosmetics.cmd.dataclear") && !sender.isOp()) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "no-permission");
+                    if (!silent) MessagesUtil.sendMessage(sender, "noPermission");
                     return true;
                 }
                 Database.clearData(selectedPlayer.getUniqueId());
@@ -319,35 +319,35 @@ public class CosmeticCommand implements CommandExecutor {
                 CosmeticUser user = CosmeticUsers.getUser(player);
                 if (user == null) return true;
                 if (!sender.hasPermission("hmccosmetics.cmd.dye") && !sender.isOp()) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "no-permission");
+                    if (!silent) MessagesUtil.sendMessage(sender, "noPermission");
                     return true;
                 }
 
                 if (args.length == 1) {
-                    if (!silent) MessagesUtil.sendMessage(player, "not-enough-args");
+                    if (!silent) MessagesUtil.sendMessage(player, "notEnoughArgs");
                     return true;
                 }
 
                 final String rawSlot = args[1];
                 if (!CosmeticSlot.contains(rawSlot)) {
-                    if (!silent) MessagesUtil.sendMessage(player, "invalid-slot");
+                    if (!silent) MessagesUtil.sendMessage(player, "invalidSlot");
                     return true;
                 }
                 final CosmeticSlot slot = CosmeticSlot.valueOf(rawSlot); // This is checked above. While IDEs may say the slot might be null, it will not be.
                 final Cosmetic cosmetic = user.getCosmetic(slot);
                 if (cosmetic == null) {
-                    if (!silent) MessagesUtil.sendMessage(player, "invalid-slot");
+                    if (!silent) MessagesUtil.sendMessage(player, "invalidSlot");
                     return true;
                 }
 
                 if (args.length >= 3) {
                     if (args[2].isEmpty()) {
-                        if (!silent) MessagesUtil.sendMessage(player, "invalid-color");
+                        if (!silent) MessagesUtil.sendMessage(player, "invalidColor");
                         return true;
                     }
                     Color color = HMCCServerUtils.hex2Rgb(args[2]);
                     if (color == null) {
-                        if (!silent) MessagesUtil.sendMessage(player, "invalid-color");
+                        if (!silent) MessagesUtil.sendMessage(player, "invalidColor");
                         return true;
                     }
                     user.addCosmetic(cosmetic, color); // #FFFFFF
@@ -355,20 +355,20 @@ public class CosmeticCommand implements CommandExecutor {
                     if (DyeMenuProvider.canOpenDyeMenu()) {
                         DyeMenuProvider.openMenu(player, user, cosmetic);
                     } else {
-                        if (!silent) MessagesUtil.sendMessage(player, "invalid-color");
+                        if (!silent) MessagesUtil.sendMessage(player, "invalidColor");
                     }
                 }
             }
             case ("setwardrobesetting") -> {
                 if (!sender.hasPermission("hmccosmetics.cmd.setwardrobesetting")) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "no-permission");
+                    if (!silent) MessagesUtil.sendMessage(sender, "noPermission");
                     return true;
                 }
 
                 if (player == null) return true;
 
                 if (args.length < 3) {
-                    if (!silent) MessagesUtil.sendMessage(player, "not-enough-args");
+                    if (!silent) MessagesUtil.sendMessage(player, "notEnoughArgs");
                     return true;
                 }
                 String wardrobeId = args[1];
@@ -376,41 +376,41 @@ public class CosmeticCommand implements CommandExecutor {
                 if (wardrobe == null) {
                     wardrobe = new Wardrobe(wardrobeId, new WardrobeLocation(null, null, null), null, -1, null, WardrobeSettings.getWardrobeDefaultFile());
                     WardrobeSettings.addWardrobe(wardrobe);
-                    //MessagesUtil.sendMessage(player, "no-wardrobes");
+                    //MessagesUtil.sendMessage(player, "noWardrobes");
                 }
 
                 if (args[2].equalsIgnoreCase("npclocation")) {
                     WardrobeSettings.setNPCLocation(wardrobe, player.getLocation());
-                    if (!silent) MessagesUtil.sendMessage(player, "set-wardrobe-location");
+                    if (!silent) MessagesUtil.sendMessage(player, "setWardrobeLocation");
                     return true;
                 }
 
                 if (args[2].equalsIgnoreCase("viewerlocation")) {
                     WardrobeSettings.setViewerLocation(wardrobe, player.getEyeLocation());
-                    if (!silent) MessagesUtil.sendMessage(player, "set-wardrobe-viewing");
+                    if (!silent) MessagesUtil.sendMessage(player, "setWardrobeViewing");
                     return true;
                 }
 
                 if (args[2].equalsIgnoreCase("leavelocation")) {
                     WardrobeSettings.setLeaveLocation(wardrobe, player.getLocation());
-                    if (!silent) MessagesUtil.sendMessage(player, "set-wardrobe-leaving");
+                    if (!silent) MessagesUtil.sendMessage(player, "setWardrobeLeaving");
                     return true;
                 }
 
                 if (args.length >= 4) {
                     if (args[2].equalsIgnoreCase("permission")) {
                         WardrobeSettings.setWardrobePermission(wardrobe, args[3]);
-                        if (!silent) MessagesUtil.sendMessage(player, "set-wardrobe-permission");
+                        if (!silent) MessagesUtil.sendMessage(player, "setWardrobePermission");
                         return true;
                     }
                     if (args[2].equalsIgnoreCase("distance")) {
                         WardrobeSettings.setWardrobeDistance(wardrobe, Integer.parseInt(args[3]));
-                        if (!silent) MessagesUtil.sendMessage(player, "set-wardrobe-distance");
+                        if (!silent) MessagesUtil.sendMessage(player, "setWardrobeDistance");
                         return true;
                     }
                     if (args[2].equalsIgnoreCase("defaultmenu")) {
                         WardrobeSettings.setWardrobeDefaultMenu(wardrobe, args[3]);
-                        if (!silent) MessagesUtil.sendMessage(player, "set-wardrobe-menu");
+                        if (!silent) MessagesUtil.sendMessage(player, "setWardrobeMenu");
                         return true;
                     }
                 }
@@ -420,7 +420,7 @@ public class CosmeticCommand implements CommandExecutor {
                 CosmeticUser user = CosmeticUsers.getUser(player);
                 if (user == null) return true;
                 if (!sender.hasPermission("HMCCosmetic.cmd.dump") && !sender.isOp()) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "no-permission");
+                    if (!silent) MessagesUtil.sendMessage(sender, "noPermission");
                     return true;
                 }
                 player.sendMessage("Passengers -> " + player.getPassengers());
@@ -440,17 +440,17 @@ public class CosmeticCommand implements CommandExecutor {
                 }
 
                 if (!sender.hasPermission("hmccosmetics.cmd.hide")) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "no-permission");
+                    if (!silent) MessagesUtil.sendMessage(sender, "noPermission");
                     return true;
                 }
 
                 if (player == null) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "invalid-player");
+                    if (!silent) MessagesUtil.sendMessage(sender, "invalidPlayer");
                     return true;
                 }
 
                 CosmeticUser user = CosmeticUsers.getUser(player);
-                if (!silent) MessagesUtil.sendMessage(sender, "hide-cosmetic");
+                if (!silent) MessagesUtil.sendMessage(sender, "hideCosmetic");
                 user.hideCosmetics(CosmeticUser.HiddenReason.COMMAND);
                 return true;
             }
@@ -461,18 +461,18 @@ public class CosmeticCommand implements CommandExecutor {
                 }
 
                 if (!sender.hasPermission("hmccosmetics.cmd.show")) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "no-permission");
+                    if (!silent) MessagesUtil.sendMessage(sender, "noPermission");
                     return true;
                 }
 
                 if (player == null) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "invalid-player");
+                    if (!silent) MessagesUtil.sendMessage(sender, "invalidPlayer");
                     return true;
                 }
 
                 CosmeticUser user = CosmeticUsers.getUser(player);
 
-                if (!silent) MessagesUtil.sendMessage(sender, "show-cosmetic");
+                if (!silent) MessagesUtil.sendMessage(sender, "showCosmetic");
                 user.showCosmetics(CosmeticUser.HiddenReason.COMMAND);
                 return true;
             }
@@ -483,72 +483,72 @@ public class CosmeticCommand implements CommandExecutor {
                 }
 
                 if (!sender.hasPermission("hmccosmetics.cmd.toggle")) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "no-permission");
+                    if (!silent) MessagesUtil.sendMessage(sender, "noPermission");
                     return true;
                 }
 
                 if (player == null) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "invalid-player");
+                    if (!silent) MessagesUtil.sendMessage(sender, "invalidPlayer");
                     return true;
                 }
 
                 CosmeticUser user = CosmeticUsers.getUser(player);
                 if (user.isHidden(CosmeticUser.HiddenReason.COMMAND)) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "show-cosmetic");
+                    if (!silent) MessagesUtil.sendMessage(sender, "showCosmetic");
                     user.showCosmetics(CosmeticUser.HiddenReason.COMMAND);
                 } else {
-                    if (!silent) MessagesUtil.sendMessage(sender, "hide-cosmetic");
+                    if (!silent) MessagesUtil.sendMessage(sender, "hideCosmetic");
                     user.hideCosmetics(CosmeticUser.HiddenReason.COMMAND);
                 }
                 return true;
             }
             case ("debug") -> {
                 if (!sender.hasPermission("hmccosmetics.cmd.debug")) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "no-permission");
+                    if (!silent) MessagesUtil.sendMessage(sender, "noPermission");
                     return true;
                 }
 
                 if (Settings.isDebugMode()) {
                     Settings.setDebugMode(false);
-                    if (!silent) MessagesUtil.sendMessage(sender, "debug-disabled");
+                    if (!silent) MessagesUtil.sendMessage(sender, "debugDisabled");
                 } else {
                     Settings.setDebugMode(true);
-                    if (!silent) MessagesUtil.sendMessage(sender, "debug-enabled");
+                    if (!silent) MessagesUtil.sendMessage(sender, "debugEnabled");
                 }
             }
             case "disableall" -> {
                 if (!sender.hasPermission("hmccosmetics.cmd.disableall")) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "no-permission");
+                    if (!silent) MessagesUtil.sendMessage(sender, "noPermission");
                     return true;
                 }
                 if (args.length == 1) {
-                    if (!silent) MessagesUtil.sendMessage(player, "not-enough-args");
+                    if (!silent) MessagesUtil.sendMessage(player, "notEnoughArgs");
                     return true;
                 }
                 if (args[1].equalsIgnoreCase("true")) {
                     Settings.setAllPlayersHidden(true);
                     for (CosmeticUser user : CosmeticUsers.values()) user.hideCosmetics(CosmeticUser.HiddenReason.DISABLED);
-                    if (!silent) MessagesUtil.sendMessage(sender, "disabled-all");
+                    if (!silent) MessagesUtil.sendMessage(sender, "disabledAll");
                 } else if (args[1].equalsIgnoreCase("false")) {
                     Settings.setAllPlayersHidden(false);
                     for (CosmeticUser user : CosmeticUsers.values()) user.showCosmetics(CosmeticUser.HiddenReason.DISABLED);
-                    if (!silent) MessagesUtil.sendMessage(sender, "enabled-all");
+                    if (!silent) MessagesUtil.sendMessage(sender, "enabledAll");
                 } else {
-                    if (!silent) MessagesUtil.sendMessage(sender, "invalid-args");
+                    if (!silent) MessagesUtil.sendMessage(sender, "invalidArgs");
                 }
                 return true;
             }
 
             case "hiddenreasons" -> {
                 if (!sender.hasPermission("hmccosmetics.cmd.hiddenreasons")) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "no-permission");
+                    if (!silent) MessagesUtil.sendMessage(sender, "noPermission");
                     return true;
                 }
                 if (args.length >= 2) {
                     player = Bukkit.getPlayer(args[1]);
                 }
                 if (player == null) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "invalid-player");
+                    if (!silent) MessagesUtil.sendMessage(sender, "invalidPlayer");
                     return true;
                 }
                 CosmeticUser user = CosmeticUsers.getUser(player);
@@ -558,14 +558,14 @@ public class CosmeticCommand implements CommandExecutor {
 
             case "clearhiddenreasons" -> {
                 if (!sender.hasPermission("hmccosmetics.cmd.clearhiddenreasons")) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "no-permission");
+                    if (!silent) MessagesUtil.sendMessage(sender, "noPermission");
                     return true;
                 }
                 if (args.length >= 2) {
                     player = Bukkit.getPlayer(args[1]);
                 }
                 if (player == null) {
-                    if (!silent) MessagesUtil.sendMessage(sender, "invalid-player");
+                    if (!silent) MessagesUtil.sendMessage(sender, "invalidPlayer");
                     return true;
                 }
                 CosmeticUser user = CosmeticUsers.getUser(player);

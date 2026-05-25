@@ -29,9 +29,9 @@ public class WGHook {
     public WGHook() {
         FlagRegistry registry = WorldGuard.getInstance().getFlagRegistry();
         try {
-            StateFlag cosmeticFlag = new StateFlag("cosmetic-enable", false);
-            StateFlag emoteFlag = new StateFlag("emotes-enable", false);
-            StringFlag wardrobeFlag = new StringFlag("cosmetic-wardrobe");
+            StateFlag cosmeticFlag = new StateFlag("cosmeticEnable", false);
+            StateFlag emoteFlag = new StateFlag("emotesEnable", false);
+            StringFlag wardrobeFlag = new StringFlag("cosmeticWardrobe");
             registry.register(cosmeticFlag);
             registry.register(emoteFlag);
             registry.register(wardrobeFlag);
@@ -39,7 +39,7 @@ public class WGHook {
             EMOTES_ENABLE_FLAG = emoteFlag;
             COSMETIC_WARDROBE_FLAG = wardrobeFlag;
         } catch (FlagConflictException e) {
-            Flag<?> existing = registry.get("cosmetic-enable");
+            Flag<?> existing = registry.get("cosmeticEnable");
             if (existing instanceof StateFlag) {
                 COSMETIC_ENABLE_FLAG = (StateFlag) existing;
             } else {

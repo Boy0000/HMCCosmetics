@@ -54,9 +54,9 @@ public class HMCPlaceholderExpansion extends PlaceholderExpansion {
 
     @Override
     public String onRequest(@NotNull OfflinePlayer player, @NotNull String params) {
-        if (!player.isOnline()) return TranslationUtil.getTranslation("user-cosmetic", "offline");
+        if (!player.isOnline()) return TranslationUtil.getTranslation("userCosmetic", "offline");
         CosmeticUser user = CosmeticUsers.getUser(player.getUniqueId());
-        if (user == null) return TranslationUtil.getTranslation("user-cosmetic", "invalid-user");
+        if (user == null) return TranslationUtil.getTranslation("userCosmetic", "invalidUser");
 
         List<String> placeholderArgs = Arrays.asList(params.split("_", 3));
 
@@ -66,17 +66,17 @@ public class HMCPlaceholderExpansion extends PlaceholderExpansion {
                     Cosmetic cosmetic = Cosmetics.getCosmetic(placeholderArgs.get(1));
                     if (cosmetic == null) return "INVALID_COSMETIC";
                     Cosmetic currentCosmetic = user.getCosmetic(cosmetic.getSlot());
-                    if (currentCosmetic == null) return TranslationUtil.getTranslation("using-cosmetic", String.valueOf(false)); // I hate this way of handling translations
-                    if (Objects.equals(currentCosmetic.getId(), cosmetic.getId())) return TranslationUtil.getTranslation("using-cosmetic", String.valueOf(true));
-                    return TranslationUtil.getTranslation("using-cosmetic", String.valueOf(false));
+                    if (currentCosmetic == null) return TranslationUtil.getTranslation("usingCosmetic", String.valueOf(false)); // I hate this way of handling translations
+                    if (Objects.equals(currentCosmetic.getId(), cosmetic.getId())) return TranslationUtil.getTranslation("usingCosmetic", String.valueOf(true));
+                    return TranslationUtil.getTranslation("usingCosmetic", String.valueOf(false));
                 }
             case "current":
                 if (placeholderArgs.size() >= 2) {
                     CosmeticSlot slot = CosmeticSlot.valueOf(placeholderArgs.get(1).toUpperCase());
                     if (slot == null) return null;
                     Cosmetic cosmetic = user.getCosmetic(slot);
-                    if (cosmetic == null) return TranslationUtil.getTranslation("current-cosmetic", "no-cosmetic");
-                    if (placeholderArgs.size() == 2) return TranslationUtil.getTranslation("current-cosmetic", cosmetic.getId());
+                    if (cosmetic == null) return TranslationUtil.getTranslation("currentCosmetic", "noCosmetic");
+                    if (placeholderArgs.size() == 2) return TranslationUtil.getTranslation("currentCosmetic", cosmetic.getId());
 
                     String output;
                     switch (placeholderArgs.get(2).toLowerCase()) {
@@ -90,7 +90,7 @@ public class HMCPlaceholderExpansion extends PlaceholderExpansion {
                         default -> output = cosmetic.getId();
                     }
                     if (output == null) output = "none";
-                    return TranslationUtil.getTranslation("current-cosmetic", output);
+                    return TranslationUtil.getTranslation("currentCosmetic", output);
                 }
             case "unlocked":
                 if (placeholderArgs.size() >= 2) {
@@ -103,7 +103,7 @@ public class HMCPlaceholderExpansion extends PlaceholderExpansion {
 
                     Cosmetic cosmetic = Cosmetics.getCosmetic(lookupStringBuilder.toString());
                     if (cosmetic == null) return "INVALID_COSMETIC";
-                    return TranslationUtil.getTranslation("unlocked-cosmetic", String.valueOf(user.canEquipCosmetic(cosmetic, true)));
+                    return TranslationUtil.getTranslation("unlockedCosmetic", String.valueOf(user.canEquipCosmetic(cosmetic, true)));
                 }
             case "equipped":
                 if (placeholderArgs.size() >= 2) {
@@ -118,7 +118,7 @@ public class HMCPlaceholderExpansion extends PlaceholderExpansion {
                     //if (CosmeticSlot.contains(rawSlot)) {
                     CosmeticSlot slot = CosmeticSlot.valueOf(rawSlot);
                     if (slot != null) {
-                        return TranslationUtil.getTranslation("equipped-cosmetic", String.valueOf(user.getCosmetic(slot) != null));
+                        return TranslationUtil.getTranslation("equippedCosmetic", String.valueOf(user.getCosmetic(slot) != null));
                     }
 
                     MessagesUtil.sendDebugMessages(lookupString);
@@ -128,8 +128,8 @@ public class HMCPlaceholderExpansion extends PlaceholderExpansion {
                         return "INVALID_COSMETIC";
                     }
                     Cosmetic equippedCosmetic = user.getCosmetic(cosmetic.getSlot());
-                    if (equippedCosmetic == null) return TranslationUtil.getTranslation("equipped-cosmetic", "false");
-                    return TranslationUtil.getTranslation("equipped-cosmetic", String.valueOf(cosmetic.getId().equals(equippedCosmetic.getId())));
+                    if (equippedCosmetic == null) return TranslationUtil.getTranslation("equippedCosmetic", "false");
+                    return TranslationUtil.getTranslation("equippedCosmetic", String.valueOf(cosmetic.getId().equals(equippedCosmetic.getId())));
                 }
             // %hmccosmetics_amount_balloon_unlocked%
             case "amount":
@@ -148,15 +148,15 @@ public class HMCPlaceholderExpansion extends PlaceholderExpansion {
                         if (checkUnlocked && !user.canEquipCosmetic(cosmetic)) continue;
                         amount += 1;
                     }
-                    return TranslationUtil.getTranslation("amount-cosmetic", String.valueOf(amount));
+                    return TranslationUtil.getTranslation("amountCosmetic", String.valueOf(amount));
 
                 } else {
-                    return TranslationUtil.getTranslation("amount-cosmetic", String.valueOf(Cosmetics.values().size()));
+                    return TranslationUtil.getTranslation("amountCosmetic", String.valueOf(Cosmetics.values().size()));
                 }
             case "hidden":
                 return TranslationUtil.getTranslation("hidden", String.valueOf(user.isHidden()));
-            case "wardrobe-enabled":
-                return TranslationUtil.getTranslation("in-wardrobe", String.valueOf(user.isInWardrobe()));
+            case "wardrobeenabled":
+                return TranslationUtil.getTranslation("inWardrobe", String.valueOf(user.isInWardrobe()));
         }
         return null;
     }
