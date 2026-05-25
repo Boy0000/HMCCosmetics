@@ -4,7 +4,6 @@ import com.hibiscusmc.hmccosmetics.cosmetic.Cosmetic;
 import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticHolder;
 import com.hibiscusmc.hmccosmetics.cosmetic.Cosmetics;
 import com.hibiscusmc.hmccosmetics.gui.action.Action;
-import com.hibiscusmc.hmccosmetics.user.CosmeticUser;
 import org.bukkit.entity.Player;
 
 public class ActionEquip extends Action {
@@ -19,10 +18,5 @@ public class ActionEquip extends Action {
         if (cosmetic == null) return;
 
         cosmeticHolder.addCosmetic(cosmetic);
-    }
-
-    @Override
-    public void run(CosmeticUser user, String raw) {
-        run(user.getPlayer(), user, raw);
     }
 }

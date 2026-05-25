@@ -8,6 +8,7 @@ import com.hibiscusmc.hmccosmetics.user.CosmeticUsers;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.inventory.EquipmentSlot;
 
 public class PaperPlayerGameListener implements Listener {
 
@@ -16,7 +17,14 @@ public class PaperPlayerGameListener implements Listener {
         CosmeticUser user = CosmeticUsers.getUser(event.getPlayer());
         if (user == null) return;
         if (user.isInWardrobe()) return;
-        user.updateCosmetic(slotTypeToCosmeticType(event.getSlotType()));
+        CosmeticSlot slot = switch (event.getSlot()) {
+            case HEAD -> CosmeticSlot.HELMET;
+            case FEET -> CosmeticSlot.BOOTS;
+            case LEGS -> CosmeticSlot.LEGGINGS;
+            case CHEST -> CosmeticSlot.CHESTPLATE;
+            default -> null;
+        };
+        if (slot != null) user.updateCosmetic(slot);
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -25,16 +33,6 @@ public class PaperPlayerGameListener implements Listener {
         if (user == null) return;
         if (user.isInWardrobe()) return;
         if (user.hasCosmeticInSlot(CosmeticSlot.BACKPACK)) user.respawnBackpack();
-    }
-
-    private CosmeticSlot slotTypeToCosmeticType(PlayerArmorChangeEvent.SlotType slotType) {
-        return switch (slotType) {
-            case HEAD -> CosmeticSlot.HELMET;
-            case FEET -> CosmeticSlot.BOOTS;
-            case LEGS -> CosmeticSlot.LEGGINGS;
-            case CHEST -> CosmeticSlot.CHESTPLATE;
-            default -> null;
-        };
     }
 
 }

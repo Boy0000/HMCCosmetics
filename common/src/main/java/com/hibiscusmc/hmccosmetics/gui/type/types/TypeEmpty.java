@@ -59,20 +59,6 @@ public class TypeEmpty extends Type {
         }
     }
 
-    // backward-compatibility method, will not be required in the future
-    @Override
-    public void run(CosmeticUser user, ConfigurationNode config, ClickType clickType) {
-        final var player = user.getPlayer();
-        if (player == null) return;
-        run(player, user, config, clickType);
-    }
-
-    // backward-compatibility method, will not be required in the future
-    @Override
-    public ItemStack setItem(CosmeticUser user, ConfigurationNode config, ItemStack itemStack, int slot) {
-        return setItem(user.getPlayer(), user, config, itemStack, slot);
-    }
-
     @Override
     @SuppressWarnings("Duplicates")
     public ItemStack setItem(Player viewer, CosmeticHolder cosmeticHolder, ConfigurationNode config, @NotNull ItemStack itemStack, int slot) {

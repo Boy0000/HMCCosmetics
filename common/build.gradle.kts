@@ -10,6 +10,10 @@ java {
     withSourcesJar()
 }
 
+tasks.withType<JavaCompile> {
+    options.compilerArgs.addAll(listOf("-Xlint:deprecation"))
+}
+
 publishing {
     val publishData = PublishData(project)
     publications {

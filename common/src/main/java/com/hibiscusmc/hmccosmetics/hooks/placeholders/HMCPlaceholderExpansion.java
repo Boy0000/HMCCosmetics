@@ -165,20 +165,6 @@ public class HMCPlaceholderExpansion extends PlaceholderExpansion {
      * Gets the name of the cosmetic item {@link org.bukkit.Material Material}
      * @param cosmetic The cosmetic to get its {@link org.bukkit.Material Material}s name
      * @return The name of the cosmetic item {@link org.bukkit.Material Material}
-     * @deprecated As of release 2.2.5+, use {@link #getMaterialName(Cosmetic)} instead
-     */
-    @Deprecated
-    @Nullable
-    public String getMaterial(@NotNull Cosmetic cosmetic) {
-        ItemStack item = cosmetic.getItem();
-        if (item == null) return null;
-        return item.getType().toString();
-    }
-
-    /**
-     * Gets the name of the cosmetic item {@link org.bukkit.Material Material}
-     * @param cosmetic The cosmetic to get its {@link org.bukkit.Material Material}s name
-     * @return The name of the cosmetic item {@link org.bukkit.Material Material}
      * @since 2.2.5
      */
     @Nullable

@@ -4,7 +4,6 @@ import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticHolder;
 import com.hibiscusmc.hmccosmetics.gui.Menu;
 import com.hibiscusmc.hmccosmetics.gui.Menus;
 import com.hibiscusmc.hmccosmetics.gui.action.Action;
-import com.hibiscusmc.hmccosmetics.user.CosmeticUser;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import org.bukkit.entity.Player;
 
@@ -35,10 +34,5 @@ public class ActionMenu extends Action {
         Menu menu = Menus.getMenu(raw);
         MessagesUtil.sendDebugMessages(raw + " | " + ignorePermission);
         menu.openMenu(viewer, cosmeticHolder, ignorePermission);
-    }
-
-    @Override
-    public void run(CosmeticUser user, String raw) {
-        run(user.getPlayer(), user, raw);
     }
 }

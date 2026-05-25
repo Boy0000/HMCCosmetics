@@ -260,22 +260,6 @@ public class CosmeticUser implements CosmeticHolder {
         Bukkit.getPluginManager().callEvent(postEquipEvent);
     }
 
-    /**
-     * @deprecated Use {@link #addCosmetic(Cosmetic)} instead
-     */
-    @Deprecated(since = "2.7.7", forRemoval = true)
-    public void addPlayerCosmetic(@NotNull Cosmetic cosmetic) {
-        addCosmetic(cosmetic);
-    }
-
-    /**
-     * @deprecated Use {@link #addCosmetic(Cosmetic, Color)} instead
-     */
-    @Deprecated(since = "2.7.7", forRemoval = true)
-    public void addPlayerCosmetic(@NotNull Cosmetic cosmetic, @Nullable Color color) {
-        addCosmetic(cosmetic, color);
-    }
-
     @Override
     public void removeCosmeticSlot(@NotNull CosmeticSlot slot) {
         // API
@@ -470,16 +454,6 @@ public class CosmeticUser implements CosmeticHolder {
     }
 
     /**
-     * Use {@link #enterWardrobe(Wardrobe, boolean)} instead.
-     * @param ignoreDistance
-     * @param wardrobe
-     */
-    @Deprecated(forRemoval = true, since = "2.7.5")
-    public void enterWardrobe(boolean ignoreDistance, @NotNull Wardrobe wardrobe) {
-        enterWardrobe(wardrobe, ignoreDistance);
-    }
-
-    /**
      * This method is used to enter a wardrobe. You can listen to the {@link PlayerWardrobeEnterEvent} to cancel the event or modify any data.
      * @param wardrobe The wardrobe to enter. Use {@link WardrobeSettings#getWardrobe(String)} to get pre-existing wardrobe or use your own by {@link Wardrobe}.
      * @param ignoreDistance If true, the player can enter the wardrobe from any distance. If false, the player must be within the distance set in the wardrobe (If wardrobe has a distance of 0 or lower, the player can enter from any distance).
@@ -506,14 +480,6 @@ public class CosmeticUser implements CosmeticHolder {
             userWardrobeManager = new UserWardrobeManager(this, wardrobe);
             userWardrobeManager.start();
         }
-    }
-
-    /**
-     * Use {@link #leaveWardrobe(boolean)} instead.
-     */
-    @Deprecated(forRemoval = true, since = "2.7.5")
-    public void leaveWardrobe() {
-        leaveWardrobe(false);
     }
 
     /**

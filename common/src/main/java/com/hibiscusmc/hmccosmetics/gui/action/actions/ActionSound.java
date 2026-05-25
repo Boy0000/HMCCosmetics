@@ -2,10 +2,8 @@ package com.hibiscusmc.hmccosmetics.gui.action.actions;
 
 import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticHolder;
 import com.hibiscusmc.hmccosmetics.gui.action.Action;
-import com.hibiscusmc.hmccosmetics.user.CosmeticUser;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import org.bukkit.entity.Player;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.logging.Level;
 
@@ -27,10 +25,5 @@ public class ActionSound extends Action {
         MessagesUtil.sendDebugMessages("Attempting to play " + soundName, Level.INFO);
 
         viewer.playSound(viewer.getLocation(), soundName, volume, pitch);
-    }
-
-    @Override
-    public void run(@NotNull CosmeticUser user, @NotNull String raw) {
-        run(user.getPlayer(), user, raw);
     }
 }

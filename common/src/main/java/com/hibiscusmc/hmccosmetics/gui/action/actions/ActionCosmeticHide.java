@@ -4,7 +4,6 @@ import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticHolder;
 import com.hibiscusmc.hmccosmetics.gui.action.Action;
 import com.hibiscusmc.hmccosmetics.user.CosmeticUser;
 import org.bukkit.entity.Player;
-import org.jetbrains.annotations.NotNull;
 
 public class ActionCosmeticHide extends Action {
 
@@ -17,10 +16,5 @@ public class ActionCosmeticHide extends Action {
         if (!(cosmeticHolder instanceof CosmeticUser user)) return;
         if (user.isHidden()) return;
         user.hideCosmetics(CosmeticUser.HiddenReason.ACTION);
-    }
-
-    @Override
-    public void run(@NotNull CosmeticUser user, String raw) {
-        run(user.getPlayer(), user, raw);
     }
 }

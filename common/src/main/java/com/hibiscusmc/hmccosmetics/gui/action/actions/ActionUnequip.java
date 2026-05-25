@@ -3,7 +3,6 @@ package com.hibiscusmc.hmccosmetics.gui.action.actions;
 import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticHolder;
 import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticSlot;
 import com.hibiscusmc.hmccosmetics.gui.action.Action;
-import com.hibiscusmc.hmccosmetics.user.CosmeticUser;
 import org.bukkit.entity.Player;
 
 public class ActionUnequip extends Action {
@@ -18,10 +17,5 @@ public class ActionUnequip extends Action {
 
         CosmeticSlot slot = CosmeticSlot.valueOf(raw);
         cosmeticHolder.removeCosmeticSlot(slot);
-    }
-
-    @Override
-    public void run(CosmeticUser user, String raw) {
-        run(user.getPlayer(), user, raw);
     }
 }
