@@ -1,6 +1,5 @@
 package com.hibiscusmc.hmccosmetics.packets;
 
-import com.hibiscusmc.hmccosmetics.HMCCosmeticsPlugin;
 import com.hibiscusmc.hmccosmetics.config.Settings;
 import com.hibiscusmc.hmccosmetics.cosmetic.Cosmetic;
 import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticSlot;
@@ -14,6 +13,7 @@ import com.hibiscusmc.hmccosmetics.user.manager.UserWardrobeManager;
 import com.hibiscusmc.hmccosmetics.util.HMCCInventoryUtils;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import com.hibiscusmc.hmccosmetics.util.packets.HMCCPacketManager;
+import com.hibiscusmc.hmccosmetics.util.scheduler.HMCCScheduler;
 import me.lojosho.hibiscuscommons.packets.PacketAction;
 import me.lojosho.hibiscuscommons.packets.PacketInterface;
 import me.lojosho.hibiscuscommons.packets.data.*;
@@ -145,8 +145,12 @@ public class CosmeticPacketInterface implements PacketInterface {
         if (user.getUserBackpackManager() == null) return PacketAction.NOTHING;
 
         List<Integer> originalPassengers = wrapper.getPassengers();
-        List<Integer> passengers = new ArrayList<>(user.getUserBackpackManager().getFirstArmorStandId());
+        int backpackId = user.getUserBackpackManager().getFirstArmorStandId();
+        if (originalPassengers.contains(backpackId)) return PacketAction.NOTHING;
+
+        List<Integer> passengers = new ArrayList<>(originalPassengers.size() + 1);
         passengers.addAll(originalPassengers);
+        passengers.add(backpackId);
         wrapper.setPassengers(passengers);
         return PacketAction.CHANGED;
     }
@@ -184,7 +188,7 @@ public class CosmeticPacketInterface implements PacketInterface {
         CosmeticSlot cosmeticSlot = HMCCInventoryUtils.NMSCosmeticSlot(slotNumber);
         if (cosmeticSlot == null || !user.hasCosmeticInSlot(cosmeticSlot)) return PacketAction.NOTHING;
 
-        Bukkit.getScheduler().runTaskLater(HMCCosmeticsPlugin.getInstance(), () -> user.updateCosmetic(cosmeticSlot), 1);
+        HMCCScheduler.runEntityLater(player, () -> user.updateCosmetic(cosmeticSlot), 1);
         MessagesUtil.sendDebugMessages("Packet fired, updated cosmetic " + cosmeticSlot);
         return PacketAction.NOTHING;
     }
