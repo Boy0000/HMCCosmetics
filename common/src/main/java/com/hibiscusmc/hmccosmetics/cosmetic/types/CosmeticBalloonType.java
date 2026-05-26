@@ -18,13 +18,20 @@ import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.WeakHashMap;
 
 public class CosmeticBalloonType extends Cosmetic implements CosmeticUpdateBehavior, CosmeticMovementBehavior {
+
+    // Leash association is sticky on the client; resending it on every move event is wasted netty
+    // bandwidth. New viewers still receive the leash via dispatchUpdate; this just throttles the
+    // packet-loss recovery resend for existing viewers.
+    private static final long LEASH_RESEND_MS = 5_000L;
 
     private final String modelName;
     private List<String> dyeableParts;
     private final boolean showLead;
     private final Vector balloonOffset;
+    private final WeakHashMap<java.util.UUID, Long> lastLeashResendMs = new WeakHashMap<>();
 
     public CosmeticBalloonType(String id, ConfigurationNode config) {
         super(id, config);
@@ -103,7 +110,13 @@ public class CosmeticBalloonType extends Cosmetic implements CosmeticUpdateBehav
         MessagesUtil.sendDebugMessages("Balloon location set to " + newLocation);
 
         HMCCPacketManager.sendTeleportPacket(userBalloonManager.getPufferfishBalloonId(), newLocation, false, viewers);
-        HMCCPacketManager.sendLeashPacket(userBalloonManager.getPufferfishBalloonId(), entity.getEntityId(), viewers);
+
+        long now = System.currentTimeMillis();
+        Long last = lastLeashResendMs.get(user.getUniqueId());
+        if (last == null || now - last >= LEASH_RESEND_MS) {
+            HMCCPacketManager.sendLeashPacket(userBalloonManager.getPufferfishBalloonId(), entity.getEntityId(), viewers);
+            lastLeashResendMs.put(user.getUniqueId(), now);
+        }
     }
 
     public boolean isDyeablePart(String name) {

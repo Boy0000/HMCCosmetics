@@ -16,12 +16,18 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class UserEntity {
 
+    // Threshold below which position/rotation deltas are considered unchanged and packet broadcasts are skipped.
+    private static final double POSITION_EPSILON_SQ = 0.0004; // ~0.02 blocks
+    private static final float YAW_EPSILON = 1.0f;
+
     private UUID owner;
     private final Set<UUID> viewerIds = ConcurrentHashMap.newKeySet();
     private Long viewerLastUpdate = 0L;
     private Long lastPositionUpdate = 0L;
     private List<Integer> ids = new ArrayList<>();
     private Location location;
+    private Location lastSentLocation;
+    private Float lastSentYaw;
 
     public UserEntity(UUID owner) {
         this.owner = owner;
@@ -95,15 +101,25 @@ public class UserEntity {
     }
 
     public void teleport(Location location) {
-        if (this.getLocation() != null && this.getLocation().getWorld() == location.getWorld()) {
-            // Was thinking about using schedulers to just send the packet later... but that would be a lot of tasks and
-            // would probably cause more lag. Furthermore, the server "ticks" the cosmetics every second by defualt. So it's fine like this.
-            //if (System.currentTimeMillis() - getLastPositionUpdate() <= Settings.getPacketEntityTeleportCooldown()) return;
-        }
         this.location = location;
-        for (Integer entity : ids) {
-            HMCCPacketManager.sendTeleportPacket(entity, location, false, getViewers());
+        if (ids.isEmpty()) return;
+
+        // Skip the broadcast if the entity hasn't moved meaningfully since the last teleport packet.
+        if (lastSentLocation != null
+            && lastSentLocation.getWorld() == location.getWorld()
+            && lastSentLocation.distanceSquared(location) < POSITION_EPSILON_SQ) {
+            return;
         }
+
+        List<Player> viewers = getViewers();
+        if (viewers.isEmpty()) {
+            lastSentLocation = location.clone();
+            return;
+        }
+        for (Integer entity : ids) {
+            HMCCPacketManager.sendTeleportPacket(entity, location, false, viewers);
+        }
+        lastSentLocation = location.clone();
         setLastPositionUpdate(System.currentTimeMillis());
     }
 
@@ -113,12 +129,24 @@ public class UserEntity {
 
     public void setRotation(int yaw, boolean additonalPacket) {
         location.setYaw(yaw);
+        if (ids.isEmpty()) return;
+
+        if (lastSentYaw != null && Math.abs(lastSentYaw - yaw) < YAW_EPSILON) {
+            return;
+        }
+
+        List<Player> viewers = getViewers();
+        if (viewers.isEmpty()) {
+            lastSentYaw = (float) yaw;
+            return;
+        }
         for (Integer entity : ids) {
             // First person backpacks need both packets to rotate properly, otherwise they look off
             // Regular backpacks just need the look packet
-            if (additonalPacket) HMCCPacketManager.sendRotationPacket(entity, yaw, false, getViewers());
-            HMCCPacketManager.sendRotateHeadPacket(entity, location, getViewers());
+            if (additonalPacket) HMCCPacketManager.sendRotationPacket(entity, yaw, false, viewers);
+            HMCCPacketManager.sendRotateHeadPacket(entity, location, viewers);
         }
+        lastSentYaw = (float) yaw;
     }
 
     public UUID getOwner() {

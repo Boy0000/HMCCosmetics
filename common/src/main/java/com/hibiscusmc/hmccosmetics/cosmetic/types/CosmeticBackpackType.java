@@ -21,14 +21,14 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 public class CosmeticBackpackType extends Cosmetic implements CosmeticUpdateBehavior, CosmeticMovementBehavior {
+    private static final long FORCE_RIDING_RESEND_MS = 5_000L;
+
     private int height = -1;
     private ItemStack firstPersonBackpack;
+    private final WeakHashMap<UUID, Long> lastForceRidingSendMs = new WeakHashMap<>();
 
     public CosmeticBackpackType(String id, ConfigurationNode config) {
         super(id, config);
@@ -98,8 +98,18 @@ public class CosmeticBackpackType extends Cosmetic implements CosmeticUpdateBeha
         boolean hasExistingPassengers = existingPassengers.length > 0;
 
         if (Settings.isBackpackForceRidingEnabled()) {
-            HMCCPacketManager.sendRidingPacket(entity.getEntityId(), firstArmorStandId, entityManager.getViewers());
-            if (hasExistingPassengers) HMCCPacketManager.sendRidingPacket(firstArmorStandId, existingPassengers, entityManager.getViewers());
+            long now = System.currentTimeMillis();
+            Long last = lastForceRidingSendMs.get(user.getUniqueId());
+            if (last == null || now - last >= FORCE_RIDING_RESEND_MS) {
+                List<Player> currentViewers = entityManager.getViewers();
+                HMCCPacketManager.sendRidingPacket(entity.getEntityId(), firstArmorStandId, currentViewers);
+                if (hasExistingPassengers) HMCCPacketManager.sendRidingPacket(firstArmorStandId, existingPassengers, currentViewers);
+                lastForceRidingSendMs.put(user.getUniqueId(), now);
+            } else if (!newViewers.isEmpty()) {
+                // Still ensure brand-new viewers receive riding state immediately.
+                HMCCPacketManager.sendRidingPacket(entity.getEntityId(), firstArmorStandId, newViewers);
+                if (hasExistingPassengers) HMCCPacketManager.sendRidingPacket(firstArmorStandId, existingPassengers, newViewers);
+            }
         } else {
             newViewerBundle.add(packetBuilder.buildEntityMountPacket(entity.getEntityId(), new int[]{firstArmorStandId}));
             if (hasExistingPassengers) newViewerBundle.add(packetBuilder.buildEntityMountPacket(firstArmorStandId, existingPassengers));
