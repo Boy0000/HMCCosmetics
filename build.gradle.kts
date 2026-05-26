@@ -1,14 +1,15 @@
 import net.minecrell.pluginyml.bukkit.BukkitPluginDescription
+import org.gradle.internal.impldep.org.apache.http.client.methods.RequestBuilder.options
 
 plugins {
     id("java")
-    id("com.gradleup.shadow") version "8.3.2"
+    id("com.gradleup.shadow") version "9.3.0"
     id("xyz.jpenilla.run-paper") version "2.3.1"
     id("net.minecrell.plugin-yml.bukkit") version "0.6.0"
 }
 
 group = "com.hibiscusmc"
-version = "2.9.1"
+version = "3.0.0"
 
 allprojects {
     apply(plugin = "java")
@@ -84,7 +85,7 @@ allprojects {
         compileOnly("io.github.toxicity188:BetterHud-bukkit-api:1.12") //Platform api
         compileOnly("io.github.toxicity188:BetterCommand:1.3") //BetterCommand library
         //compileOnly("it.unimi.dsi:fastutil:8.5.14")
-        compileOnly("me.lojosho:HibiscusCommons:0.8.3-a89bcec3")
+        compileOnly("me.lojosho:HibiscusCommons:1.0.0")
 
         implementation("dev.triumphteam:triumph-gui:3.2.0-SNAPSHOT") {
             exclude("net.kyori") // Already have adventure API
@@ -137,16 +138,16 @@ tasks {
 
         relocate("dev.triumphteam.gui", "com.hibiscusmc.hmccosmetics.shaded.gui")
         relocate("com.owen1212055.particlehelper", "com.hibiscusmc.hmccosmetics.shaded.particlehelper")
-        archiveFileName.set("HMCCosmeticsRemapped-${project.version}.jar")
+        archiveFileName.set("HMCCosmetics-${project.version}.jar")
 
         dependencies {
             exclude(dependency("org.yaml:snakeyaml"))
         }
 
         doLast {
-            archiveFile.get().asFile.copyTo(layout.projectDirectory.file("run/plugins/HMCCosmeticsRemapped.jar").asFile, true)
+            archiveFile.get().asFile.copyTo(layout.projectDirectory.file("run/plugins/HMCCosmetics.jar").asFile, true)
             println("If you use the plugin, consider buying it for: ")
-            println("The custom resource pack, Oraxen + ItemAdder configurations, and Discord support!")
+            println("The custom resource pack, Nexo + Oraxen + ItemAdder configurations, and Discord support!")
             println("Polymart: https://polymart.org/resource/1879")
             println("Spigot: https://www.spigotmc.org/resources/100107/")
         }
@@ -161,9 +162,9 @@ tasks {
 bukkit {
     load = BukkitPluginDescription.PluginLoadOrder.POSTWORLD
     main = "com.hibiscusmc.hmccosmetics.HMCCosmeticsPlugin"
-    apiVersion = "1.20"
+    apiVersion = "1.21"
     foliaSupported = true
-    authors = listOf("LoJoSho")
+    authors = listOf("LoJoSho", "boy0000")
     depend = listOf("HibiscusCommons")
     softDepend = listOf("Nexo", "BetterHud", "ModelEngine", "Oraxen", "ItemsAdder", "Geary", "HMCColor", "WorldGuard", "MythicMobs", "PlaceholderAPI", "SuperVanish", "PremiumVanish", "LibsDisguises", "Denizen", "MMOItems", "Eco")
     version = "${project.version}"
