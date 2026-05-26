@@ -30,7 +30,8 @@ public class TranslationUtil {
     }
 
     public static String getTranslation(@NotNull String key, @NotNull String message) {
-        final List<TranslationPair> pairs = KEYS.get(key);
+        final List<TranslationPair> pairs = KEYS.get(key.toLowerCase());
+        if (pairs == null) return message;
         for (TranslationPair pair : pairs) {
             if (pair.key().equals(message.toLowerCase())) return pair.value();
         }

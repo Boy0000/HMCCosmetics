@@ -115,7 +115,7 @@ public class CosmeticBackpackType extends Cosmetic implements CosmeticUpdateBeha
         return metadata;
     }
 
-    private static @Nullable Vector3f readVector3f(ConfigurationNode node) {
+    protected static @Nullable Vector3f readVector3f(ConfigurationNode node) {
         if (node.virtual()) return null;
         float[] parts = parseScalar(node, 3);
         if (parts != null) return new Vector3f(parts[0], parts[1], parts[2]);
@@ -126,7 +126,7 @@ public class CosmeticBackpackType extends Cosmetic implements CosmeticUpdateBeha
         );
     }
 
-    private static @Nullable Quaternionf readQuaternion(ConfigurationNode node) {
+    protected static @Nullable Quaternionf readQuaternion(ConfigurationNode node) {
         if (node.virtual()) return null;
         float[] parts = parseScalar(node, 3);
         if (parts != null) {

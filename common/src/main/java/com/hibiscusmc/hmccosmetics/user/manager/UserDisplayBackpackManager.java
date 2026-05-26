@@ -44,6 +44,11 @@ public class UserDisplayBackpackManager {
     private @Nullable Pose lastSentPose;
     private double lastSentScale = Double.NaN;
 
+    private int firstPersonDisplayEntityId = -1;
+    private @Nullable UUID firstPersonDisplayUuid;
+    private boolean firstPersonSpawned;
+    private @Nullable Pose lastSentFirstPersonPose;
+
     public UserDisplayBackpackManager(@NotNull CosmeticUser user) {
         this.user = user;
         this.displayEntityId = ServerUtils.getNextEntityId();
@@ -192,17 +197,19 @@ public class UserDisplayBackpackManager {
 
     public void despawnBackpack() {
         List<Player> viewers = entityManager.getViewers();
-        if (viewers.isEmpty()) return;
-        HMCCPacketManager.sendEntityDestroyPacket(displayEntityId, viewers);
+        if (!viewers.isEmpty()) {
+            HMCCPacketManager.sendEntityDestroyPacket(displayEntityId, viewers);
 
-        Entity entity = user.getEntity();
-        if (entity != null) {
-            int[] remainingPassengers = entity.getPassengers().stream()
-                    .mapToInt(Entity::getEntityId)
-                    .filter(id -> id != displayEntityId)
-                    .toArray();
-            HMCCPacketManager.sendRidingPacket(entity.getEntityId(), remainingPassengers, viewers);
+            Entity entity = user.getEntity();
+            if (entity != null) {
+                int[] remainingPassengers = entity.getPassengers().stream()
+                        .mapToInt(Entity::getEntityId)
+                        .filter(id -> id != displayEntityId)
+                        .toArray();
+                HMCCPacketManager.sendRidingPacket(entity.getEntityId(), remainingPassengers, viewers);
+            }
         }
+        despawnFirstPerson();
     }
 
     public void hideBackpack() {
@@ -210,6 +217,7 @@ public class UserDisplayBackpackManager {
         backpackHidden = true;
         List<Player> viewers = entityManager.getViewers();
         if (!viewers.isEmpty()) HMCCPacketManager.sendEntityDestroyPacket(displayEntityId, viewers);
+        despawnFirstPerson();
     }
 
     public void showBackpack(@NotNull CosmeticDisplayBackpackType cosmeticType) {
@@ -220,5 +228,96 @@ public class UserDisplayBackpackManager {
 
     public void setVisibility(boolean hidden) {
         backpackHidden = hidden;
+    }
+
+    /**
+     * Lazily allocates and spawns the owner-only first-person {@code ItemDisplay}.
+     * The entity is NOT mounted on the player — passengers of the local player are
+     * culled in F1 mode, so we keep it free-floating and teleport it each tick
+     * to track the player's eye location.
+     */
+    public void ensureFirstPersonSpawned(@NotNull CosmeticDisplayBackpackType cosmeticType) {
+        if (firstPersonSpawned) return;
+        Player player = user.getPlayer();
+        if (player == null) return;
+
+        if (firstPersonDisplayEntityId == -1) {
+            firstPersonDisplayEntityId = ServerUtils.getNextEntityId();
+            firstPersonDisplayUuid = UUID.randomUUID();
+        }
+
+        NMSPacketBuilder packetBuilder = NMSHandlers.getHandler().getPacketBuilder();
+        DisplayMetadata metadata = buildFirstPersonMetadata(cosmeticType);
+        Location location = player.getEyeLocation();
+
+        ArrayList<PacketWrapper> bundle = new ArrayList<>(2);
+        bundle.add(packetBuilder.buildEntitySpawnPacket(firstPersonDisplayEntityId, firstPersonDisplayUuid, EntityType.ITEM_DISPLAY, location));
+        bundle.add(packetBuilder.buildDisplayMetadataPacket(firstPersonDisplayEntityId, metadata));
+
+        NMSHandlers.getHandler().getPacketSender().sendBundle(bundle, List.of(player));
+        firstPersonSpawned = true;
+        lastSentFirstPersonPose = player.getPose();
+    }
+
+    /**
+     * Teleports the first-person display to the player's eye location with matching
+     * yaw/pitch, so the configured translation is applied in the camera's local frame.
+     */
+    public void updateFirstPersonLocation(@NotNull CosmeticDisplayBackpackType cosmeticType) {
+        if (!firstPersonSpawned) return;
+        Player player = user.getPlayer();
+        if (player == null) return;
+        HMCCPacketManager.sendTeleportPacket(firstPersonDisplayEntityId, player.getEyeLocation(), false, List.of(player));
+    }
+
+    /**
+     * Sends a leftRotation metadata diff to the first-person display when the player's
+     * pose changes, mirroring the third-person {@link #updatePoseRotation(Pose)}.
+     */
+    public boolean updateFirstPersonPose() {
+        if (!firstPersonSpawned) return false;
+        Player player = user.getPlayer();
+        if (player == null) return false;
+        Pose pose = player.getPose();
+        if (pose == lastSentFirstPersonPose) return false;
+        Quaternionf rotation = BackpackPoseMath.rotationFor(pose);
+        PacketWrapper packet = NMSHandlers.getHandler().getPacketBuilder()
+                .buildDisplayMetadataPacket(firstPersonDisplayEntityId, new DisplayMetadata().leftRotation(rotation));
+        packet.sendPacket(List.of(player));
+        lastSentFirstPersonPose = pose;
+        return true;
+    }
+
+    public void despawnFirstPerson() {
+        if (!firstPersonSpawned) return;
+        Player player = user.getPlayer();
+        if (player != null && player.isOnline()) {
+            HMCCPacketManager.sendEntityDestroyPacket(firstPersonDisplayEntityId, List.of(player));
+        }
+        firstPersonSpawned = false;
+        lastSentFirstPersonPose = null;
+    }
+
+    private DisplayMetadata buildFirstPersonMetadata(@NotNull CosmeticDisplayBackpackType cosmeticType) {
+        DisplayMetadata base = cosmeticType.getFirstPersonMetadata();
+        if (base == null) base = new DisplayMetadata();
+        ItemStack item = cosmeticType.getFirstPersonItemOverride();
+        if (item == null) item = user.getUserCosmeticItem(cosmeticType);
+        Quaternionf rotation = currentRotation();
+        return new DisplayMetadata()
+                .item(item)
+                .translation(base.translation())
+                .scale(base.scale())
+                .leftRotation(rotation)
+                .rightRotation(base.rightRotation())
+                .billboard(base.billboard())
+                .brightnessOverride(base.brightnessOverride())
+                .viewRange(base.viewRange())
+                .width(base.width())
+                .height(base.height())
+                .shadowRadius(base.shadowRadius())
+                .shadowStrength(base.shadowStrength())
+                .interpolationDuration(base.interpolationDuration())
+                .teleportDuration(base.teleportDuration());
     }
 }
