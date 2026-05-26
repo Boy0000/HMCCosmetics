@@ -12,11 +12,12 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class UserEntity {
 
     private UUID owner;
-    private List<Player> viewers = new ArrayList<>();
+    private final Set<UUID> viewerIds = ConcurrentHashMap.newKeySet();
     private Long viewerLastUpdate = 0L;
     private Long lastPositionUpdate = 0L;
     private List<Integer> ids = new ArrayList<>();
@@ -31,11 +32,6 @@ public class UserEntity {
     }
 
     public List<Player> refreshViewers(Location location) {
-        //Prevents mass refreshes
-        //if(System.currentTimeMillis() - viewerLastUpdate <= 3000) {
-        //    return List.of();
-        //}
-
         Entity ownerPlayer = Bukkit.getEntity(owner);
         if (ownerPlayer == null) {
             MessagesUtil.sendDebugMessages("Owner is null (refreshViewers), returning empty list");
@@ -45,6 +41,9 @@ public class UserEntity {
         final List<Player> players = HMCCosmeticsPlugin.getInstance()
             .getPlayerSearchManager()
             .getPlayersInRange(location, Settings.getViewDistance());
+
+        final Set<UUID> nearbyIds = new HashSet<>(players.size());
+        for (Player p : players) nearbyIds.add(p.getUniqueId());
 
         final ArrayList<UUID> newPlayerIds = new ArrayList<>();
         final ArrayList<UUID> removePlayerIds = new ArrayList<>();
@@ -63,33 +62,35 @@ public class UserEntity {
                 continue;
             }
 
-            if (!viewers.contains(player)) {
-                viewers.add(player);
+            if (viewerIds.add(player.getUniqueId())) {
                 newPlayerIds.add(player.getUniqueId());
             }
         }
-        // Basically, if they are not nearby, they are still in the viewers and we need to kick em to the curb
-        for (Player viewerPlayer : viewers) {
-            if (!players.contains(viewerPlayer)) {
-                removePlayerIds.add(viewerPlayer.getUniqueId());
+        // Players currently tracked but no longer nearby (or offline) need a destroy packet.
+        for (UUID viewerId : viewerIds) {
+            if (!nearbyIds.contains(viewerId)) {
+                removePlayerIds.add(viewerId);
             }
         }
 
-        // If there are players for removal, send the packets to them
         if (!removePlayerIds.isEmpty()) {
             final List<Player> removePlayers = removePlayerIds.stream()
                 .map(Bukkit::getPlayer)
                 .filter(Objects::nonNull)
+                .filter(Player::isOnline)
                 .toList();
 
-            HMCCPacketManager.sendEntityDestroyPacket(ids, removePlayers);
-            viewers.removeAll(removePlayers);
+            if (!removePlayers.isEmpty()) {
+                HMCCPacketManager.sendEntityDestroyPacket(ids, removePlayers);
+            }
+            removePlayerIds.forEach(viewerIds::remove);
         }
 
         this.setViewerLastUpdate(System.currentTimeMillis());
         return newPlayerIds.stream()
             .map(Bukkit::getPlayer)
             .filter(Objects::nonNull)
+            .filter(Player::isOnline)
             .toList();
     }
 
@@ -125,7 +126,24 @@ public class UserEntity {
     }
 
     public List<Player> getViewers() {
-        return viewers;
+        List<Player> result = new ArrayList<>(viewerIds.size());
+        for (UUID id : viewerIds) {
+            Player p = Bukkit.getPlayer(id);
+            if (p != null && p.isOnline()) result.add(p);
+        }
+        return result;
+    }
+
+    public Set<UUID> getViewerIds() {
+        return viewerIds;
+    }
+
+    public void removeViewer(UUID uuid) {
+        viewerIds.remove(uuid);
+    }
+
+    public void clearViewers() {
+        viewerIds.clear();
     }
 
     public Long getViewerLastUpdate() {

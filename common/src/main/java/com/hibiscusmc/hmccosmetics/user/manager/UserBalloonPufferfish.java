@@ -31,7 +31,7 @@ public class UserBalloonPufferfish extends UserEntity {
 
     public void hidePufferfish() {
         HMCCPacketManager.sendEntityDestroyPacket(pufferFishEntityId, getViewers());
-        getViewers().clear();
+        clearViewers();
     }
 
     public void spawnPufferfish(Location location, List<Player> sendTo) {
@@ -40,13 +40,13 @@ public class UserBalloonPufferfish extends UserEntity {
 
     public void destroyPufferfish() {
         HMCCPacketManager.sendEntityDestroyPacket(pufferFishEntityId, getViewers());
-        getViewers().clear();
+        clearViewers();
         destroyed = true;
     }
 
     public void destroyPufferfish(List<Player> viewers) {
         HMCCPacketManager.sendEntityDestroyPacket(pufferFishEntityId, viewers);
-        //getViewers().clear();
+        clearViewers();
         destroyed = true;
     }
 

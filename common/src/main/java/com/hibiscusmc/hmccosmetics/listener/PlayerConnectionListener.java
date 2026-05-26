@@ -73,6 +73,19 @@ public class PlayerConnectionListener implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onPlayerQuit(@NotNull PlayerQuitEvent event) {
+        final UUID quittingId = event.getPlayer().getUniqueId();
+        // Drop the quitting player from every other user's viewer set so future
+        // packets (destroy, teleport, equipment) aren't sent to a dead connection.
+        for (CosmeticUser other : CosmeticUsers.values()) {
+            if (other.getUniqueId().equals(quittingId)) continue;
+            if (other.getUserBackpackManager() != null) {
+                other.getUserBackpackManager().getEntityManager().removeViewer(quittingId);
+            }
+            if (other.getBalloonManager() != null && other.getBalloonManager().getPufferfish() != null) {
+                other.getBalloonManager().getPufferfish().removeViewer(quittingId);
+            }
+        }
+
         CosmeticUser user = CosmeticUsers.getUser(event.getPlayer());
         if (user == null) return; // Player never initialized, don't do anything
 
