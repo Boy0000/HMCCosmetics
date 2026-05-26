@@ -10,6 +10,7 @@ import com.hibiscusmc.hmccosmetics.user.manager.UserEntity;
 import com.hibiscusmc.hmccosmetics.util.packets.HMCCPacketManager;
 import me.lojosho.hibiscuscommons.nms.NMSHandlers;
 import me.lojosho.hibiscuscommons.nms.NMSPacketBuilder;
+import me.lojosho.hibiscuscommons.packets.data.DisplayMetadata;
 import me.lojosho.hibiscuscommons.packets.wrapper.PacketWrapper;
 import me.lojosho.shaded.configurate.ConfigurationNode;
 import org.bukkit.Location;
@@ -20,6 +21,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 import java.util.*;
 
@@ -29,6 +33,7 @@ public class CosmeticBackpackType extends Cosmetic implements CosmeticUpdateBeha
     private int height = -1;
     private ItemStack firstPersonBackpack;
     private final WeakHashMap<UUID, Long> lastForceRidingSendMs = new WeakHashMap<>();
+    private final DisplayMetadata baseMetadata;
 
     public CosmeticBackpackType(String id, ConfigurationNode config) {
         super(id, config);
@@ -37,6 +42,8 @@ public class CosmeticBackpackType extends Cosmetic implements CosmeticUpdateBeha
             this.firstPersonBackpack = generateItemStack(config.node("firstPersonItem"));
             this.height = config.node("height").getInt(5);
         }
+
+        this.baseMetadata = parseDisplay(config.node("display"));
     }
 
     public int getHeight() {
@@ -45,6 +52,109 @@ public class CosmeticBackpackType extends Cosmetic implements CosmeticUpdateBeha
 
     public ItemStack getFirstPersonBackpack() {
         return firstPersonBackpack;
+    }
+
+    public DisplayMetadata getBaseMetadata() {
+        return baseMetadata;
+    }
+
+    private DisplayMetadata parseDisplay(ConfigurationNode node) {
+        DisplayMetadata metadata = new DisplayMetadata();
+
+        Vector3f translation = readVector3f(node.node("translation"));
+        if (translation != null) {
+            metadata.translation(translation);
+        } else if (height > 0) {
+            // Compat: translate legacy `height` into a sensible translation.y so old configs render roughly the same.
+            metadata.translation(new Vector3f(0f, height / 10f, 0f));
+        }
+
+        Vector3f scale = readVector3f(node.node("scale"));
+        if (scale != null) metadata.scale(scale);
+
+        Quaternionf left = readQuaternion(node.node("leftRotation"));
+        if (left != null) metadata.leftRotation(left);
+
+        Quaternionf right = readQuaternion(node.node("rightRotation"));
+        if (right != null) metadata.rightRotation(right);
+
+        String configuredBillboard = node.node("billboard").getString();
+        String billboardName = configuredBillboard != null ? configuredBillboard : Settings.getBackpackDisplayBillboardDefault();
+        if (billboardName != null) {
+            try {
+                metadata.billboard(DisplayMetadata.Billboard.valueOf(billboardName.toUpperCase(Locale.ROOT)));
+            } catch (IllegalArgumentException ignored) {
+                // Unknown billboard mode — let the client default apply.
+            }
+        }
+
+        if (!node.node("viewRange").virtual()) {
+            metadata.viewRange((float) node.node("viewRange").getDouble(1.0));
+        }
+
+        ConfigurationNode brightness = node.node("brightness");
+        if (!brightness.virtual()) {
+            int blockLight = brightness.node("block").getInt(-1);
+            int skyLight = brightness.node("sky").getInt(-1);
+            if (blockLight >= 0 && skyLight >= 0) {
+                metadata.brightnessOverride(DisplayMetadata.packBrightness(blockLight, skyLight));
+            }
+        } else if (Settings.isBackpackPreventDarkness()) {
+            metadata.brightnessOverride(DisplayMetadata.packBrightness(15, 15));
+        }
+
+        ConfigurationNode shadow = node.node("shadow");
+        if (!shadow.node("radius").virtual()) metadata.shadowRadius((float) shadow.node("radius").getDouble());
+        if (!shadow.node("strength").virtual()) metadata.shadowStrength((float) shadow.node("strength").getDouble());
+
+        ConfigurationNode interpolation = node.node("interpolation");
+        int defaultInterp = Settings.getBackpackDisplayInterpolationDefault();
+        metadata.teleportDuration(interpolation.node("posRotDuration").getInt(defaultInterp));
+        metadata.interpolationDuration(interpolation.node("transformDuration").getInt(defaultInterp));
+
+        return metadata;
+    }
+
+    private static @Nullable Vector3f readVector3f(ConfigurationNode node) {
+        if (node.virtual()) return null;
+        float[] parts = parseScalar(node, 3);
+        if (parts != null) return new Vector3f(parts[0], parts[1], parts[2]);
+        return new Vector3f(
+                (float) node.node("x").getDouble(),
+                (float) node.node("y").getDouble(),
+                (float) node.node("z").getDouble()
+        );
+    }
+
+    private static @Nullable Quaternionf readQuaternion(ConfigurationNode node) {
+        if (node.virtual()) return null;
+        float[] parts = parseScalar(node, 3);
+        if (parts != null) {
+            float w = parts.length >= 4 ? parts[3] : 1.0f;
+            return new Quaternionf(parts[0], parts[1], parts[2], w);
+        }
+        return new Quaternionf(
+                (float) node.node("x").getDouble(),
+                (float) node.node("y").getDouble(),
+                (float) node.node("z").getDouble(),
+                (float) node.node("w").getDouble(1.0)
+        );
+    }
+
+    private static float @Nullable [] parseScalar(ConfigurationNode node, int minParts) {
+        String raw = node.getString();
+        if (raw == null || raw.isBlank()) return null;
+        String[] split = raw.split(",");
+        if (split.length < minParts) return null;
+        try {
+            float[] result = new float[split.length];
+            for (int i = 0; i < split.length; i++) {
+                result[i] = Float.parseFloat(split[i].trim());
+            }
+            return result;
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
 
     @Override

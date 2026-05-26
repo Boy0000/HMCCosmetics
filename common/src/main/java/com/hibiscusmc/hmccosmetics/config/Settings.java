@@ -45,6 +45,9 @@ public class Settings {
     private static final String COSMETIC_DISABLED_WORLDS_PATH = "disabledWorlds";
     private static final String COSMETIC_BACKPACK_FORCE_RIDING_PACKET_PATH = "backpackForceRidingPacket";
     private static final String COSMETIC_BACKPACK_INTERCEPT_PASSENGER_PACKET_PATH = "backpackInterceptPassengerPackets";
+    private static final String COSMETIC_BACKPACK_USE_ITEM_DISPLAY_PATH = "backpackUseItemDisplay";
+    private static final String COSMETIC_BACKPACK_DISPLAY_BILLBOARD_DEFAULT_PATH = "backpackDisplayBillboardDefault";
+    private static final String COSMETIC_BACKPACK_DISPLAY_INTERPOLATION_DEFAULT_PATH = "backpackDisplayInterpolationDefault";
     private static final String COSMETIC_DESTROY_LOOSE_COSMETIC_PATH = "destroyLooseCosmetics";
     private static final String COSMETIC_BALLOON_HEAD_FORWARD_PATH = "balloonHeadForward";
     private static final String COSMETIC_BALLOON_DEFAULT_SHOW_LEAD_PATH = "balloonLeadDefault";
@@ -95,6 +98,9 @@ public class Settings {
     private static boolean preventOffhandSwapping;
     private static boolean backpackForceRidingEnabled;
     private static boolean backpackInterceptPassengerPacket;
+    private static boolean backpackUseItemDisplay;
+    private static String backpackDisplayBillboardDefault;
+    private static int backpackDisplayInterpolationDefault;
     private static boolean disabledGamemodesEnabled;
     private static boolean balloonHeadForward;
     private static boolean balloonDefaultShowLead;
@@ -162,6 +168,9 @@ public class Settings {
         destroyLooseCosmetics = cosmeticSettings.node(COSMETIC_DESTROY_LOOSE_COSMETIC_PATH).getBoolean(false);
         backpackForceRidingEnabled = cosmeticSettings.node(COSMETIC_BACKPACK_FORCE_RIDING_PACKET_PATH).getBoolean(false);
         backpackInterceptPassengerPacket = cosmeticSettings.node(COSMETIC_BACKPACK_INTERCEPT_PASSENGER_PACKET_PATH).getBoolean(true);
+        backpackUseItemDisplay = cosmeticSettings.node(COSMETIC_BACKPACK_USE_ITEM_DISPLAY_PATH).getBoolean(true);
+        backpackDisplayBillboardDefault = cosmeticSettings.node(COSMETIC_BACKPACK_DISPLAY_BILLBOARD_DEFAULT_PATH).getString("FIXED");
+        backpackDisplayInterpolationDefault = cosmeticSettings.node(COSMETIC_BACKPACK_DISPLAY_INTERPOLATION_DEFAULT_PATH).getInt(3);
         preventOffhandSwapping = cosmeticSettings.node(COSMETIC_OFFHAND_PREVENT_SWAPPING).getBoolean(false);
 
         cosmeticSettings.node(SLOT_OPTIONS_PATH).childrenMap().forEach((key, value) -> {
@@ -326,6 +335,18 @@ public class Settings {
 
     public static boolean isBackpackInterceptPassengerPacket() {
         return backpackInterceptPassengerPacket;
+    }
+
+    public static boolean isBackpackUseItemDisplay() {
+        return backpackUseItemDisplay;
+    }
+
+    public static String getBackpackDisplayBillboardDefault() {
+        return backpackDisplayBillboardDefault;
+    }
+
+    public static int getBackpackDisplayInterpolationDefault() {
+        return backpackDisplayInterpolationDefault;
     }
 
     public static boolean isDisabledGamemodesEnabled() {

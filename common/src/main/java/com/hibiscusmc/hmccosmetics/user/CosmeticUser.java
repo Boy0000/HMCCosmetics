@@ -15,10 +15,12 @@ import com.hibiscusmc.hmccosmetics.cosmetic.behavior.CosmeticUpdateBehavior;
 import com.hibiscusmc.hmccosmetics.cosmetic.types.CosmeticArmorType;
 import com.hibiscusmc.hmccosmetics.cosmetic.types.CosmeticBackpackType;
 import com.hibiscusmc.hmccosmetics.cosmetic.types.CosmeticBalloonType;
+import com.hibiscusmc.hmccosmetics.cosmetic.types.CosmeticDisplayBackpackType;
 import com.hibiscusmc.hmccosmetics.database.UserData;
 import com.hibiscusmc.hmccosmetics.gui.Menus;
 import com.hibiscusmc.hmccosmetics.user.manager.UserBackpackManager;
 import com.hibiscusmc.hmccosmetics.user.manager.UserBalloonManager;
+import com.hibiscusmc.hmccosmetics.user.manager.UserDisplayBackpackManager;
 import com.hibiscusmc.hmccosmetics.user.manager.UserWardrobeManager;
 import com.hibiscusmc.hmccosmetics.util.HMCCInventoryUtils;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
@@ -55,6 +57,7 @@ public class CosmeticUser implements CosmeticHolder {
     private UserWardrobeManager userWardrobeManager;
     private UserBalloonManager userBalloonManager;
     @Nullable private UserBackpackManager userBackpackManager;
+    @Nullable private UserDisplayBackpackManager userDisplayBackpackManager;
 
     // Cosmetic Settings/Toggles
     private final ArrayList<HiddenReason> hiddenReason = new ArrayList<>();
@@ -74,6 +77,11 @@ public class CosmeticUser implements CosmeticHolder {
     @Nullable
     public UserBackpackManager getUserBackpackManager() {
         return userBackpackManager;
+    }
+
+    @Nullable
+    public UserDisplayBackpackManager getUserDisplayBackpackManager() {
+        return userDisplayBackpackManager;
     }
 
     public boolean isHidingBackpackPose() {
@@ -528,19 +536,30 @@ public class CosmeticUser implements CosmeticHolder {
     }
 
     public void spawnBackpack(CosmeticBackpackType cosmeticBackpackType) {
+        if (cosmeticBackpackType instanceof CosmeticDisplayBackpackType displayType) {
+            if (this.userDisplayBackpackManager != null) return;
+            this.userDisplayBackpackManager = new UserDisplayBackpackManager(this);
+            this.userDisplayBackpackManager.spawnBackpack(displayType);
+            return;
+        }
         if (this.userBackpackManager != null) return;
         this.userBackpackManager = new UserBackpackManager(this);
         userBackpackManager.spawnBackpack(cosmeticBackpackType);
     }
 
     public void despawnBackpack() {
-        if (userBackpackManager == null) return;
-        userBackpackManager.despawnBackpack();
-        userBackpackManager = null;
+        if (userBackpackManager != null) {
+            userBackpackManager.despawnBackpack();
+            userBackpackManager = null;
+        }
+        if (userDisplayBackpackManager != null) {
+            userDisplayBackpackManager.despawnBackpack();
+            userDisplayBackpackManager = null;
+        }
     }
 
     public boolean isBackpackSpawned() {
-        return this.userBackpackManager != null;
+        return this.userBackpackManager != null || this.userDisplayBackpackManager != null;
     }
 
     public boolean isBalloonSpawned() {
@@ -707,7 +726,8 @@ public class CosmeticUser implements CosmeticHolder {
             if (!isBackpackSpawned()) respawnBackpack();
             CosmeticBackpackType cosmeticBackpackType = (CosmeticBackpackType) getCosmetic(CosmeticSlot.BACKPACK);
             ItemStack item = getUserCosmeticItem(cosmeticBackpackType);
-            userBackpackManager.setItem(item);
+            if (userBackpackManager != null) userBackpackManager.setItem(item);
+            if (userDisplayBackpackManager != null) userDisplayBackpackManager.setItem(item);
         }
         updateCosmetic();
         MessagesUtil.sendDebugMessages("ShowCosmetics");

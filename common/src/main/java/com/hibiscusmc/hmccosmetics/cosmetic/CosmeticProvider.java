@@ -1,11 +1,13 @@
 package com.hibiscusmc.hmccosmetics.cosmetic;
 
 import com.hibiscusmc.hmccosmetics.HMCCosmeticsPlugin;
+import com.hibiscusmc.hmccosmetics.config.Settings;
 import com.hibiscusmc.hmccosmetics.cosmetic.types.*;
 import me.lojosho.shaded.configurate.ConfigurationNode;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Locale;
 import java.util.Map;
 import java.util.function.BiFunction;
 
@@ -20,7 +22,16 @@ public abstract class CosmeticProvider {
         Map.entry(CosmeticSlot.BOOTS, CosmeticArmorType::new),
         Map.entry(CosmeticSlot.OFFHAND, CosmeticArmorType::new),
 
-        Map.entry(CosmeticSlot.BACKPACK, CosmeticBackpackType::new),
+        Map.entry(CosmeticSlot.BACKPACK, (BiFunction<String, ConfigurationNode, Cosmetic>) (id, cfg) -> {
+            if (!Settings.isBackpackUseItemDisplay()) {
+                return new CosmeticBackpackType(id, cfg);
+            }
+            String renderer = cfg.node("renderer").getString("ARMOR_STAND").toUpperCase(Locale.ROOT);
+            return switch (renderer) {
+                case "DISPLAY", "ITEM_DISPLAY" -> new CosmeticDisplayBackpackType(id, cfg);
+                default -> new CosmeticBackpackType(id, cfg);
+            };
+        }),
 
         Map.entry(CosmeticSlot.BALLOON, CosmeticBalloonType::new)
     );

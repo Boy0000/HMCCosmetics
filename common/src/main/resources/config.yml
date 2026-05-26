@@ -56,10 +56,17 @@ cosmeticSettings:
 
   # This make it so it always sends the riding packets for the backpack. This sends more packets but is more reliable for servers which modify player passengers.
   backpackForceRidingPacket: true
-  # This prevents the backpack from being dark when the player is below a block at the expense of making the backpack bright
+  # This prevents the backpack from being dark when the player is below a block at the expense of making the backpack bright.
+  # With the ItemDisplay renderer this drives a brightness override (15/15) when the cosmetic has no explicit brightness configured.
   backpackPreventDarkness: true
   # Intercepts packets to attempt to reorder them to properly handle the backpack
   backpackInterceptPassengerPackets: false
+  # Master switch for the new ItemDisplay-backed backpack renderer. When false, the legacy ArmorStand renderer is used regardless of per-cosmetic settings.
+  backpackUseItemDisplay: true
+  # Default billboard mode for ItemDisplay-backed backpacks that don't specify one. Valid: FIXED, VERTICAL, HORIZONTAL, CENTER.
+  backpackDisplayBillboardDefault: FIXED
+  # Default client-side interpolation duration (in ticks) for transform/pose updates on ItemDisplay-backed backpacks.
+  backpackDisplayInterpolationDefault: 3
 
   slotOptions:
     helmet:

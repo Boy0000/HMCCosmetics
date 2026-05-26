@@ -125,6 +125,7 @@ public final class HMCCosmeticsPlugin extends HibiscusPlugin {
         getServer().getPluginManager().registerEvents(new PlayerGameListener(), this);
         getServer().getPluginManager().registerEvents(new ServerListener(), this);
         getServer().getPluginManager().registerEvents(new PlayerMovementListener(), this);
+        getServer().getPluginManager().registerEvents(new PlayerPoseChangeListener(), this);
         getServer().getPluginManager().registerEvents(this.playerSearchManager.getEngine(), this);
 
         if (HibiscusCommonsPlugin.isOnPaper()) {
