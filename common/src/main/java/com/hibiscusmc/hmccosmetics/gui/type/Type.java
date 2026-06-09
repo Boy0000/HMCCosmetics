@@ -2,6 +2,7 @@ package com.hibiscusmc.hmccosmetics.gui.type;
 
 import com.destroystokyo.paper.profile.PlayerProfile;
 import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticHolder;
+import com.hibiscusmc.hmccosmetics.gui.MenuEntryContext;
 import com.hibiscusmc.hmccosmetics.user.CosmeticUser;
 import me.lojosho.hibiscuscommons.hooks.Hooks;
 import me.lojosho.shaded.configurate.ConfigurationNode;
@@ -45,7 +46,23 @@ public abstract class Type {
         run(player, user, config, null);
     }
 
+    /**
+     * Context-based click handling for entries that may not be backed by a configuration
+     * node (generated entries). Defaults to delegating to the node-based method.
+     */
+    public void run(@NotNull MenuEntryContext context, ClickType clickType) {
+        run(context.viewer(), context.holder(), context.configOrEmpty(), clickType);
+    }
+
     public abstract ItemStack setItem(Player viewer, CosmeticHolder cosmeticHolder, ConfigurationNode config, ItemStack itemStack, int slot);
+
+    /**
+     * Context-based item rendering for entries that may not be backed by a configuration
+     * node (generated entries). Defaults to delegating to the node-based method.
+     */
+    public ItemStack setItem(@NotNull MenuEntryContext context, ItemStack itemStack) {
+        return setItem(context.viewer(), context.holder(), context.configOrEmpty(), itemStack, context.slot());
+    }
 
     @Contract("_, _ -> param2")
     @NotNull
