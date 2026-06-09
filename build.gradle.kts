@@ -64,6 +64,9 @@ allprojects {
 
         // Hibiscus Commons
         maven("https://repo.hibiscusmc.com/releases")
+
+        // Nexo
+        maven("https://repo.nexomc.com/releases")
     }
 
     dependencies {
@@ -86,6 +89,7 @@ allprojects {
         compileOnly("io.github.toxicity188:BetterCommand:1.3") //BetterCommand library
         //compileOnly("it.unimi.dsi:fastutil:8.5.14")
         compileOnly("me.lojosho:HibiscusCommons:1.0.0")
+        compileOnly("com.nexomc:nexo:1.24.0")
 
         implementation("dev.triumphteam:triumph-gui:3.2.0-SNAPSHOT") {
             exclude("net.kyori") // Already have adventure API
@@ -97,6 +101,8 @@ allprojects {
             // javadoc spec has these added.
             (options as StandardJavadocDocletOptions)
                 .tags("apiNote:a:API:", "implSpec:a:Implementation Requirements", "implNote:a:Implementation Note:")
+            // The codebase isn't fully javadoc'd; silence doclint's "no comment" (and other) noise.
+            (options as StandardJavadocDocletOptions).addStringOption("Xdoclint:none", "-quiet")
         }
     }
 }
