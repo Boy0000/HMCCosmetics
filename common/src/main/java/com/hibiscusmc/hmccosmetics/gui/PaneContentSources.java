@@ -5,6 +5,7 @@ import com.hibiscusmc.hmccosmetics.gui.source.DirectoryPaneSource;
 import com.hibiscusmc.hmccosmetics.gui.source.SetsPaneSource;
 import com.hibiscusmc.hmccosmetics.gui.source.StaticPaneSource;
 import me.lojosho.shaded.configurate.ConfigurationNode;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -16,6 +17,7 @@ import java.util.HashMap;
  * {@link com.hibiscusmc.hmccosmetics.gui.type.Types} and
  * {@link com.hibiscusmc.hmccosmetics.gui.action.Actions}.
  */
+@ApiStatus.Experimental
 public class PaneContentSources {
 
     private static final HashMap<String, Factory> SOURCES = new HashMap<>();

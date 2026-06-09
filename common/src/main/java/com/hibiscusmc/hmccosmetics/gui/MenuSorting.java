@@ -4,6 +4,7 @@ import com.hibiscusmc.hmccosmetics.cosmetic.Cosmetic;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import me.lojosho.shaded.configurate.ConfigurationNode;
 import me.lojosho.shaded.configurate.serialize.SerializationException;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -16,6 +17,7 @@ import java.util.Locale;
  * Registry of cosmetic comparators usable in pane {@code sort:} chains. Plugins may
  * register their own tokens (e.g. price, rarity).
  */
+@ApiStatus.Experimental
 public class MenuSorting {
 
     private static final HashMap<String, Comparator<Cosmetic>> COMPARATORS = new HashMap<>();
