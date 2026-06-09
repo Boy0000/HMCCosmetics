@@ -8,6 +8,7 @@ import com.hibiscusmc.hmccosmetics.gui.MenuView;
 import com.hibiscusmc.hmccosmetics.gui.PaneContent;
 import com.hibiscusmc.hmccosmetics.gui.PaneContentSource;
 import com.hibiscusmc.hmccosmetics.gui.entry.CosmeticMenuEntry;
+import com.hibiscusmc.hmccosmetics.gui.search.MenuSearch;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import me.lojosho.shaded.configurate.ConfigurationNode;
 import me.lojosho.shaded.configurate.serialize.SerializationException;
@@ -56,9 +57,12 @@ public class CosmeticsPaneSource implements PaneContentSource {
     @Override
     @NotNull
     public PaneContent resolve(@NotNull MenuView view) {
-        if (!permissionOnly) return PaneContent.flowing(entries);
+        String filter = view.getSearchFilter();
+        if (!permissionOnly && filter.isEmpty()) return PaneContent.flowing(entries);
         return PaneContent.flowing(entries.stream()
-                .filter(entry -> view.getHolder().canEquipCosmetic(((CosmeticMenuEntry) entry).getCosmetic(), true))
+                .map(CosmeticMenuEntry.class::cast)
+                .filter(entry -> !permissionOnly || view.getHolder().canEquipCosmetic(entry.getCosmetic(), true))
+                .filter(entry -> filter.isEmpty() || MenuSearch.matches(filter, entry.getCosmetic()))
                 .toList());
     }
 

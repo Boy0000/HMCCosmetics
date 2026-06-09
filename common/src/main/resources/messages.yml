@@ -10,6 +10,7 @@ noPermission: "%prefix% <red>No Permission!"
 noCosmeticPermission: "%prefix% <red>You do not have permission for this cosmetic!"
 noCosmeticSlot: "%prefix% <red>There are no cosmetics in that slot!"
 onClickCooldown: "%prefix% <red>You are on cooldown!"
+searchUnavailable: "%prefix% <red>Menu search requires Minecraft 1.21.6 or newer!"
 
 openedWardrobe: "%prefix% <gradient:#6D9DC5:#45CDE9>Opened wardrobe!"
 closedWardrobe: "%prefix% <gradient:#6D9DC5:#45CDE9>Closed wardrobe!"

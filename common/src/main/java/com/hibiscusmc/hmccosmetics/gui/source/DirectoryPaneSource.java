@@ -13,6 +13,7 @@ import com.hibiscusmc.hmccosmetics.gui.PaneContentSource;
 import com.hibiscusmc.hmccosmetics.gui.entry.CosmeticMenuEntry;
 import com.hibiscusmc.hmccosmetics.gui.entry.DirectoryMenuEntry;
 import com.hibiscusmc.hmccosmetics.gui.entry.SetMenuEntry;
+import com.hibiscusmc.hmccosmetics.gui.search.MenuSearch;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import me.lojosho.hibiscuscommons.config.serializer.ItemSerializer;
 import me.lojosho.hibiscuscommons.util.AdventureUtils;
@@ -60,7 +61,29 @@ public class DirectoryPaneSource implements PaneContentSource {
     public PaneContent resolve(@NotNull MenuView view) {
         String path = view.getNavPath(paneId);
         if (path == null) path = root;
+
+        // Search flattens: matching cosmetics from the whole subtree, no directories.
+        String filter = view.getSearchFilter();
+        if (!filter.isEmpty()) return PaneContent.flowing(buildSearchEntries(path, filter));
+
         return PaneContent.flowing(cache.computeIfAbsent(path, this::buildEntries));
+    }
+
+    @NotNull
+    private List<MenuEntry> buildSearchEntries(@NotNull String path, @NotNull String filter) {
+        CategoryNode node = CosmeticCategories.getNode(path);
+        if (node == null) return List.of();
+
+        List<Cosmetic> cosmetics = new ArrayList<>(node.getAllCosmetics());
+        cosmetics.removeIf(cosmetic -> !MenuSearch.matches(filter, cosmetic));
+        cosmetics.sort(sort);
+
+        List<MenuEntry> entries = new ArrayList<>();
+        for (Cosmetic cosmetic : cosmetics) {
+            CosmeticMenuEntry entry = CosmeticEntryFactory.create(cosmetic, paneConfig);
+            if (entry != null) entries.add(entry);
+        }
+        return entries;
     }
 
     @NotNull

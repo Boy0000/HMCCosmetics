@@ -58,6 +58,8 @@ public class MenuView {
     private final Map<String, int[]> paneBounds = new HashMap<>();
     /** Per-pane category path for directory navigation; absent means the pane's configured root. */
     private final Map<String, String> navPaths = new HashMap<>();
+    /** Search filter applied to dynamic pane sources; empty means no filter. */
+    private String searchFilter = "";
 
     public MenuView(@NotNull Menu menu, @NotNull Player viewer, @NotNull CosmeticHolder holder) {
         this.menu = menu;
@@ -260,11 +262,31 @@ public class MenuView {
     }
 
     /**
-     * Navigates a directory pane into a category path, resetting its scroll offset.
+     * Navigates a directory pane into a category path, resetting its scroll offset
+     * and clearing any active search filter.
      */
     public void navigateInto(@NotNull String paneId, @NotNull String path) {
         navPaths.put(paneId, path);
+        searchFilter = "";
         setOffset(paneId, 0);
+    }
+
+    /**
+     * The active search filter; empty when none is set.
+     */
+    @NotNull
+    public String getSearchFilter() {
+        return searchFilter;
+    }
+
+    /**
+     * Applies a search filter and reopens the view (showing a dialog closes the
+     * backing inventory). Scroll offsets reset; navigation state survives.
+     */
+    public void applySearch(@Nullable String filter) {
+        searchFilter = filter == null ? "" : filter.trim();
+        paneOffsets.replaceAll((paneId, offset) -> 0);
+        open();
     }
 
     /**

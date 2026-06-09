@@ -85,3 +85,14 @@ panes:
           any:
             - "[MENU] defaultmenu_hats"
             - "[SOUND] minecraft:ui.button.click 1 1"
+      search:
+        slots: [8]
+        item:
+          material: COMPASS
+          name: "<aqua>Search"
+          lore:
+            - "<gray>Requires Minecraft 1.21.6+"
+        type: empty
+        actions:
+          any:
+            - "[SEARCH]"

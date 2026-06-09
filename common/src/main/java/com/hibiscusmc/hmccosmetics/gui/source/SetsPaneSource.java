@@ -52,9 +52,12 @@ public class SetsPaneSource implements PaneContentSource {
     @Override
     @NotNull
     public PaneContent resolve(@NotNull MenuView view) {
-        if (!permissionOnly) return PaneContent.flowing(entries);
+        String filter = view.getSearchFilter().toLowerCase(Locale.ROOT);
+        if (!permissionOnly && filter.isEmpty()) return PaneContent.flowing(entries);
         return PaneContent.flowing(entries.stream()
-                .filter(entry -> ((SetMenuEntry) entry).getSet().canEquip(view.getViewer(), view.getHolder(), true))
+                .map(SetMenuEntry.class::cast)
+                .filter(entry -> !permissionOnly || entry.getSet().canEquip(view.getViewer(), view.getHolder(), true))
+                .filter(entry -> filter.isEmpty() || entry.getSet().getId().toLowerCase(Locale.ROOT).contains(filter))
                 .toList());
     }
 
