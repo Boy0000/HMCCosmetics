@@ -3,6 +3,7 @@ package com.hibiscusmc.hmccosmetics.gui.entry;
 import com.hibiscusmc.hmccosmetics.cosmetic.Cosmetic;
 import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticHolder;
 import com.hibiscusmc.hmccosmetics.gui.MenuEntry;
+import com.hibiscusmc.hmccosmetics.gui.MenuEntryContext;
 import com.hibiscusmc.hmccosmetics.gui.MenuView;
 import com.hibiscusmc.hmccosmetics.gui.ShadeProfile;
 import com.hibiscusmc.hmccosmetics.gui.ShadeState;
@@ -41,13 +42,13 @@ public class CosmeticMenuEntry implements MenuEntry {
         if (itemStack == null) return null;
         Type type = Types.getType("cosmetic");
         if (type == null || !itemStack.hasItemMeta()) return itemStack;
-        return type.setItem(view.getViewer(), view.getHolder(), config, itemStack, slot);
+        return type.setItem(new MenuEntryContext(view, config, cosmetic, slot), itemStack);
     }
 
     @Override
     public void click(@NotNull MenuView view, int slot, ClickType clickType) {
         Type type = Types.getType("cosmetic");
-        if (type != null) type.run(view.getViewer(), view.getHolder(), config, clickType);
+        if (type != null) type.run(new MenuEntryContext(view, config, cosmetic, slot), clickType);
     }
 
     @Override

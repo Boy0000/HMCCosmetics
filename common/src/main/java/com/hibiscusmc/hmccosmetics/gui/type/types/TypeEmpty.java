@@ -23,6 +23,10 @@ public class TypeEmpty extends Type {
         // This is an empty type, meaning, when a menu item has a type of "empty" it will run the code in the method run.
     }
 
+    protected TypeEmpty(String id) {
+        super(id);
+    }
+
     // This is the code that's run when the item is clicked. The item is clicked by the "viewer" player in a menu for the
     // given "cosmeticHolder". They're the same player by default, but it's not guaranteed.
     @Override

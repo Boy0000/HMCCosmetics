@@ -6,6 +6,7 @@ import com.hibiscusmc.hmccosmetics.config.Settings;
 import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticHolder;
 import com.hibiscusmc.hmccosmetics.user.CosmeticUser;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
+import com.hibiscusmc.hmccosmetics.gui.entry.FillerMenuEntry;
 import com.hibiscusmc.hmccosmetics.util.scheduler.Cancellable;
 import com.hibiscusmc.hmccosmetics.util.scheduler.HMCCScheduler;
 import dev.triumphteam.gui.builder.item.ItemBuilder;
@@ -28,10 +29,13 @@ import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 
@@ -41,11 +45,17 @@ import java.util.function.Consumer;
  */
 public class MenuView {
 
+    private static final Map<UUID, MenuView> OPEN_VIEWS = new ConcurrentHashMap<>();
+    private static final int MAX_OFFSET = 1_000_000;
+
     private final Menu menu;
     private final Player viewer;
     private final CosmeticHolder holder;
     private final Gui gui;
     private final AtomicReference<Cancellable> refreshTask = new AtomicReference<>();
+    private final Map<String, Integer> paneOffsets = new HashMap<>();
+    /** Per-pane [offset, maxOffset] from the last resolve, used to clamp steps and hide controls. */
+    private final Map<String, int[]> paneBounds = new HashMap<>();
 
     public MenuView(@NotNull Menu menu, @NotNull Player viewer, @NotNull CosmeticHolder holder) {
         this.menu = menu;
@@ -84,9 +94,20 @@ public class MenuView {
                 HMCCScheduler.runEntity(viewer, () -> Bukkit.getPluginManager().callEvent(closeEvent));
             }
 
+            OPEN_VIEWS.remove(viewer.getUniqueId(), this);
+
             Cancellable existing = refreshTask.getAndSet(null);
             if (existing != null) existing.cancel();
         });
+    }
+
+    /**
+     * The view currently open for a player, if any. Used by actions that mutate
+     * view state ({@code [PAGE]}, {@code [SCROLL]}).
+     */
+    @Nullable
+    public static MenuView getOpenView(@NotNull UUID uuid) {
+        return OPEN_VIEWS.get(uuid);
     }
 
     @NotNull
@@ -111,6 +132,7 @@ public class MenuView {
 
     public void open() {
         Runnable openGuiTask = () -> {
+            OPEN_VIEWS.put(viewer.getUniqueId(), this);
             gui.open(viewer);
             updateMenu(); // fixes shading? I know I do this twice but it's easier than writing a whole new class to deal with this shit
         };
@@ -214,6 +236,30 @@ public class MenuView {
     }
 
     /**
+     * Steps a pane's scroll offset (pages for PAGINATED, lines for LINE). The new
+     * offset is clamped against the pane's content on the next render.
+     */
+    public void step(@NotNull String paneId, int delta) {
+        int current = paneOffsets.getOrDefault(paneId, 0);
+        setOffset(paneId, current + delta);
+    }
+
+    public void setOffset(@NotNull String paneId, int offset) {
+        paneOffsets.put(paneId, Math.max(0, Math.min(offset, MAX_OFFSET)));
+    }
+
+    /**
+     * Whether stepping a pane by the given delta would change its window, based on
+     * the bounds computed during the last render. False for non-scrollable panes.
+     */
+    public boolean canStep(@NotNull String paneId, int delta) {
+        int[] bounds = paneBounds.get(paneId);
+        if (bounds == null) return false;
+        int target = bounds[0] + delta;
+        return target >= 0 && target <= bounds[1];
+    }
+
+    /**
      * Resolves every pane's content onto absolute inventory slots. Panes are
      * processed in declaration order; overlapping panes overwrite earlier ones.
      */
@@ -229,15 +275,66 @@ public class MenuView {
                 bySlot.put(viewport.get(index), entries);
             });
 
-            // Flowing entries fill the viewport in order, skipping positioned indices.
-            int viewportIndex = 0;
-            for (MenuEntry entry : content.getFlowing()) {
-                while (viewportIndex < viewport.size() && content.getPositioned().containsKey(viewportIndex)) viewportIndex++;
-                if (viewportIndex >= viewport.size()) break;
-                bySlot.put(viewport.get(viewportIndex++), List.of(entry));
+            PaneScroll scroll = pane.getScroll();
+            if (scroll == null) {
+                // Flowing entries fill the viewport in order, skipping positioned indices.
+                int viewportIndex = 0;
+                for (MenuEntry entry : content.getFlowing()) {
+                    while (viewportIndex < viewport.size() && content.getPositioned().containsKey(viewportIndex)) viewportIndex++;
+                    if (viewportIndex >= viewport.size()) break;
+                    bySlot.put(viewport.get(viewportIndex++), List.of(entry));
+                }
+            } else {
+                resolveScrollingPane(pane, scroll, content.getFlowing(), bySlot);
             }
         }
         return bySlot;
+    }
+
+    /**
+     * Windows a scrollable pane's flowing entries onto its viewport. The viewport is
+     * reordered to the scroll axis (row-major for VERTICAL, column-major for HORIZONTAL)
+     * so LINE mode shifts exactly one row/column per step.
+     */
+    private void resolveScrollingPane(@NotNull MenuPane pane, @NotNull PaneScroll scroll, @NotNull List<MenuEntry> flowing, @NotNull Map<Integer, List<MenuEntry>> bySlot) {
+        List<Integer> fillOrder = new ArrayList<>(pane.getSlots());
+        int lineCount;
+        if (scroll.direction() == PaneScroll.Direction.HORIZONTAL) {
+            fillOrder.sort(Comparator.comparingInt((Integer slot) -> slot % 9).thenComparingInt(slot -> slot / 9));
+            lineCount = (int) fillOrder.stream().map(slot -> slot % 9).distinct().count();
+        } else {
+            fillOrder.sort(Comparator.comparingInt((Integer slot) -> slot / 9).thenComparingInt(slot -> slot % 9));
+            lineCount = (int) fillOrder.stream().map(slot -> slot / 9).distinct().count();
+        }
+
+        int viewportSize = fillOrder.size();
+        int stride = Math.max(1, Math.ceilDiv(viewportSize, Math.max(1, lineCount)));
+        int total = flowing.size();
+
+        int maxOffset;
+        int step;
+        if (scroll.mode() == PaneScroll.Mode.PAGINATED) {
+            step = viewportSize;
+            maxOffset = Math.max(0, Math.ceilDiv(total, Math.max(1, viewportSize)) - 1);
+        } else {
+            step = stride;
+            maxOffset = Math.max(0, Math.ceilDiv(total, stride) - lineCount);
+        }
+
+        int offset = Math.max(0, Math.min(paneOffsets.getOrDefault(pane.getId(), 0), maxOffset));
+        paneOffsets.put(pane.getId(), offset);
+        paneBounds.put(pane.getId(), new int[]{offset, maxOffset});
+
+        int skip = Math.min(offset * step, total);
+        List<MenuEntry> window = flowing.subList(skip, Math.min(skip + viewportSize, total));
+
+        for (int i = 0; i < viewportSize; i++) {
+            if (i < window.size()) {
+                bySlot.put(fillOrder.get(i), List.of(window.get(i)));
+            } else if (scroll.filler() != null) {
+                bySlot.put(fillOrder.get(i), List.of(new FillerMenuEntry(scroll.filler())));
+            }
+        }
     }
 
     private void updateItem(int slot, @NotNull List<MenuEntry> entries, @Nullable Consumer<ItemStack> shading) {

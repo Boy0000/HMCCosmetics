@@ -76,7 +76,7 @@ public class Menu {
                 continue;
             }
 
-            panes.add(new MenuPane(paneId, viewport, factory.create(this, paneConfig)));
+            panes.add(new MenuPane(paneId, viewport, factory.create(this, paneConfig), PaneScroll.parse(paneConfig.node("scroll"))));
         }
     }
 

@@ -1,6 +1,7 @@
 package com.hibiscusmc.hmccosmetics.gui;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,11 +15,22 @@ public class MenuPane {
     private final String id;
     private final List<Integer> slots;
     private final PaneContentSource source;
+    private final PaneScroll scroll;
 
     public MenuPane(@NotNull String id, @NotNull List<Integer> slots, @NotNull PaneContentSource source) {
+        this(id, slots, source, null);
+    }
+
+    public MenuPane(@NotNull String id, @NotNull List<Integer> slots, @NotNull PaneContentSource source, @Nullable PaneScroll scroll) {
         this.id = id;
         this.slots = List.copyOf(slots);
         this.source = source;
+        this.scroll = scroll;
+    }
+
+    @Nullable
+    public PaneScroll getScroll() {
+        return scroll;
     }
 
     @NotNull

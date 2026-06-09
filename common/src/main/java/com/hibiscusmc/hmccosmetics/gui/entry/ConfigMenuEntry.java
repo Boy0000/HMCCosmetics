@@ -4,6 +4,7 @@ import com.hibiscusmc.hmccosmetics.cosmetic.Cosmetic;
 import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticHolder;
 import com.hibiscusmc.hmccosmetics.cosmetic.Cosmetics;
 import com.hibiscusmc.hmccosmetics.gui.MenuEntry;
+import com.hibiscusmc.hmccosmetics.gui.MenuEntryContext;
 import com.hibiscusmc.hmccosmetics.gui.MenuView;
 import com.hibiscusmc.hmccosmetics.gui.ShadeProfile;
 import com.hibiscusmc.hmccosmetics.gui.ShadeState;
@@ -41,12 +42,12 @@ public class ConfigMenuEntry implements MenuEntry {
         ItemStack itemStack = item.clone();
         if (!itemStack.hasItemMeta()) return itemStack;
         if (type == null) return itemStack;
-        return type.setItem(view.getViewer(), view.getHolder(), config, itemStack, slot);
+        return type.setItem(new MenuEntryContext(view, config, null, slot), itemStack);
     }
 
     @Override
     public void click(@NotNull MenuView view, int slot, ClickType clickType) {
-        if (type != null) type.run(view.getViewer(), view.getHolder(), config, clickType);
+        if (type != null) type.run(new MenuEntryContext(view, config, null, slot), clickType);
     }
 
     @Override
