@@ -55,6 +55,15 @@ public abstract class Cosmetic {
     /** The config for the cosmetic */
     private ConfigurationNode config;
 
+    /** Category path used for menu grouping ("hats/event"); null falls back to the source path's directory. */
+    private String category;
+
+    /** Path of the file this cosmetic was loaded from, relative to the cosmetics folder; null for API-registered cosmetics. */
+    private String sourcePath;
+
+    /** Sort weight for menus; higher weights sort first. */
+    private int menuWeight;
+
     protected Cosmetic(@NotNull String id, @NotNull ConfigurationNode config) {
         this.id = id;
         this.config = config;
@@ -80,6 +89,9 @@ public abstract class Cosmetic {
 
         this.dyeable = config.node("dyeable").getBoolean(false);
         MessagesUtil.sendDebugMessages("Dyeable " + dyeable);
+
+        this.category = config.node("category").getString();
+        this.menuWeight = config.node("menu", "weight").getInt(0);
     }
 
     protected Cosmetic(String id, String permission, ItemStack item, String material, CosmeticSlot slot, boolean dyeable) {
@@ -137,6 +149,32 @@ public abstract class Cosmetic {
 
     public void setDyeable(boolean dyeable) {
         this.dyeable = dyeable;
+    }
+
+    @Nullable
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(@Nullable String category) {
+        this.category = category;
+    }
+
+    @Nullable
+    public String getSourcePath() {
+        return sourcePath;
+    }
+
+    public void setSourcePath(@Nullable String sourcePath) {
+        this.sourcePath = sourcePath;
+    }
+
+    public int getMenuWeight() {
+        return menuWeight;
+    }
+
+    public void setMenuWeight(int menuWeight) {
+        this.menuWeight = menuWeight;
     }
 
     public void setConfig(ConfigurationNode config) {

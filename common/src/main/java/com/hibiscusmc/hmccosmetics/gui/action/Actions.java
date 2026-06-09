@@ -32,6 +32,7 @@ public class Actions {
     private static final ActionEquipRandom ACTION_EQUIP_RANDOM = new ActionEquipRandom();
     private static final ActionPage ACTION_PAGE = new ActionPage();
     private static final ActionScroll ACTION_SCROLL = new ActionScroll();
+    private static final ActionBack ACTION_BACK = new ActionBack();
 
     public static Action getAction(@NotNull String id) {
         return actions.get(id.toUpperCase());

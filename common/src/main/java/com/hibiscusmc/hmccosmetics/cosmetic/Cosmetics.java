@@ -82,13 +82,14 @@ public class Cosmetics {
                     } catch (ConfigurateException e) {
                         throw new RuntimeException(e);
                     }
-                    setupCosmetics(root);
+                    setupCosmetics(root, cosmeticFolder.toPath().relativize(child));
                 }
             });
         } catch (Exception e) {
             e.printStackTrace();
         }
 
+        CosmeticCategories.rebuild();
         refreshPermissions();
     }
 
@@ -117,7 +118,7 @@ public class Cosmetics {
         return PROVIDER;
     }
 
-    private static void setupCosmetics(@NotNull CommentedConfigurationNode config) {
+    private static void setupCosmetics(@NotNull CommentedConfigurationNode config, @NotNull Path relativePath) {
         for (ConfigurationNode cosmeticConfig : config.childrenMap().values()) {
             String id = cosmeticConfig.key().toString();
             MessagesUtil.sendDebugMessages("Attempting to add " + id);
@@ -134,7 +135,13 @@ public class Cosmetics {
             }
 
             try {
-                addCosmetic(PROVIDER.createCosmetic(id, cosmeticConfig, cosmeticSlot));
+                Cosmetic cosmetic = PROVIDER.createCosmetic(id, cosmeticConfig, cosmeticSlot);
+                cosmetic.setSourcePath(CosmeticCategories.normalize(relativePath.toString()));
+                if (cosmetic.getCategory() == null) {
+                    Path parent = relativePath.getParent();
+                    cosmetic.setCategory(parent == null ? "" : CosmeticCategories.normalize(parent.toString()));
+                }
+                addCosmetic(cosmetic);
             } catch(Exception ex) {
                 HMCCosmeticsPlugin.getInstance().getLogger().log(Level.SEVERE, "Unable to construct cosmetic for " + id + ", skipping processing it.", ex);
             }

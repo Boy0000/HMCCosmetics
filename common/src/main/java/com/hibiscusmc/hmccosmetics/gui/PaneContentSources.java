@@ -1,6 +1,7 @@
 package com.hibiscusmc.hmccosmetics.gui;
 
 import com.hibiscusmc.hmccosmetics.gui.source.CosmeticsPaneSource;
+import com.hibiscusmc.hmccosmetics.gui.source.DirectoryPaneSource;
 import com.hibiscusmc.hmccosmetics.gui.source.StaticPaneSource;
 import me.lojosho.shaded.configurate.ConfigurationNode;
 import org.jetbrains.annotations.NotNull;
@@ -21,6 +22,7 @@ public class PaneContentSources {
     static {
         register("static", (menu, paneConfig) -> new StaticPaneSource(paneConfig.node("items")));
         register("cosmetics", (menu, paneConfig) -> new CosmeticsPaneSource(paneConfig));
+        register("directory", (menu, paneConfig) -> new DirectoryPaneSource(paneConfig));
     }
 
     public interface Factory {

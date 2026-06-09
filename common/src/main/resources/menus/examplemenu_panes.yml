@@ -1,6 +1,25 @@
 # Example of the pane-based menu schema. Panes are named regions with a content
 # source. The "cosmetics" source auto-populates from the cosmetic registry, so new
 # cosmetics show up here without editing this file.
+#
+# There is also a "directory" source that browses cosmetics by their folder
+# structure (or explicit category: fields), like a file manager:
+#
+#   content:
+#     slots: ["0-26"]
+#     source: directory
+#     root: ""                    # category path to start at; "" = top level
+#     sort: [weight, name]        # sort chain for cosmetics in a category
+#     directory-item:             # default folder icon (<directory_name>/<directory_path> placeholders)
+#       material: CHEST
+#       name: "<yellow><directory_name>"
+#     layout:                     # per-category display overrides
+#       "hats":
+#         name: "<green>Hats"
+#         icon: { material: LEATHER_HELMET }
+#         weight: 10
+#
+# A static button with actions: { any: ["[BACK] content"] } navigates back up.
 title: "<white>All Hats"
 rows: 4
 panes:

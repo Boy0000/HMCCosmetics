@@ -56,6 +56,8 @@ public class MenuView {
     private final Map<String, Integer> paneOffsets = new HashMap<>();
     /** Per-pane [offset, maxOffset] from the last resolve, used to clamp steps and hide controls. */
     private final Map<String, int[]> paneBounds = new HashMap<>();
+    /** Per-pane category path for directory navigation; absent means the pane's configured root. */
+    private final Map<String, String> navPaths = new HashMap<>();
 
     public MenuView(@NotNull Menu menu, @NotNull Player viewer, @NotNull CosmeticHolder holder) {
         this.menu = menu;
@@ -246,6 +248,40 @@ public class MenuView {
 
     public void setOffset(@NotNull String paneId, int offset) {
         paneOffsets.put(paneId, Math.max(0, Math.min(offset, MAX_OFFSET)));
+    }
+
+    /**
+     * The category path a directory pane is currently browsing, or null when it is
+     * at its configured root.
+     */
+    @Nullable
+    public String getNavPath(@NotNull String paneId) {
+        return navPaths.get(paneId);
+    }
+
+    /**
+     * Navigates a directory pane into a category path, resetting its scroll offset.
+     */
+    public void navigateInto(@NotNull String paneId, @NotNull String path) {
+        navPaths.put(paneId, path);
+        setOffset(paneId, 0);
+    }
+
+    /**
+     * Navigates a directory pane one level up (the parent category, or back to the
+     * pane's root). Returns false if the pane is already at its root.
+     */
+    public boolean navigateBack(@NotNull String paneId) {
+        String current = navPaths.get(paneId);
+        if (current == null) return false;
+        int split = current.lastIndexOf('/');
+        if (split <= 0) {
+            navPaths.remove(paneId);
+        } else {
+            navPaths.put(paneId, current.substring(0, split));
+        }
+        setOffset(paneId, 0);
+        return true;
     }
 
     /**
