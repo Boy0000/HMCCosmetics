@@ -6,12 +6,14 @@ import com.hibiscusmc.hmccosmetics.gui.source.StaticPaneSource;
 import com.hibiscusmc.hmccosmetics.user.CosmeticUser;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import me.lojosho.shaded.configurate.ConfigurationNode;
+import me.lojosho.shaded.configurate.serialize.SerializationException;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.logging.Level;
 
 /**
  * The parsed, immutable definition of a menu: metadata plus a list of {@link MenuPane}s.
@@ -44,8 +46,38 @@ public class Menu {
     }
 
     private void setupPanes() {
-        // Legacy schema: the items: block becomes a single static pane covering the whole inventory.
-        panes.add(new MenuPane("items", MenuPane.range(0, rows * 9 - 1), new StaticPaneSource(config.node("items"))));
+        ConfigurationNode panesNode = config.node("panes");
+        if (panesNode.virtual() || panesNode.childrenMap().isEmpty()) {
+            // Legacy schema: the items: block becomes a single static pane covering the whole inventory.
+            panes.add(new MenuPane("items", MenuPane.range(0, rows * 9 - 1), new StaticPaneSource(config.node("items"))));
+            return;
+        }
+
+        for (ConfigurationNode paneConfig : panesNode.childrenMap().values()) {
+            String paneId = paneConfig.key().toString();
+
+            List<Integer> viewport;
+            try {
+                List<String> slotStrings = paneConfig.node("slots").getList(String.class);
+                viewport = slotStrings == null ? MenuPane.range(0, rows * 9 - 1) : MenuPane.parseSlots(slotStrings);
+            } catch (SerializationException e) {
+                MessagesUtil.sendDebugMessages("Invalid slots for pane " + paneId + " in menu " + id, Level.WARNING);
+                continue;
+            }
+            if (viewport.isEmpty()) {
+                MessagesUtil.sendDebugMessages("Empty viewport for pane " + paneId + " in menu " + id, Level.WARNING);
+                continue;
+            }
+
+            String sourceId = paneConfig.node("source").getString("static");
+            PaneContentSources.Factory factory = PaneContentSources.get(sourceId);
+            if (factory == null) {
+                MessagesUtil.sendDebugMessages("Unknown pane source '" + sourceId + "' for pane " + paneId + " in menu " + id, Level.WARNING);
+                continue;
+            }
+
+            panes.add(new MenuPane(paneId, viewport, factory.create(this, paneConfig)));
+        }
     }
 
     public String getId() {

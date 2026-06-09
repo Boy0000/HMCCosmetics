@@ -31,8 +31,8 @@ public final class PaneContent {
     }
 
     @NotNull
-    public static PaneContent flowing(@NotNull List<MenuEntry> flowing) {
-        return new PaneContent(Map.of(), flowing);
+    public static PaneContent flowing(@NotNull List<? extends MenuEntry> flowing) {
+        return new PaneContent(Map.of(), List.copyOf(flowing));
     }
 
     @NotNull

@@ -1,0 +1,34 @@
+# Example of the pane-based menu schema. Panes are named regions with a content
+# source. The "cosmetics" source auto-populates from the cosmetic registry, so new
+# cosmetics show up here without editing this file.
+title: "<white>All Hats"
+rows: 4
+panes:
+  content:
+    slots: ["0-26"]
+    source: cosmetics
+    filter:
+      slot: HELMET
+      # permission-only: true   # hide cosmetics the viewer cannot equip
+      # dyeable: true           # only dyeable cosmetics
+      # include: [beanie]       # explicit whitelist
+      # exclude: [frog_hat]     # blacklist
+    item-template:
+      lore:
+        - ""
+        - "<gray>Enabled: <#6D9DC5>%HMCCosmetics_equipped_<cosmetic_id>%"
+        - "<gray>Allowed: <#6D9DC5>%HMCCosmetics_unlocked_<cosmetic_id>%"
+  footer:
+    slots: ["27-35"]
+    source: static
+    items:
+      back:
+        slots: [4]
+        item:
+          material: ARROW
+          name: "<gray>Back"
+        type: empty
+        actions:
+          any:
+            - "[MENU] defaultmenu_hats"
+            - "[SOUND] minecraft:ui.button.click 1 1"

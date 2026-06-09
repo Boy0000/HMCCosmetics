@@ -77,6 +77,7 @@ public final class HMCCosmeticsPlugin extends HibiscusPlugin {
             saveResource("menus/defaultmenu_balloons.yml", false);
             saveResource("menus/defaultmenu_hands.yml", false);
             saveResource("menus/defaultmenu_backpacks.yml", false);
+            saveResource("menus/examplemenu_panes.yml", false);
         }
         if (!Path.of(getDataFolder().getPath() + "/menus/functional/internal_dye_menu.yml").toFile().exists()) {
             saveResource("menus/functional/internal_dye_menu.yml", false);
