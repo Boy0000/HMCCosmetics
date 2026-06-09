@@ -12,6 +12,7 @@ example_set:
   # permission: hmccosmetics.set.example
   # equipped-when: ALL    # ALL (default) | ANY - when the set counts as equipped
   # equip-mode: OVERWRITE # OVERWRITE (default) | KEEP_EXISTING
+  # category: "sets"      # lists this set in directory panes with include-sets: true
   cosmetics:
     - beanie
     - backpack

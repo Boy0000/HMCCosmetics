@@ -3,6 +3,8 @@ package com.hibiscusmc.hmccosmetics.gui.source;
 import com.hibiscusmc.hmccosmetics.cosmetic.Cosmetic;
 import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticCategories;
 import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticCategories.CategoryNode;
+import com.hibiscusmc.hmccosmetics.cosmetic.set.CosmeticSet;
+import com.hibiscusmc.hmccosmetics.cosmetic.set.CosmeticSets;
 import com.hibiscusmc.hmccosmetics.gui.MenuEntry;
 import com.hibiscusmc.hmccosmetics.gui.MenuSorting;
 import com.hibiscusmc.hmccosmetics.gui.MenuView;
@@ -10,6 +12,7 @@ import com.hibiscusmc.hmccosmetics.gui.PaneContent;
 import com.hibiscusmc.hmccosmetics.gui.PaneContentSource;
 import com.hibiscusmc.hmccosmetics.gui.entry.CosmeticMenuEntry;
 import com.hibiscusmc.hmccosmetics.gui.entry.DirectoryMenuEntry;
+import com.hibiscusmc.hmccosmetics.gui.entry.SetMenuEntry;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import me.lojosho.hibiscuscommons.config.serializer.ItemSerializer;
 import me.lojosho.hibiscuscommons.util.AdventureUtils;
@@ -41,6 +44,7 @@ public class DirectoryPaneSource implements PaneContentSource {
     private final ConfigurationNode paneConfig;
     private final String root;
     private final Comparator<Cosmetic> sort;
+    private final boolean includeSets;
     private final Map<String, List<MenuEntry>> cache = new HashMap<>();
 
     public DirectoryPaneSource(@NotNull ConfigurationNode paneConfig) {
@@ -48,6 +52,7 @@ public class DirectoryPaneSource implements PaneContentSource {
         this.paneConfig = paneConfig;
         this.root = CosmeticCategories.normalize(paneConfig.node("root").getString(""));
         this.sort = MenuSorting.chain(MenuSorting.readTokens(paneConfig.node("sort")));
+        this.includeSets = paneConfig.node("include-sets").getBoolean(false);
     }
 
     @Override
@@ -73,6 +78,20 @@ public class DirectoryPaneSource implements PaneContentSource {
                 .thenComparing(CategoryNode::getName));
         for (CategoryNode child : children) {
             entries.add(new DirectoryMenuEntry(paneId, child.getPath(), buildDirectoryItem(child)));
+        }
+
+        // Sets with a matching explicit category: list before the loose cosmetics (opt-in).
+        if (includeSets) {
+            List<CosmeticSet> sets = new ArrayList<>();
+            for (CosmeticSet set : CosmeticSets.values()) {
+                String category = set.getCategory();
+                if (category != null && CosmeticCategories.normalize(category).equals(path)) sets.add(set);
+            }
+            sets.sort(Comparator.comparing(set -> set.getId().toLowerCase(Locale.ROOT)));
+            for (CosmeticSet set : sets) {
+                SetMenuEntry entry = CosmeticEntryFactory.createSet(set, paneConfig);
+                if (entry != null) entries.add(entry);
+            }
         }
 
         List<Cosmetic> cosmetics = new ArrayList<>(node.getCosmetics());

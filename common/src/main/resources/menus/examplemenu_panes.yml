@@ -20,6 +20,10 @@
 #         weight: 10
 #
 # A static button with actions: { any: ["[BACK] content"] } navigates back up.
+#
+# Cosmetic sets can be listed with the "sets" source (filter: include/exclude,
+# permission-only), or mixed into a directory pane with include-sets: true for
+# sets that declare a category: matching the browsed path.
 title: "<white>All Hats"
 rows: 4
 panes:

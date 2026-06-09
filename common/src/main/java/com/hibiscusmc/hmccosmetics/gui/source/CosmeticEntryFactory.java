@@ -1,7 +1,9 @@
 package com.hibiscusmc.hmccosmetics.gui.source;
 
 import com.hibiscusmc.hmccosmetics.cosmetic.Cosmetic;
+import com.hibiscusmc.hmccosmetics.cosmetic.set.CosmeticSet;
 import com.hibiscusmc.hmccosmetics.gui.entry.CosmeticMenuEntry;
+import com.hibiscusmc.hmccosmetics.gui.entry.SetMenuEntry;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import me.lojosho.hibiscuscommons.config.serializer.ItemSerializer;
 import me.lojosho.shaded.configurate.BasicConfigurationNode;
@@ -50,6 +52,38 @@ public final class CosmeticEntryFactory {
             return null;
         }
         return new CosmeticMenuEntry(cosmetic, config, displayItem);
+    }
+
+    /**
+     * Creates an entry for a cosmetic set, applying the pane's templates with
+     * {@code <set_id>} substituted. Without an {@code item-template} the set's own
+     * display item is used.
+     */
+    @Nullable
+    public static SetMenuEntry createSet(@NotNull CosmeticSet set, @NotNull ConfigurationNode paneConfig) {
+        ConfigurationNode config = BasicConfigurationNode.root();
+        ItemStack displayItem = null;
+        Map<String, String> placeholders = Map.of("<set_id>", set.getId());
+        try {
+            config.node("set").set(set.getId());
+
+            ConfigurationNode template = paneConfig.node("item-template");
+            if (!template.virtual() && !template.empty()) {
+                ConfigurationNode itemNode = config.node("item");
+                copySubstituted(template, itemNode, placeholders);
+                if (!itemNode.node("material").virtual()) {
+                    displayItem = ItemSerializer.INSTANCE.deserialize(ItemStack.class, itemNode);
+                }
+            }
+
+            copyTemplateBlock(paneConfig.node("equipped-item-template"), config.node("equippedItem"), placeholders);
+            copyTemplateBlock(paneConfig.node("locked-item-template"), config.node("lockedItem"), placeholders);
+            copyTemplateBlock(paneConfig.node("actions"), config.node("actions"), placeholders);
+        } catch (SerializationException e) {
+            MessagesUtil.sendDebugMessages("Failed to build menu entry for set " + set.getId() + ": " + e.getMessage());
+            return null;
+        }
+        return new SetMenuEntry(set, config, displayItem);
     }
 
     public static void copyTemplateBlock(@NotNull ConfigurationNode template, @NotNull ConfigurationNode target, @NotNull Map<String, String> placeholders) throws SerializationException {
