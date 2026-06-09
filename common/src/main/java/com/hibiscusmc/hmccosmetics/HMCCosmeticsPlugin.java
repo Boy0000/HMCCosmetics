@@ -9,6 +9,7 @@ import com.hibiscusmc.hmccosmetics.config.section.DatabaseSettings;
 import com.hibiscusmc.hmccosmetics.config.Settings;
 import com.hibiscusmc.hmccosmetics.config.WardrobeSettings;
 import com.hibiscusmc.hmccosmetics.cosmetic.Cosmetics;
+import com.hibiscusmc.hmccosmetics.cosmetic.set.CosmeticSets;
 import com.hibiscusmc.hmccosmetics.database.Database;
 import com.hibiscusmc.hmccosmetics.gui.Menus;
 import com.hibiscusmc.hmccosmetics.gui.special.DyeMenu;
@@ -78,6 +79,9 @@ public final class HMCCosmeticsPlugin extends HibiscusPlugin {
             saveResource("menus/defaultmenu_hands.yml", false);
             saveResource("menus/defaultmenu_backpacks.yml", false);
             saveResource("menus/examplemenu_panes.yml", false);
+        }
+        if (!Path.of(getDataFolder().getPath() + "/sets/").toFile().exists()) {
+            saveResource("sets/examplesets.yml", false);
         }
         if (!Path.of(getDataFolder().getPath() + "/menus/functional/internal_dye_menu.yml").toFile().exists()) {
             saveResource("menus/functional/internal_dye_menu.yml", false);
@@ -242,6 +246,9 @@ public final class HMCCosmeticsPlugin extends HibiscusPlugin {
 
         // Cosmetics setup
         Cosmetics.setup();
+
+        // Cosmetic sets setup (after cosmetics so members resolve)
+        CosmeticSets.setup();
 
         // Menus setup
         Menus.setup();

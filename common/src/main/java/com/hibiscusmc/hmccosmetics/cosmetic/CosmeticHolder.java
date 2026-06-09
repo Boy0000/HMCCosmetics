@@ -26,6 +26,16 @@ public interface CosmeticHolder {
         addCosmetic(cosmetic, null);
     }
 
+    /**
+     * Equips multiple cosmetics, each into its own slot. Implementations may override
+     * this to batch the resulting updates.
+     */
+    default void addCosmetics(@NotNull java.util.Collection<Cosmetic> cosmetics) {
+        for (Cosmetic cosmetic : cosmetics) {
+            addCosmetic(cosmetic);
+        }
+    }
+
     default void removeCosmetics() {
         // Small optimization could be made, but Concurrent modification prevents us from both getting and removing
         for (CosmeticSlot slot : CosmeticSlot.values().values()) {

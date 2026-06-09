@@ -1,0 +1,22 @@
+# Cosmetic sets bundle multiple cosmetics under one menu entry: clicking equips or
+# unequips every member together. Members remain ordinary cosmetics and can still be
+# changed individually afterwards.
+#
+# Use in a menu with:
+#   type: cosmetic-set
+#   set: example_set
+example_set:
+  # permission-mode: SET requires the permission node below; MEMBERS (default when
+  # no permission is set) requires permission for every member cosmetic.
+  permission-mode: MEMBERS
+  # permission: hmccosmetics.set.example
+  # equipped-when: ALL    # ALL (default) | ANY - when the set counts as equipped
+  # equip-mode: OVERWRITE # OVERWRITE (default) | KEEP_EXISTING
+  cosmetics:
+    - beanie
+    - backpack
+  item:
+    material: PAPER
+    name: "<gold>Example Set"
+    lore:
+      - "<gray>Equips the beanie and backpack together."

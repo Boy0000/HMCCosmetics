@@ -4,6 +4,8 @@ import com.hibiscusmc.hmccosmetics.HMCCosmeticsPlugin;
 import com.hibiscusmc.hmccosmetics.cosmetic.Cosmetic;
 import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticSlot;
 import com.hibiscusmc.hmccosmetics.cosmetic.Cosmetics;
+import com.hibiscusmc.hmccosmetics.cosmetic.set.CosmeticSet;
+import com.hibiscusmc.hmccosmetics.cosmetic.set.CosmeticSets;
 import com.hibiscusmc.hmccosmetics.user.CosmeticUser;
 import com.hibiscusmc.hmccosmetics.user.CosmeticUsers;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
@@ -114,6 +116,15 @@ public class HMCPlaceholderExpansion extends PlaceholderExpansion {
                         else lookupStringBuilder.append("_").append(append);
                     }
                     String lookupString = lookupStringBuilder.toString();
+
+                    // %hmccosmetics_equipped_set_<id>%
+                    if (lookupString.toLowerCase().startsWith("set_")) {
+                        CosmeticSet set = CosmeticSets.getSet(lookupString.substring(4));
+                        if (set != null) {
+                            return TranslationUtil.getTranslation("equippedCosmetic", String.valueOf(set.isEquipped(user)));
+                        }
+                    }
+
                     String rawSlot = lookupString.toUpperCase();
                     //if (CosmeticSlot.contains(rawSlot)) {
                     CosmeticSlot slot = CosmeticSlot.valueOf(rawSlot);

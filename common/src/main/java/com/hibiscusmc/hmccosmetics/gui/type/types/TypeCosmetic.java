@@ -6,6 +6,9 @@ import com.hibiscusmc.hmccosmetics.cosmetic.Cosmetic;
 import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticHolder;
 import com.hibiscusmc.hmccosmetics.cosmetic.Cosmetics;
 import com.hibiscusmc.hmccosmetics.cosmetic.types.CosmeticArmorType;
+import com.hibiscusmc.hmccosmetics.gui.MenuEntryContext;
+import com.hibiscusmc.hmccosmetics.gui.ShadeProfile;
+import com.hibiscusmc.hmccosmetics.gui.ShadeState;
 import com.hibiscusmc.hmccosmetics.gui.action.Actions;
 import com.hibiscusmc.hmccosmetics.gui.special.DyeMenuProvider;
 import com.hibiscusmc.hmccosmetics.gui.type.Type;
@@ -16,12 +19,14 @@ import me.lojosho.hibiscuscommons.config.serializer.ItemSerializer;
 import me.lojosho.hibiscuscommons.hooks.Hooks;
 import me.lojosho.shaded.configurate.ConfigurationNode;
 import me.lojosho.shaded.configurate.serialize.SerializationException;
+import net.kyori.adventure.key.Key;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -132,6 +137,22 @@ public class TypeCosmetic extends Type {
         }
         run.run();
         MessagesUtil.sendDebugMessages("Finished Type Click Run");
+    }
+
+    @Override
+    @Nullable
+    public ShadeProfile shadeProfile(@NotNull MenuEntryContext context) {
+        Cosmetic cosmetic = context.cosmetic();
+        if (cosmetic == null) cosmetic = Cosmetics.getCosmetic(context.configOrEmpty().node("cosmetic").getString(""));
+        if (cosmetic == null) return null;
+
+        CosmeticHolder holder = context.holder();
+        ShadeState state;
+        if (holder.hasCosmeticInSlot(cosmetic)) state = ShadeState.EQUIPPED;
+        else if (holder.canEquipCosmetic(cosmetic, true)) state = ShadeState.EQUIPPABLE;
+        else state = ShadeState.LOCKED;
+
+        return new ShadeProfile(state, Key.key("hmccosmetics", cosmetic.getId() + "_shading"));
     }
 
     @Override

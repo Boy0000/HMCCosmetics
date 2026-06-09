@@ -2,6 +2,7 @@ package com.hibiscusmc.hmccosmetics.gui.type;
 
 import com.hibiscusmc.hmccosmetics.gui.type.types.TypeControl;
 import com.hibiscusmc.hmccosmetics.gui.type.types.TypeCosmetic;
+import com.hibiscusmc.hmccosmetics.gui.type.types.TypeCosmeticSet;
 import com.hibiscusmc.hmccosmetics.gui.type.types.TypeEmpty;
 import org.jetbrains.annotations.NotNull;
 
@@ -14,6 +15,7 @@ public class Types {
     private static final TypeCosmetic TYPE_COSMETIC = new TypeCosmetic();
     private static final TypeEmpty TYPE_EMPTY = new TypeEmpty();
     private static final TypeControl TYPE_CONTROL = new TypeControl();
+    private static final TypeCosmeticSet TYPE_COSMETIC_SET = new TypeCosmeticSet();
 
     /**
      * Gets a Menu Item type. Add custom menu item types with {@link #addType(Type)}

@@ -3,6 +3,7 @@ package com.hibiscusmc.hmccosmetics.gui.type;
 import com.destroystokyo.paper.profile.PlayerProfile;
 import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticHolder;
 import com.hibiscusmc.hmccosmetics.gui.MenuEntryContext;
+import com.hibiscusmc.hmccosmetics.gui.ShadeProfile;
 import com.hibiscusmc.hmccosmetics.user.CosmeticUser;
 import me.lojosho.hibiscuscommons.hooks.Hooks;
 import me.lojosho.shaded.configurate.ConfigurationNode;
@@ -17,6 +18,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.SkullMeta;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -62,6 +64,15 @@ public abstract class Type {
      */
     public ItemStack setItem(@NotNull MenuEntryContext context, ItemStack itemStack) {
         return setItem(context.viewer(), context.holder(), context.configOrEmpty(), itemStack, context.slot());
+    }
+
+    /**
+     * The shading profile this type gives an entry, used by the TEXT and MODERN
+     * shading systems. Null means the entry is not shadeable.
+     */
+    @Nullable
+    public ShadeProfile shadeProfile(@NotNull MenuEntryContext context) {
+        return null;
     }
 
     @Contract("_, _ -> param2")

@@ -1,16 +1,13 @@
 package com.hibiscusmc.hmccosmetics.gui.entry;
 
 import com.hibiscusmc.hmccosmetics.cosmetic.Cosmetic;
-import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticHolder;
 import com.hibiscusmc.hmccosmetics.gui.MenuEntry;
 import com.hibiscusmc.hmccosmetics.gui.MenuEntryContext;
 import com.hibiscusmc.hmccosmetics.gui.MenuView;
 import com.hibiscusmc.hmccosmetics.gui.ShadeProfile;
-import com.hibiscusmc.hmccosmetics.gui.ShadeState;
 import com.hibiscusmc.hmccosmetics.gui.type.Type;
 import com.hibiscusmc.hmccosmetics.gui.type.Types;
 import me.lojosho.shaded.configurate.ConfigurationNode;
-import net.kyori.adventure.key.Key;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -52,15 +49,11 @@ public class CosmeticMenuEntry implements MenuEntry {
     }
 
     @Override
-    @NotNull
+    @Nullable
     public ShadeProfile shadeProfile(@NotNull MenuView view) {
-        CosmeticHolder holder = view.getHolder();
-        ShadeState state;
-        if (holder.hasCosmeticInSlot(cosmetic)) state = ShadeState.EQUIPPED;
-        else if (holder.canEquipCosmetic(cosmetic, true)) state = ShadeState.EQUIPPABLE;
-        else state = ShadeState.LOCKED;
-
-        return new ShadeProfile(state, Key.key("hmccosmetics", cosmetic.getId() + "_shading"));
+        Type type = Types.getType("cosmetic");
+        if (type == null) return null;
+        return type.shadeProfile(new MenuEntryContext(view, config, cosmetic, -1));
     }
 
     @NotNull
