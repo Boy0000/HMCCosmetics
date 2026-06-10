@@ -51,7 +51,7 @@ public class TypeControl extends TypeEmpty {
         ConfigurationNode config = context.configOrEmpty();
         itemStack = super.setItem(context.viewer(), context.holder(), config, itemStack, context.slot());
 
-        if (config.node("hide-when-unusable").getBoolean(false)) {
+        if (config.node("hideWhenUnusable").getBoolean(false)) {
             String pane = config.node("pane").getString();
             Integer delta = stepDelta(config.node("control").getString(""));
             if (pane != null && delta != null && !context.view().canStep(pane, delta)) {

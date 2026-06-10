@@ -8,6 +8,7 @@ import com.hibiscusmc.hmccosmetics.gui.PaneContentSource;
 import com.hibiscusmc.hmccosmetics.gui.entry.ConfigMenuEntry;
 import com.hibiscusmc.hmccosmetics.gui.type.Type;
 import com.hibiscusmc.hmccosmetics.gui.type.Types;
+import com.hibiscusmc.hmccosmetics.util.ConfigUtil;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import me.lojosho.hibiscuscommons.config.serializer.ItemSerializer;
 import me.lojosho.shaded.configurate.ConfigurationNode;
@@ -34,13 +35,8 @@ public class StaticPaneSource implements PaneContentSource {
 
     public StaticPaneSource(@NotNull ConfigurationNode itemsNode) {
         for (ConfigurationNode config : itemsNode.childrenMap().values()) {
-            List<String> slotString;
-            try {
-                slotString = config.node("slots").getList(String.class);
-            } catch (SerializationException e) {
-                continue;
-            }
-            if (slotString == null) {
+            List<String> slotString = ConfigUtil.stringList(config.node("slots"));
+            if (slotString.isEmpty()) {
                 MessagesUtil.sendDebugMessages("Unable to get valid slot for " + config.key().toString());
                 continue;
             }

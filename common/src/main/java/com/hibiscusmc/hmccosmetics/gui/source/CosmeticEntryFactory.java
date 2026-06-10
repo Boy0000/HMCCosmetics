@@ -34,7 +34,7 @@ public final class CosmeticEntryFactory {
         try {
             config.node("cosmetic").set(cosmetic.getId());
 
-            ConfigurationNode template = paneConfig.node("item-template");
+            ConfigurationNode template = paneConfig.node("itemTemplate");
             if (!template.virtual() && !template.empty()) {
                 ConfigurationNode itemNode = config.node("item");
                 copySubstituted(template, itemNode, placeholders);
@@ -44,8 +44,8 @@ public final class CosmeticEntryFactory {
                 displayItem = ItemSerializer.INSTANCE.deserialize(ItemStack.class, itemNode);
             }
 
-            copyTemplateBlock(paneConfig.node("equipped-item-template"), config.node("equippedItem"), placeholders);
-            copyTemplateBlock(paneConfig.node("locked-item-template"), config.node("lockedItem"), placeholders);
+            copyTemplateBlock(paneConfig.node("equippedItemTemplate"), config.node("equippedItem"), placeholders);
+            copyTemplateBlock(paneConfig.node("lockedItemTemplate"), config.node("lockedItem"), placeholders);
             copyTemplateBlock(paneConfig.node("actions"), config.node("actions"), placeholders);
         } catch (SerializationException e) {
             MessagesUtil.sendDebugMessages("Failed to build menu entry for cosmetic " + cosmetic.getId() + ": " + e.getMessage());
@@ -67,7 +67,7 @@ public final class CosmeticEntryFactory {
         try {
             config.node("set").set(set.getId());
 
-            ConfigurationNode template = paneConfig.node("item-template");
+            ConfigurationNode template = paneConfig.node("itemTemplate");
             if (!template.virtual() && !template.empty()) {
                 ConfigurationNode itemNode = config.node("item");
                 copySubstituted(template, itemNode, placeholders);
@@ -76,8 +76,8 @@ public final class CosmeticEntryFactory {
                 }
             }
 
-            copyTemplateBlock(paneConfig.node("equipped-item-template"), config.node("equippedItem"), placeholders);
-            copyTemplateBlock(paneConfig.node("locked-item-template"), config.node("lockedItem"), placeholders);
+            copyTemplateBlock(paneConfig.node("equippedItemTemplate"), config.node("equippedItem"), placeholders);
+            copyTemplateBlock(paneConfig.node("lockedItemTemplate"), config.node("lockedItem"), placeholders);
             copyTemplateBlock(paneConfig.node("actions"), config.node("actions"), placeholders);
         } catch (SerializationException e) {
             MessagesUtil.sendDebugMessages("Failed to build menu entry for set " + set.getId() + ": " + e.getMessage());

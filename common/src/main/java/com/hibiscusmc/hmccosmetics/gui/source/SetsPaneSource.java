@@ -7,6 +7,7 @@ import com.hibiscusmc.hmccosmetics.gui.MenuView;
 import com.hibiscusmc.hmccosmetics.gui.PaneContent;
 import com.hibiscusmc.hmccosmetics.gui.PaneContentSource;
 import com.hibiscusmc.hmccosmetics.gui.entry.SetMenuEntry;
+import com.hibiscusmc.hmccosmetics.util.ConfigUtil;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import me.lojosho.shaded.configurate.ConfigurationNode;
 import me.lojosho.shaded.configurate.serialize.SerializationException;
@@ -31,7 +32,7 @@ public class SetsPaneSource implements PaneContentSource {
 
     public SetsPaneSource(@NotNull ConfigurationNode paneConfig) {
         ConfigurationNode filter = paneConfig.node("filter");
-        permissionOnly = filter.node("permission-only").getBoolean(false);
+        permissionOnly = filter.node("permissionOnly").getBoolean(false);
 
         Set<String> include = readStringSet(filter.node("include"));
         Set<String> exclude = readStringSet(filter.node("exclude"));
@@ -64,18 +65,7 @@ public class SetsPaneSource implements PaneContentSource {
     @NotNull
     private static Set<String> readStringSet(@NotNull ConfigurationNode node) {
         Set<String> values = new HashSet<>();
-        if (node.virtual()) return values;
-        try {
-            if (node.isList()) {
-                List<String> list = node.getList(String.class);
-                if (list != null) for (String value : list) values.add(value.toLowerCase(Locale.ROOT));
-            } else {
-                String value = node.getString();
-                if (value != null) values.add(value.toLowerCase(Locale.ROOT));
-            }
-        } catch (SerializationException e) {
-            MessagesUtil.sendDebugMessages("Invalid filter list at " + node.path() + ": " + e.getMessage());
-        }
+        for (String value : ConfigUtil.stringList(node)) values.add(value.toLowerCase(Locale.ROOT));
         return values;
     }
 }

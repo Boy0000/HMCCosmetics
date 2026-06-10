@@ -15,6 +15,7 @@ import com.hibiscusmc.hmccosmetics.gui.ShadeState;
 import com.hibiscusmc.hmccosmetics.gui.action.Actions;
 import com.hibiscusmc.hmccosmetics.gui.type.Type;
 import com.hibiscusmc.hmccosmetics.user.CosmeticUser;
+import com.hibiscusmc.hmccosmetics.util.ConfigUtil;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import com.hibiscusmc.hmccosmetics.util.scheduler.HMCCScheduler;
 import me.lojosho.hibiscuscommons.config.serializer.ItemSerializer;
@@ -57,12 +58,8 @@ public class TypeCosmeticSet extends Type {
         if (!set.canEquip(viewer, cosmeticHolder, false)) {
             MessagesUtil.sendDebugMessages("No Cosmetic Set Permission");
             MessagesUtil.sendMessage(viewer, "noCosmeticPermission");
-            try {
-                if (!actionConfig.node("noPermission").virtual()) actionStrings.addAll(actionConfig.node("noPermission").getList(String.class));
-                Actions.runActions(viewer, cosmeticHolder, actionStrings);
-            } catch (SerializationException e) {
-                e.printStackTrace();
-            }
+            actionStrings.addAll(ConfigUtil.stringList(actionConfig.node("noPermission")));
+            Actions.runActions(viewer, cosmeticHolder, actionStrings);
             return;
         }
 
@@ -75,48 +72,44 @@ public class TypeCosmeticSet extends Type {
         final boolean isRequiredClick = requiredClick.equalsIgnoreCase("ANY") || (clickType != null && requiredClick.equalsIgnoreCase(clickType.name()));
         if (!isRequiredClick) isUnEquippingSet = false;
 
-        try {
-            if (!actionConfig.node("any").virtual()) actionStrings.addAll(actionConfig.node("any").getList(String.class));
+        actionStrings.addAll(ConfigUtil.stringList(actionConfig.node("any")));
 
-            if (clickType != null) {
-                if (clickType.isLeftClick()) {
-                    if (!actionConfig.node("leftClick").virtual()) actionStrings.addAll(actionConfig.node("leftClick").getList(String.class));
-                }
-                if (clickType.isRightClick()) {
-                    if (!actionConfig.node("rightClick").virtual()) actionStrings.addAll(actionConfig.node("rightClick").getList(String.class));
-                }
-                if (clickType.equals(ClickType.SHIFT_LEFT)) {
-                    if (!actionConfig.node("shiftLeftClick").virtual()) actionStrings.addAll(actionConfig.node("shiftLeftClick").getList(String.class));
-                }
-                if (clickType.equals(ClickType.SHIFT_RIGHT)) {
-                    if (!actionConfig.node("shiftRightClick").virtual()) actionStrings.addAll(actionConfig.node("shiftRightClick").getList(String.class));
-                }
+        if (clickType != null) {
+            if (clickType.isLeftClick()) {
+                actionStrings.addAll(ConfigUtil.stringList(actionConfig.node("leftClick")));
             }
-
-            if (isUnEquippingSet) {
-                if (cosmeticHolder instanceof CosmeticUser user) {
-                    PlayerSetUnequipEvent event = new PlayerSetUnequipEvent(user, set);
-                    Bukkit.getPluginManager().callEvent(event);
-                    if (event.isCancelled()) return;
-                }
-                if (!actionConfig.node("onUnequip").virtual()) actionStrings.addAll(actionConfig.node("onUnequip").getList(String.class));
-                MessagesUtil.sendDebugMessages("onUnequip set " + set.getId());
-                set.unequip(cosmeticHolder);
-            } else if (isRequiredClick) {
-                if (cosmeticHolder instanceof CosmeticUser user) {
-                    PlayerSetEquipEvent event = new PlayerSetEquipEvent(user, set);
-                    Bukkit.getPluginManager().callEvent(event);
-                    if (event.isCancelled()) return;
-                }
-                if (!actionConfig.node("onEquip").virtual()) actionStrings.addAll(actionConfig.node("onEquip").getList(String.class));
-                MessagesUtil.sendDebugMessages("onEquip set " + set.getId());
-                set.equip(cosmeticHolder);
+            if (clickType.isRightClick()) {
+                actionStrings.addAll(ConfigUtil.stringList(actionConfig.node("rightClick")));
             }
-
-            Actions.runActions(viewer, cosmeticHolder, actionStrings);
-        } catch (SerializationException e) {
-            e.printStackTrace();
+            if (clickType.equals(ClickType.SHIFT_LEFT)) {
+                actionStrings.addAll(ConfigUtil.stringList(actionConfig.node("shiftLeftClick")));
+            }
+            if (clickType.equals(ClickType.SHIFT_RIGHT)) {
+                actionStrings.addAll(ConfigUtil.stringList(actionConfig.node("shiftRightClick")));
+            }
         }
+
+        if (isUnEquippingSet) {
+            if (cosmeticHolder instanceof CosmeticUser user) {
+                PlayerSetUnequipEvent event = new PlayerSetUnequipEvent(user, set);
+                Bukkit.getPluginManager().callEvent(event);
+                if (event.isCancelled()) return;
+            }
+            actionStrings.addAll(ConfigUtil.stringList(actionConfig.node("onUnequip")));
+            MessagesUtil.sendDebugMessages("onUnequip set " + set.getId());
+            set.unequip(cosmeticHolder);
+        } else if (isRequiredClick) {
+            if (cosmeticHolder instanceof CosmeticUser user) {
+                PlayerSetEquipEvent event = new PlayerSetEquipEvent(user, set);
+                Bukkit.getPluginManager().callEvent(event);
+                if (event.isCancelled()) return;
+            }
+            actionStrings.addAll(ConfigUtil.stringList(actionConfig.node("onEquip")));
+            MessagesUtil.sendDebugMessages("onEquip set " + set.getId());
+            set.equip(cosmeticHolder);
+        }
+
+        Actions.runActions(viewer, cosmeticHolder, actionStrings);
 
         for (CosmeticSlot slot : set.getSlots()) {
             cosmeticHolder.updateCosmetic(slot);

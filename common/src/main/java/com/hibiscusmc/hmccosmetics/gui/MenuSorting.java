@@ -1,6 +1,7 @@
 package com.hibiscusmc.hmccosmetics.gui;
 
 import com.hibiscusmc.hmccosmetics.cosmetic.Cosmetic;
+import com.hibiscusmc.hmccosmetics.util.ConfigUtil;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import me.lojosho.shaded.configurate.ConfigurationNode;
 import me.lojosho.shaded.configurate.serialize.SerializationException;
@@ -61,19 +62,6 @@ public class MenuSorting {
      */
     @NotNull
     public static List<String> readTokens(@NotNull ConfigurationNode node) {
-        List<String> tokens = new ArrayList<>();
-        if (node.virtual()) return tokens;
-        try {
-            if (node.isList()) {
-                List<String> list = node.getList(String.class);
-                if (list != null) tokens.addAll(list);
-            } else {
-                String value = node.getString();
-                if (value != null) tokens.add(value);
-            }
-        } catch (SerializationException e) {
-            MessagesUtil.sendDebugMessages("Invalid sort list at " + node.path() + ": " + e.getMessage());
-        }
-        return tokens;
+        return ConfigUtil.stringList(node);
     }
 }

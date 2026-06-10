@@ -4,6 +4,7 @@ import com.hibiscusmc.hmccosmetics.cosmetic.Cosmetic;
 import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticHolder;
 import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticSlot;
 import com.hibiscusmc.hmccosmetics.cosmetic.Cosmetics;
+import com.hibiscusmc.hmccosmetics.util.ConfigUtil;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import me.lojosho.hibiscuscommons.config.serializer.ItemSerializer;
 import me.lojosho.shaded.configurate.ConfigurationNode;
@@ -65,27 +66,20 @@ public class CosmeticSet {
         this.config = config;
 
         permission = config.node("permission").getString();
-        permissionMode = parseEnum(PermissionMode.class, config.node("permission-mode").getString(""),
+        permissionMode = parseEnum(PermissionMode.class, config.node("permissionMode").getString(""),
                 permission != null ? PermissionMode.SET : PermissionMode.MEMBERS);
-        equippedWhen = parseEnum(EquippedWhen.class, config.node("equipped-when").getString(""), EquippedWhen.ALL);
-        equipMode = parseEnum(EquipMode.class, config.node("equip-mode").getString(""), EquipMode.OVERWRITE);
+        equippedWhen = parseEnum(EquippedWhen.class, config.node("equippedWhen").getString(""), EquippedWhen.ALL);
+        equipMode = parseEnum(EquipMode.class, config.node("equipMode").getString(""), EquipMode.OVERWRITE);
         category = config.node("category").getString();
 
         members = new ArrayList<>();
-        try {
-            List<String> memberIds = config.node("cosmetics").getList(String.class);
-            if (memberIds != null) {
-                for (String memberId : memberIds) {
-                    Cosmetic cosmetic = Cosmetics.getCosmetic(memberId);
-                    if (cosmetic == null) {
-                        MessagesUtil.sendDebugMessages("Unknown cosmetic '" + memberId + "' in set " + id, Level.WARNING);
-                        continue;
-                    }
-                    members.add(cosmetic);
-                }
+        for (String memberId : ConfigUtil.stringList(config.node("cosmetics"))) {
+            Cosmetic cosmetic = Cosmetics.getCosmetic(memberId);
+            if (cosmetic == null) {
+                MessagesUtil.sendDebugMessages("Unknown cosmetic '" + memberId + "' in set " + id, Level.WARNING);
+                continue;
             }
-        } catch (SerializationException e) {
-            MessagesUtil.sendDebugMessages("Invalid cosmetics list for set " + id + ": " + e.getMessage(), Level.WARNING);
+            members.add(cosmetic);
         }
 
         ItemStack item = null;

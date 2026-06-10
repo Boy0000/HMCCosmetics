@@ -9,9 +9,8 @@ import com.hibiscusmc.hmccosmetics.gui.PaneContent;
 import com.hibiscusmc.hmccosmetics.gui.PaneContentSource;
 import com.hibiscusmc.hmccosmetics.gui.entry.CosmeticMenuEntry;
 import com.hibiscusmc.hmccosmetics.gui.search.MenuSearch;
-import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
+import com.hibiscusmc.hmccosmetics.util.ConfigUtil;
 import me.lojosho.shaded.configurate.ConfigurationNode;
-import me.lojosho.shaded.configurate.serialize.SerializationException;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -19,6 +18,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.function.UnaryOperator;
 
 /**
  * Auto-populates a pane from the cosmetic registry with declarative filters, a
@@ -32,12 +32,13 @@ public class CosmeticsPaneSource implements PaneContentSource {
 
     public CosmeticsPaneSource(@NotNull ConfigurationNode paneConfig) {
         ConfigurationNode filter = paneConfig.node("filter");
-        permissionOnly = filter.node("permission-only").getBoolean(false);
+        permissionOnly = filter.node("permissionOnly").getBoolean(false);
 
         Set<String> slotFilter = readStringSet(filter.node("slot"), s -> s.toUpperCase(Locale.ROOT));
         Boolean dyeableFilter = filter.node("dyeable").virtual() ? null : filter.node("dyeable").getBoolean(false);
         Set<String> include = readStringSet(filter.node("include"), s -> s.toLowerCase(Locale.ROOT));
         Set<String> exclude = readStringSet(filter.node("exclude"), s -> s.toLowerCase(Locale.ROOT));
+
 
         List<Cosmetic> cosmetics = new ArrayList<>(Cosmetics.values());
         cosmetics.sort(MenuSorting.chain(MenuSorting.readTokens(paneConfig.node("sort"))));
@@ -66,25 +67,10 @@ public class CosmeticsPaneSource implements PaneContentSource {
                 .toList());
     }
 
-    private interface StringMapper {
-        String map(String input);
-    }
-
     @NotNull
-    private static Set<String> readStringSet(@NotNull ConfigurationNode node, @NotNull StringMapper mapper) {
+    private static Set<String> readStringSet(@NotNull ConfigurationNode node, @NotNull UnaryOperator<String> mapper) {
         Set<String> values = new HashSet<>();
-        if (node.virtual()) return values;
-        try {
-            if (node.isList()) {
-                List<String> list = node.getList(String.class);
-                if (list != null) for (String value : list) values.add(mapper.map(value));
-            } else {
-                String value = node.getString();
-                if (value != null) values.add(mapper.map(value));
-            }
-        } catch (SerializationException e) {
-            MessagesUtil.sendDebugMessages("Invalid filter list at " + node.path() + ": " + e.getMessage());
-        }
+        for (String value : ConfigUtil.stringList(node)) values.add(mapper.apply(value));
         return values;
     }
 }

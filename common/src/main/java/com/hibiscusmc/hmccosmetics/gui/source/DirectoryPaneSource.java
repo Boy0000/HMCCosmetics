@@ -53,7 +53,7 @@ public class DirectoryPaneSource implements PaneContentSource {
         this.paneConfig = paneConfig;
         this.root = CosmeticCategories.normalize(paneConfig.node("root").getString(""));
         this.sort = MenuSorting.chain(MenuSorting.readTokens(paneConfig.node("sort")));
-        this.includeSets = paneConfig.node("include-sets").getBoolean(false);
+        this.includeSets = paneConfig.node("includeSets").getBoolean(false);
     }
 
     @Override
@@ -138,7 +138,7 @@ public class DirectoryPaneSource implements PaneContentSource {
         String name = layout.node("name").getString(prettify(category.getName()));
 
         ConfigurationNode iconTemplate = layout.node("icon");
-        if (iconTemplate.virtual()) iconTemplate = paneConfig.node("directory-item");
+        if (iconTemplate.virtual()) iconTemplate = paneConfig.node("directoryItem");
 
         ItemStack item = null;
         if (!iconTemplate.virtual() && !iconTemplate.empty()) {

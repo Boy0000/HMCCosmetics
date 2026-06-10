@@ -4,8 +4,8 @@ import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticHolder;
 import com.hibiscusmc.hmccosmetics.gui.action.Actions;
 import com.hibiscusmc.hmccosmetics.gui.type.Type;
 import com.hibiscusmc.hmccosmetics.user.CosmeticUser;
+import com.hibiscusmc.hmccosmetics.util.ConfigUtil;
 import me.lojosho.shaded.configurate.ConfigurationNode;
-import me.lojosho.shaded.configurate.serialize.SerializationException;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
@@ -34,33 +34,28 @@ public class TypeEmpty extends Type {
         List<String> actionStrings = new ArrayList<>(); // List where we keep the actions the server will execute.
         ConfigurationNode actionConfig = config.node("actions"); // Configuration node that actions are under.
 
-        // We have to encase it in try catch for configurate serialization
-        try {
-            // This gets the actions with the item. We can add more, such as with the Cosmetic type, an equip and unequip action set.
-            // We add that to a List of Strings, before running those actions through the server. This is not the area where we deal
-            // with actions, merely what should be done for each item.
-            if (!actionConfig.node("any").virtual()) actionStrings.addAll(actionConfig.node("any").getList(String.class));
+        // This gets the actions with the item. We can add more, such as with the Cosmetic type, an equip and unequip action set.
+        // We add that to a List of Strings, before running those actions through the server. This is not the area where we deal
+        // with actions, merely what should be done for each item. Each entry accepts a single action or a list.
+        actionStrings.addAll(ConfigUtil.stringList(actionConfig.node("any")));
 
-            if (clickType != null) {
-                if (clickType.isLeftClick()) {
-                    if (!actionConfig.node("leftClick").virtual()) actionStrings.addAll(actionConfig.node("leftClick").getList(String.class));
-                }
-                if (clickType.isRightClick()) {
-                    if (!actionConfig.node("rightClick").virtual()) actionStrings.addAll(actionConfig.node("rightClick").getList(String.class));
-                }
-                if (clickType.equals(ClickType.SHIFT_LEFT)) {
-                    if (!actionConfig.node("shiftLeftClick").virtual()) actionStrings.addAll(actionConfig.node("shiftLeftClick").getList(String.class));
-                }
-                if (clickType.equals(ClickType.SHIFT_RIGHT)) {
-                    if (!actionConfig.node("shiftRightClick").virtual()) actionStrings.addAll(actionConfig.node("shiftRightClick").getList(String.class));
-                }
+        if (clickType != null) {
+            if (clickType.isLeftClick()) {
+                actionStrings.addAll(ConfigUtil.stringList(actionConfig.node("leftClick")));
             }
-
-            // We run the actions once we got the raw strings from the config.
-            Actions.runActions(viewer, cosmeticHolder, actionStrings);
-        } catch (SerializationException e) {
-            throw new RuntimeException(e);
+            if (clickType.isRightClick()) {
+                actionStrings.addAll(ConfigUtil.stringList(actionConfig.node("rightClick")));
+            }
+            if (clickType.equals(ClickType.SHIFT_LEFT)) {
+                actionStrings.addAll(ConfigUtil.stringList(actionConfig.node("shiftLeftClick")));
+            }
+            if (clickType.equals(ClickType.SHIFT_RIGHT)) {
+                actionStrings.addAll(ConfigUtil.stringList(actionConfig.node("shiftRightClick")));
+            }
         }
+
+        // We run the actions once we got the raw strings from the config.
+        Actions.runActions(viewer, cosmeticHolder, actionStrings);
     }
 
     @Override
