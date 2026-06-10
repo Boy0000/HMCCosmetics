@@ -4,9 +4,9 @@ import com.hibiscusmc.hmccosmetics.config.Settings;
 import com.hibiscusmc.hmccosmetics.cosmetic.CosmeticHolder;
 import com.hibiscusmc.hmccosmetics.gui.source.StaticPaneSource;
 import com.hibiscusmc.hmccosmetics.user.CosmeticUser;
+import com.hibiscusmc.hmccosmetics.util.ConfigUtil;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import me.lojosho.shaded.configurate.ConfigurationNode;
-import me.lojosho.shaded.configurate.serialize.SerializationException;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
@@ -34,8 +34,8 @@ public class Menu {
         this.id = config.node("id").getString(id);
         this.config = config;
 
-        title = config.node("title").getString("chest");
-        rows = config.node("rows").getInt(1);
+        title = config.node("title").getString(Settings.getDefaultMenuTitle());
+        rows = config.node("rows").getInt(Settings.getDefaultMenuRows());
         cooldown = config.node("clickCooldown").getLong(Settings.getDefaultMenuCooldown());
         permissionNode = config.node("permission").getString("");
         refreshRate = config.node("refreshRate").getInt(-1);
@@ -56,14 +56,8 @@ public class Menu {
         for (ConfigurationNode paneConfig : panesNode.childrenMap().values()) {
             String paneId = paneConfig.key().toString();
 
-            List<Integer> viewport;
-            try {
-                List<String> slotStrings = paneConfig.node("slots").getList(String.class);
-                viewport = slotStrings == null ? MenuPane.range(0, rows * 9 - 1) : MenuPane.parseSlots(slotStrings);
-            } catch (SerializationException e) {
-                MessagesUtil.sendDebugMessages("Invalid slots for pane " + paneId + " in menu " + id, Level.WARNING);
-                continue;
-            }
+            List<String> slotStrings = ConfigUtil.stringList(paneConfig.node("slots"));
+            List<Integer> viewport = slotStrings.isEmpty() ? MenuPane.range(0, rows * 9 - 1) : MenuPane.parseSlots(slotStrings);
             if (viewport.isEmpty()) {
                 MessagesUtil.sendDebugMessages("Empty viewport for pane " + paneId + " in menu " + id, Level.WARNING);
                 continue;

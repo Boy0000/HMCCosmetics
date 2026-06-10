@@ -3,7 +3,9 @@
 #
 configVersion: 1
 
-defaultMenu: defaultmenu_hats
+# The menu opened by /cosmetics. Leave as "default" to use the generated built-in
+# menu (see menuSettings.defaultMenuType), or set the id of a menu in menus/.
+defaultMenu: default
 debugMode: false
 databaseSettings:
   # SQLite (Default), MYSQL, NONE
@@ -107,6 +109,13 @@ cosmeticSettings:
     z: 0.5
 
 menuSettings:
+  # How the built-in default menu groups cosmetics when no custom menu is used.
+  # COSMETIC - one submenu per cosmetic slot (HELMET, BACKPACK, ...)
+  # FILE     - browse cosmetics by their file/folder structure in cosmetics/
+  defaultMenuType: COSMETIC
+  # Global defaults for menus; each menu can override with rows: and title:.
+  defaultRows: 6
+  defaultTitle: "<white>Cosmetics"
   clickCooldown:
     enabled: true
     # This is the cooldown in miliseconds for the menu. This is useful for servers that have a lot of players.

@@ -12,6 +12,12 @@ The menu system is built from three layers:
 Legacy menus (a top-level `items:` block) keep working unchanged: they are loaded
 as a single static pane covering the whole inventory.
 
+List-valued config entries (`slots`, `sort`, filters, `cosmetics`, action lists like
+`onEquip`) accept both a single value and a list: `slots: 1` equals `slots: [1]`.
+
+`rows:` and `title:` are optional per menu; the global defaults live in
+`menuSettings.defaultRows` / `menuSettings.defaultTitle`.
+
 ## Pane schema
 
 ```yaml
@@ -47,16 +53,16 @@ Auto-populates from the cosmetic registry.
 source: cosmetics
 filter:
   slot: HELMET             # CosmeticSlot or list of slots
-  permission-only: false   # hide cosmetics the viewer cannot equip
+  permissionOnly: false   # hide cosmetics the viewer cannot equip
   dyeable: true            # optional
   include: [beanie]        # whitelist
   exclude: [frog_hat]      # blacklist
 sort: [weight, name]       # sort chain (see Sorting)
-item-template:             # optional; material defaults to the cosmetic's own
+itemTemplate:             # optional; material defaults to the cosmetic's own
   lore:
     - "<gray>Enabled: <#6D9DC5>%HMCCosmetics_equipped_<cosmetic_id>%"
-equipped-item-template: { ... }   # optional, like per-item equippedItem
-locked-item-template: { ... }     # optional, like per-item lockedItem
+equipped-itemTemplate: { ... }   # optional, like per-item equippedItem
+locked-itemTemplate: { ... }     # optional, like per-item lockedItem
 actions: { onEquip: [...], onUnequip: [...] }  # optional, applied per cosmetic
 ```
 
@@ -72,8 +78,8 @@ Cosmetics registered by other plugins land in the `other` category.
 source: directory
 root: ""                   # category path to start at
 sort: [weight, name]
-include-sets: false        # list sets whose category: matches the browsed path
-directory-item:            # default folder icon
+includeSets: false        # list sets whose category: matches the browsed path
+directoryItem:            # default folder icon
   material: CHEST
   name: "<yellow><directory_name>"   # also <directory_path>
 layout:                    # per-category overrides
@@ -88,7 +94,7 @@ A `[BACK] <pane>` action navigates one level up.
 
 ### `sets`
 Lists cosmetic sets. Supports `filter.include`, `filter.exclude`,
-`filter.permission-only` and the same template blocks with `<set_id>`.
+`filter.permissionOnly` and the same template blocks with `<set_id>`.
 Sets without a display item (no set `item:` and no template material) are skipped.
 
 ## Scrolling
@@ -117,7 +123,7 @@ or the `control` item type, which can hide itself at the bounds:
 type: control
 pane: content
 control: next              # next | previous | first | last (or up/down/left/right)
-hide-when-unusable: true
+hideWhenUnusable: true
 ```
 
 ## Sorting
@@ -142,11 +148,11 @@ Defined in the `sets/` folder; equipping a set equips every member into its slot
 
 ```yaml
 royal_outfit:
-  permission-mode: SET     # SET (own node) | MEMBERS (need every member's perm)
+  permissionMode: SET     # SET (own node) | MEMBERS (need every member's perm)
   permission: hmccosmetics.set.royal
-  equipped-when: ALL       # ALL | ANY
-  equip-mode: OVERWRITE    # OVERWRITE | KEEP_EXISTING
-  category: "sets"         # optional, for directory panes with include-sets
+  equippedWhen: ALL       # ALL | ANY
+  equipMode: OVERWRITE    # OVERWRITE | KEEP_EXISTING
+  category: "sets"         # optional, for directory panes with includeSets
   cosmetics: [royal_crown, royal_cape]
   item: { material: ..., name: "<gold>Royal Outfit" }
 ```
@@ -164,6 +170,21 @@ menu (case-insensitive match on cosmetic id and display name; directory panes
 flatten to the whole subtree). The filter clears when navigating or closing.
 On servers below 1.21.6 the `searchUnavailable` message is sent instead; the
 dialog code lives in the separate `dialog` module and is never classloaded there.
+
+## The built-in default menu
+
+The plugin ships no premade menu files. When no menu file claims the `default` id,
+a default menu is generated from the loaded cosmetics, controlled by
+`menuSettings.defaultMenuType`:
+
+- `COSMETIC` (default) - a main menu with one button per cosmetic slot in use
+  (icon taken from the first cosmetic in that slot), each opening a generated
+  `default_<slot>` submenu with pagination and search.
+- `FILE` - a single directory menu browsing the `cosmetics/` folder structure.
+
+`defaultMenu:` in config.yml selects what `/cosmetics` opens: `default` for the
+generated menu, or the id of any menu in `menus/`. A `menus/default.yml` file
+overrides the generated menu entirely.
 
 ## Extending
 

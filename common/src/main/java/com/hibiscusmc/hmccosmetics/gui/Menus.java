@@ -50,12 +50,18 @@ public class Menus {
     }
 
     public static boolean hasDefaultMenu() {
-        return MENUS.containsKey(Settings.getDefaultMenu());
+        return getDefaultMenu() != null;
     }
 
+    /**
+     * The configured default menu, falling back to the baked-in generated menu when
+     * none is configured (or the configured one does not exist).
+     */
     @Nullable
     public static Menu getDefaultMenu() {
-        return Menus.getMenu(Settings.getDefaultMenu());
+        String configured = Settings.getDefaultMenu();
+        if (configured != null && hasMenu(configured)) return getMenu(configured);
+        return getMenu(DefaultMenus.DEFAULT_MENU_ID);
     }
 
     @NotNull
@@ -117,6 +123,10 @@ public class Menus {
         } catch (Exception e) {
             e.printStackTrace();
         }
+
+        // Baked-in default menu, generated from the loaded cosmetics. Must run after
+        // file menus so a menus/default.yml can take precedence.
+        DefaultMenus.register();
 
         refreshPermissions();
     }

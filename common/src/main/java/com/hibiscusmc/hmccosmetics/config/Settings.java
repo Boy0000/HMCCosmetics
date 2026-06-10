@@ -2,6 +2,7 @@ package com.hibiscusmc.hmccosmetics.config;
 
 import com.hibiscusmc.hmccosmetics.HMCCosmeticsPlugin;
 import com.hibiscusmc.hmccosmetics.config.section.SlotOptionConfig;
+import com.hibiscusmc.hmccosmetics.gui.DefaultMenuType;
 import com.hibiscusmc.hmccosmetics.gui.type.ShadingType;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import com.hibiscusmc.hmccosmetics.util.search.PlayerSearchManager;
@@ -53,6 +54,9 @@ public class Settings {
     private static final String MENU_SETTINGS_PATH = "menuSettings";
     private static final String MENU_CLICK_COOLDOWN_PATH = "clickCooldown";
     private static final String MENU_CLICK_COOLDOWN_TIME_PATH = "time";
+    private static final String DEFAULT_MENU_TYPE_PATH = "defaultMenuType";
+    private static final String DEFAULT_MENU_ROWS_PATH = "defaultRows";
+    private static final String DEFAULT_MENU_TITLE_PATH = "defaultTitle";
     private static final String COSMETIC_TYPE_SETTINGS_PATH = "cosmeticType";
     private static final String EQUIP_CLICK_TYPE = "equipClick";
     private static final String UNEQUIP_CLICK_TYPE = "unequipClick";
@@ -108,6 +112,9 @@ public class Settings {
     private static int tickPeriod;
     private static Long defaultMenuCooldown;
     private static boolean menuClickCooldown;
+    private static DefaultMenuType defaultMenuType;
+    private static int defaultMenuRows;
+    private static String defaultMenuTitle;
     private static Vector balloonOffset;
     private static String cosmeticEquipClickType;
     private static String cosmeticUnEquipClickType;
@@ -187,6 +194,10 @@ public class Settings {
         backpackPreventDarkness = cosmeticSettings.node(BACKPACK_PREVENT_DARKNESS_PATH).getBoolean(true);
 
         ConfigurationNode menuSettings = source.node(MENU_SETTINGS_PATH);
+
+        defaultMenuType = DefaultMenuType.fromString(menuSettings.node(DEFAULT_MENU_TYPE_PATH).getString(""));
+        defaultMenuRows = Math.max(1, Math.min(6, menuSettings.node(DEFAULT_MENU_ROWS_PATH).getInt(6)));
+        defaultMenuTitle = menuSettings.node(DEFAULT_MENU_TITLE_PATH).getString("<white>Cosmetics");
 
         ConfigurationNode clickCooldownSettings = menuSettings.node(MENU_CLICK_COOLDOWN_PATH);
         menuClickCooldown = clickCooldownSettings.node(ENABLED_PATH).getBoolean(true);
@@ -377,6 +388,20 @@ public class Settings {
 
     public static boolean isMenuClickCooldown() {
         return menuClickCooldown;
+    }
+
+    public static DefaultMenuType getDefaultMenuType() {
+        return defaultMenuType;
+    }
+
+    /** Global default for menu rows; per-menu {@code rows:} overrides. */
+    public static int getDefaultMenuRows() {
+        return defaultMenuRows;
+    }
+
+    /** Global default for menu titles; per-menu {@code title:} overrides. */
+    public static String getDefaultMenuTitle() {
+        return defaultMenuTitle;
     }
 
     public static Vector getBalloonOffset() {

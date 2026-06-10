@@ -73,13 +73,8 @@ public final class HMCCosmeticsPlugin extends HibiscusPlugin {
         if (!Path.of(getDataFolder().getPath(), "messages.yml").toFile().exists()) saveResource("messages.yml", false);
         if (!Path.of(getDataFolder().getPath(), "translations.yml").toFile().exists()) saveResource("translations.yml", false);
         if (!Path.of(getDataFolder().getPath() + "/cosmetics/").toFile().exists()) saveResource("cosmetics/defaultcosmetics.yml", false);
-        if (!Path.of(getDataFolder().getPath() + "/menus/").toFile().exists()) {
-            saveResource("menus/defaultmenu_hats.yml", false);
-            saveResource("menus/defaultmenu_balloons.yml", false);
-            saveResource("menus/defaultmenu_hands.yml", false);
-            saveResource("menus/defaultmenu_backpacks.yml", false);
-            saveResource("menus/examplemenu_panes.yml", false);
-        }
+        // No premade menus are shipped; a default menu is generated from the loaded
+        // cosmetics (see DefaultMenus and the menuSettings.defaultMenuType setting).
         if (!Path.of(getDataFolder().getPath() + "/sets/").toFile().exists()) {
             saveResource("sets/examplesets.yml", false);
         }
