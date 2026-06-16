@@ -177,9 +177,12 @@ The plugin ships no premade menu files. When no menu file claims the `default` i
 a default menu is generated from the loaded cosmetics, controlled by
 `menuSettings.defaultMenuType`:
 
-- `COSMETIC` (default) - a main menu with one button per cosmetic slot in use
-  (icon taken from the first cosmetic in that slot), each opening a generated
-  `default_<slot>` submenu with pagination and search.
+- `COSMETIC` (default) - one submenu per cosmetic slot in use, laid out like the
+  classic default menu: a left-column sidebar lists the slots with the current one
+  pinned to the top and the rest rotating below it, and the content area is
+  auto-populated with that slot's cosmetics (icons taken from the cosmetics
+  themselves) plus a pagination/search footer. The first slot's submenu is the
+  `default` menu; the others are `default_<slot>`.
 - `FILE` - a single directory menu browsing the `cosmetics/` folder structure.
 
 `defaultMenu:` in config.yml selects what `/cosmetics` opens: `default` for the
